@@ -216,6 +216,59 @@ export const nafConfig: FormConfig = {
   ],
 };
 
+/* ============================================================
+ *  VOLUNTEER — স্বেচ্ছাসেবক রেজিস্ট্রেশন
+ *  (formConfigs map এ নেই — এটা User এর সাথে যুক্ত, আলাদা admin পেজে দেখা হয়)
+ * ============================================================ */
+export const volunteerConfig: FormConfig = {
+  slug: 'volunteer',
+  submitPath: '/api/volunteer/register',
+  title: 'স্বেচ্ছাসেবক রেজিস্ট্রেশন',
+  description: 'নওমুসলিমদের পাশে দাঁড়াতে আমাদের স্বেচ্ছাসেবক দলে যোগ দিন।',
+  listColumns: [
+    { key: 'name', label: 'নাম' },
+    { key: 'email', label: 'ইমেইল' },
+    { key: 'phone', label: 'মোবাইল' },
+  ],
+  fields: [
+    { name: 'phone', label: 'মোবাইল নম্বর', type: 'tel', required: true, placeholder: '01XXXXXXXXX' },
+    { name: 'gender', label: 'লিঙ্গ', type: 'radio', required: true, options: ['পুরুষ', 'মহিলা'] },
+    { name: 'isNewMuslim', label: 'আপনি কি নওমুসলিম?', type: 'radio', options: ['হ্যাঁ', 'না'] },
+    { name: 'district', label: 'জেলা', type: 'text', required: true },
+    { name: 'address', label: 'বর্তমান ঠিকানা', type: 'textarea', required: true },
+    { name: 'occupation', label: 'পেশা', type: 'text', required: true },
+    { name: 'education', label: 'শিক্ষাগত যোগ্যতা', type: 'text' },
+    {
+      name: 'skills',
+      label: 'কোন কোন কাজে সহযোগিতা করতে চান? (এক বা একাধিক)',
+      type: 'checkbox',
+      required: true,
+      options: [
+        'দাওয়াহ ও কাউন্সেলিং',
+        'শিক্ষাদান (কুরআন/দ্বীনি শিক্ষা)',
+        'লেখালেখি / ব্লগ',
+        'ডিজাইন ও মিডিয়া',
+        'আইটি / ওয়েব',
+        'ইভেন্ট ব্যবস্থাপনা',
+        'তহবিল সংগ্রহ',
+        'আইনি সহায়তা',
+        'অন্যান্য',
+      ],
+    },
+    {
+      name: 'availability',
+      label: 'সপ্তাহে কতটুকু সময় দিতে পারবেন?',
+      type: 'radio',
+      required: true,
+      options: ['সপ্তাহে ২-৪ ঘণ্টা', 'সপ্তাহে ৫-১০ ঘণ্টা', '১০ ঘণ্টার বেশি', 'প্রয়োজন অনুযায়ী'],
+    },
+    { name: 'motivation', label: 'কেন স্বেচ্ছাসেবক হতে চান?', type: 'textarea', required: true },
+    { name: 'experience', label: 'পূর্বের স্বেচ্ছাসেবী/দাওয়াহ অভিজ্ঞতা', type: 'textarea', help: 'থাকলে লিখুন' },
+    { name: 'facebookLink', label: 'ফেসবুক প্রোফাইল লিংক', type: 'text', help: 'ঐচ্ছিক' },
+    { name: 'reference', label: 'রেফারেন্স (যিনি আপনাকে চেনেন)', type: 'text', help: 'নাম ও মোবাইল — ঐচ্ছিক' },
+  ],
+};
+
 export const formConfigs: Record<string, FormConfig> = {
   'nikah-aid': nikahAidConfig,
   naf: nafConfig,

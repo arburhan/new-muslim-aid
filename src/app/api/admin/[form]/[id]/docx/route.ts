@@ -1,18 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isValidObjectId, type Model } from 'mongoose';
+import { isValidObjectId } from 'mongoose';
 import connectDB from '@/lib/mongodb';
-import NikahApplication from '@/models/NikahApplication';
-import NafApplication from '@/models/NafApplication';
 import { getFormConfig } from '@/lib/form-configs';
 import { requireAdmin } from '@/lib/admin';
+import { getFormEntry } from '@/lib/form-registry';
 import { buildSubmissionDocx, docxFilename } from '@/lib/form-docx';
-
-const MODELS: Record<string, Model<any>> = {
-  'nikah-aid': NikahApplication,
-  naf: NafApplication,
-  'birth-CertificateReform': NafApplication,
-  birthCertificateReform: NafApplication,
-};
 
 /** admin — একটি আবেদনের Word (.docx) ফাইল ডাউনলোড */
 export async function GET(
@@ -25,7 +17,8 @@ export async function GET(
   }
 
   const { form, id } = await params;
-  const Model = MODELS[form];
+  const entry = getFormEntry(form);
+  const Model = entry?.model;
   const config = getFormConfig(form);
   if (!Model || !config || !isValidObjectId(id)) {
     return NextResponse.json({ error: 'Not found' }, { status: 404 });
@@ -43,7 +36,7 @@ export async function GET(
       createdAt: doc.createdAt,
       _id: String(doc._id),
     });
-    const name = docxFilename(form === 'nikah-aid' ? 'nikah-aid' : 'birthCerReform', String(doc._id));
+    const name = docxFilename(entry!.docxBase, String(doc._id));
 
     return new NextResponse(new Uint8Array(buffer), {
       headers: {

@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
-import crypto from 'crypto';
 import connectDB from '@/lib/mongodb';
 import User from '@/models/User';
 import Donation from '@/models/Donation';
+import { generateReferralCode } from '@/lib/referral';
 
 export async function POST(request: NextRequest) {
   try {
@@ -66,13 +66,7 @@ export async function POST(request: NextRequest) {
     const passwordHash = await bcrypt.hash(password, 12);
 
     // Generate unique referral code (based on name + random)
-    const baseCode = name
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9\u0980-\u09FF]/g, '')
-      .slice(0, 8);
-    const randomSuffix = crypto.randomBytes(3).toString('hex');
-    const referralCode = `${baseCode}-${randomSuffix}`;
+    const referralCode = generateReferralCode(name);
 
     // Create user
     const user = await User.create({

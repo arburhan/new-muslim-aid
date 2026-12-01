@@ -38,7 +38,7 @@ export default function ZakatFundPage() {
     return (
         <div className="min-h-screen bg-linear-to-br from-green-50 via-white to-emerald-50">
             {/* Hero Section */}
-            <section className="relative overflow-hidden py-16 md:py-20">
+            <section className="relative overflow-hidden pt-6 md:pt-8">
                 {/* Background decorations */}
                 <div className="absolute top-0 left-0 w-72 h-72 bg-green-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -translate-x-1/2 -translate-y-1/2"></div>
                 <div className="absolute top-1/2 right-0 w-96 h-96 bg-emerald-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 translate-x-1/2"></div>
@@ -49,7 +49,7 @@ export default function ZakatFundPage() {
                             <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
                             নিরাপদ অনলাইন যাকাত
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 leading-tight mb-6">
+                        <h1 className="text-xl md:text-3xl lg:text-4xl font-black text-gray-900 leading-tight mb-6">
                             আপনার{" "}
                             <span className="bg-linear-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
                                 যাকাতে
@@ -57,7 +57,7 @@ export default function ZakatFundPage() {
                             বদলে যাবে
                             <br className="hidden md:block" /> একটি জীবন
                         </h1>
-                        <p className="text-lg md:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto">
+                        <p className="text-md md:text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
                             নওমুসলিমদের ইসলামিক শিক্ষা, পুনর্বাসন ও জীবন গঠনে আপনার যাকাত
                             গুরুত্বপূর্ণ ভূমিকা রাখবে। নিরাপদে অনলাইনে যাকাত দিন।
                         </p>
@@ -66,7 +66,7 @@ export default function ZakatFundPage() {
             </section>
 
             {/* Zakat Cards Section */}
-            <section className="py-6 md:py-10">
+            <section className="py-6 md:py-8">
                 <div className="container-custom max-w-4xl">
                     <Suspense
                         fallback={

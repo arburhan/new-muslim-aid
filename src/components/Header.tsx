@@ -61,12 +61,14 @@ function HeaderInner() {
     { name: t('shelter'), href: `/${locale}/under-development` },
     { name: t('deenShikkha'), href: `/${locale}/deeni-shikkha` },
     { name: t('donation'), href: `/${locale}/donation` },
+    { name: t('zakat'), href: `/${locale}/zakat-fund` },
   ];
 
   const resourcesNavigation = [
     { name: t('entrepreneurs'), href: `/${locale}/under-development` },
     { name: t('newMuslimGuide'), href: `/${locale}/guidelines` },
-    { name: t('volunteer'), href: `https://tiny.cc/volunteer` },
+    { name: t('volunteer'), href: `/${locale}/volunteer` },
+    { name: t('blog'), href: `/${locale}/blog` },
     { name: t('projects'), href: `/${locale}/under-development` },
     { name: t('events'), href: `/${locale}/under-development` },
     { name: t('contact'), href: `/${locale}/contact` },
@@ -128,14 +130,14 @@ function HeaderInner() {
             {/* Logo - Fixed Colors */}
             <Link href={`/${locale}`} className="flex items-center space-x-3 group">
               <div className="relative">
-                <Image src={logo} alt="new muslim aid logo" width={50} height={50} className='rounded-xl' />
+                <Image src={logo} alt="new muslim aid logo" width={40} height={40} className='rounded-xl' />
               </div>
               <div>
-                <h1 className="text-lg lg:text-xl font-bold leading-tight text-gray-900 transition-colors duration-300 group-hover:text-green-700">
+                <h1 className="text-md lg:text-lg font-bold leading-tight text-gray-900 transition-colors duration-300 group-hover:text-green-700">
                   {locale === 'bn' ? 'নিউমুসলিম এইড ফাউন্ডেশন' : 'New Muslim Aid Foundation'}
                 </h1>
                 <p className="text-xs text-gray-500 font-medium">
-                  <span className="ml-1 w-1 h-1 rounded-full" style={{ backgroundColor: 'var(--color-islamic-primary)' }}></span>
+                  <span className=" w-1 h-1 rounded-full" style={{ backgroundColor: 'var(--color-islamic-primary)' }}></span>
                   <span className="text-[11px]">{locale === 'bn' ? 'সত্যের পথে সহযোগী হই, জান্নাতের পথে এগিয়ে যাই' : 'Let us unite on the path of truth and move forward towards Jannah'}</span>
                 </p>
               </div>
@@ -148,7 +150,7 @@ function HeaderInner() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="px-[6px] py-2 text-gray-700 hover:text-green-700 font-medium transition-all duration-200 rounded-lg hover:bg-green-50"
+                  className="px-1.5 py-2 text-[14px] text-gray-700 hover:text-green-700 font-medium transition-all duration-200 rounded-lg hover:bg-green-50"
                 >
                   {item.name}
                 </Link>
@@ -158,20 +160,20 @@ function HeaderInner() {
               <div className="relative" ref={aboutDropdownRef}>
                 <button
                   onClick={() => setIsAboutDropdownOpen(!isAboutDropdownOpen)}
-                  className="flex items-center px-3 py-2 text-gray-700 hover:text-green-700 font-medium transition-all duration-200 rounded-lg hover:bg-green-50"
+                  className="flex items-center px-3 py-2 text-gray-700  text-[14px] hover:text-green-700 font-medium transition-all duration-200 rounded-lg hover:bg-green-50"
                 >
                   <span>{t('about')}</span>
                   <ChevronDownIcon className={`w-4 h-4 ml-1 text-gray-700 transition-transform duration-200 ${isAboutDropdownOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 {isAboutDropdownOpen && (
-                  <div className="absolute top-full left-0 mt-2 w-[420px] bg-white rounded-xl shadow-xl border border-gray-100 py-3 px-2 z-50">
+                  <div className="absolute top-full left-0 mt-2 w-105 bg-white rounded-xl shadow-xl border border-gray-100 py-3 px-2 z-50">
                     <div className="grid grid-cols-2 gap-1">
                       {aboutDropdownItems.map((item) => (
                         <Link
                           key={item.name}
                           href={item.href}
-                          className="block px-3 py-2 text-gray-700 hover:text-green-700 hover:bg-green-50 rounded-lg transition-colors duration-200 text-sm"
+                          className="block px-3 py-2 text-gray-700 text-[14px] hover:text-green-700 hover:bg-green-50 rounded-lg transition-colors duration-200 text-sm"
                           onClick={() => setIsAboutDropdownOpen(false)}
                         >
                           {item.name}
@@ -186,7 +188,7 @@ function HeaderInner() {
               <div className="relative" ref={dropdownRef}>
                 <button
                   onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                  className="flex items-center px-3 py-2 text-gray-700 hover:text-green-700 font-medium transition-all duration-200 rounded-lg hover:bg-green-50"
+                  className="flex items-center px-3 py-2 text-gray-700 text-[14px] hover:text-green-700 font-medium transition-all duration-200 rounded-lg hover:bg-green-50"
                 >
                   <span>{locale === 'bn' ? 'আরও দেখুন' : 'More'}</span>
                   <ChevronDownIcon className={`w-4 h-4 ml-1 text-gray-700 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
@@ -198,7 +200,7 @@ function HeaderInner() {
                       <Link
                         key={item.name}
                         href={item.href}
-                        className="block px-4 py-2 text-gray-700 hover:text-green-700 hover:bg-green-50 transition-colors duration-200"
+                        className="block px-4 py-2 text-gray-700 text-[14px] hover:text-green-700 hover:bg-green-50 transition-colors duration-200"
                         onClick={() => setIsDropdownOpen(false)}
                       >
                         {item.name}
@@ -219,7 +221,7 @@ function HeaderInner() {
                     className="flex items-center gap-2 text-green-700 bg-green-50 hover:bg-green-100 border border-green-200 px-3 py-2 rounded-lg font-semibold text-sm transition-all"
                   >
                     <UserCircleIcon className="w-4 h-4" />
-                    <span className="max-w-[80px] truncate">{session.user?.name?.split(' ')[0]}</span>
+                    <span className="max-w-20 truncate">{session.user?.name?.split(' ')[0]}</span>
                     <ChevronDownIcon className={`w-3.5 h-3.5 transition-transform duration-200 ${isProfileOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {isProfileOpen && (
@@ -247,7 +249,7 @@ function HeaderInner() {
                   href={`/${locale}/auth/login`}
                   className="hidden md:flex items-center gap-2 text-green-700 bg-green-50 hover:bg-green-100 border border-green-200 px-3 py-2 rounded-lg font-semibold text-sm transition-all"
                 >
-                  <UserCircleIcon className="w-4 h-4" />
+                  <UserCircleIcon className="w-4 h-4 text-[14px]" />
                   দাতার লগইন
                 </Link>
               )}
@@ -259,7 +261,7 @@ function HeaderInner() {
                 className="hidden md:flex items-center text-white px-2 py-2 rounded-lg font-semibold text-sm transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                 style={{ background: `linear-gradient(135deg, var(--color-islamic-primary), var(--color-islamic-secondary))` }}
               >
-                <UserPlusIcon className="w-4 h-4 mr-2 text-white" />
+                <UserPlusIcon className="w-4 h-4 mr-2 text-white text-[14px]" />
                 <span className="text-white">{locale === 'bn' ? 'ইসলাম গ্রহণ কেন জরুরি?' : 'Why accepting Islam is essential?'}</span>
               </a>
 

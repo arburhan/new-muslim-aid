@@ -9,6 +9,12 @@ export interface IUser extends Document {
   isSubscribed: boolean;
   resetToken?: string;
   resetTokenExpiry?: Date;
+  /** স্বেচ্ছাসেবক আবেদনের অবস্থা — 'none' মানে আবেদন করেননি */
+  volunteerStatus: 'none' | 'pending' | 'approved' | 'rejected';
+  /** volunteerConfig অনুযায়ী আবেদনের উত্তর */
+  volunteerProfile?: Record<string, unknown>;
+  volunteerAppliedAt?: Date;
+  volunteerReviewedAt?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -55,6 +61,18 @@ const UserSchema = new Schema<IUser>(
       type: Date,
       default: undefined,
     },
+    volunteerStatus: {
+      type: String,
+      enum: ['none', 'pending', 'approved', 'rejected'],
+      default: 'none',
+      index: true,
+    },
+    volunteerProfile: {
+      type: Schema.Types.Mixed,
+      default: undefined,
+    },
+    volunteerAppliedAt: { type: Date, default: undefined },
+    volunteerReviewedAt: { type: Date, default: undefined },
   },
   {
     timestamps: true,

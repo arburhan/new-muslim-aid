@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
-import { HeartIcon, DocumentTextIcon } from '@heroicons/react/24/outline';
+import { HeartIcon, DocumentTextIcon, HandRaisedIcon, PencilSquareIcon } from '@heroicons/react/24/outline';
 
 export default function AdminHomePage() {
   const locale = useLocale();
@@ -23,6 +23,22 @@ export default function AdminHomePage() {
       icon: DocumentTextIcon,
       gradient: 'from-green-500 to-emerald-500',
       bg: 'from-green-50 to-emerald-50',
+    },
+    {
+      slug: 'volunteers',
+      title: 'Volunteers',
+      subtitle: 'আবেদন অনুমোদন ও রেজিস্ট্রেশন চালু/বন্ধ',
+      icon: HandRaisedIcon,
+      gradient: 'from-sky-500 to-blue-500',
+      bg: 'from-sky-50 to-blue-50',
+    },
+    {
+      slug: 'blogs',
+      title: 'Blog Review',
+      subtitle: 'স্বেচ্ছাসেবকদের লেখা অনুমোদন',
+      icon: PencilSquareIcon,
+      gradient: 'from-amber-500 to-orange-500',
+      bg: 'from-amber-50 to-orange-50',
     },
   ];
 

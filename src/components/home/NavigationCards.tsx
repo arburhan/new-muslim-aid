@@ -108,7 +108,7 @@ export default function NavigationCards() {
       id: 'volunteer',
       title: t('cards.volunteer.title'),
       description: t('cards.volunteer.description'),
-      href: `/${locale}/under-development`,
+      href: `/${locale}/volunteer`,
       icon: HandRaisedIcon,
       gradient: 'from-green-500 to-pink-500',
       bgGradient: 'from-green-50 to-pink-50',

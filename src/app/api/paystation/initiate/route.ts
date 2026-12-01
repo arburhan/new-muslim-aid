@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import connectDB from '@/lib/mongodb';
 import PendingDonation from '@/models/PendingDonation';
+import { rateLimit, clientIp } from '@/lib/rate-limit';
 
 // Input validation helpers
 function validatePhone(phone: string): boolean {
@@ -16,33 +17,11 @@ function sanitizeName(name: string): string {
     return name.replace(/[<>&"'/]/g, '').trim().slice(0, 100);
 }
 
-// Rate limiting: simple in-memory store
-const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
-const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute
-const RATE_LIMIT_MAX = 5; // max 5 requests per minute per IP
-
-function isRateLimited(ip: string): boolean {
-    const now = Date.now();
-    const entry = rateLimitMap.get(ip);
-
-    if (!entry || now > entry.resetTime) {
-        rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW });
-        return false;
-    }
-
-    entry.count++;
-    if (entry.count > RATE_LIMIT_MAX) {
-        return true;
-    }
-
-    return false;
-}
-
 export async function POST(request: NextRequest) {
     try {
         // Rate limiting
-        const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown';
-        if (isRateLimited(ip)) {
+        // প্রতি IP থেকে মিনিটে সর্বোচ্চ ৫টি (shared limiter — x-real-ip আগে দেখে)
+        if (!rateLimit(`ps-initiate:${clientIp(request.headers)}`, 5, 60 * 1000)) {
             return NextResponse.json(
                 { error: 'অনেক বেশি রিকোয়েস্ট। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।' },
                 { status: 429 }

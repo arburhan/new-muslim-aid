@@ -151,6 +151,12 @@ function LoginForm() {
             <p className="text-center text-xs text-gray-400 mt-3">
               * শুধুমাত্র দাতারা রেজিস্ট্রেশন করতে পারবেন
             </p>
+            <p className="text-center text-xs text-gray-500 mt-2">
+              স্বেচ্ছাসেবক হতে চান?{' '}
+              <Link href={`/${locale}/volunteer`} className="text-green-600 hover:text-green-700 font-semibold">
+                স্বেচ্ছাসেবক রেজিস্ট্রেশন
+              </Link>
+            </p>
           </div>
         </div>
 

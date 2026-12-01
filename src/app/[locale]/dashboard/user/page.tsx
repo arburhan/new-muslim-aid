@@ -14,6 +14,7 @@ import {
   UserGroupIcon,
   CurrencyBangladeshiIcon,
 } from '@heroicons/react/24/outline';
+import VolunteerPanel from '@/components/dashboard/VolunteerPanel';
 
 interface MyDonation {
   _id: string;
@@ -122,6 +123,8 @@ export default function DashboardPage() {
 
       <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
 
+        {/* স্বেচ্ছাসেবক / ব্লগ / অ্যাডমিন লিঙ্ক */}
+        <VolunteerPanel locale={locale} />
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

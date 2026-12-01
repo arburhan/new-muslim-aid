@@ -1,19 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
-import NikahApplication from '@/models/NikahApplication';
-import NafApplication from '@/models/NafApplication';
 import { getFormConfig } from '@/lib/form-configs';
 import { requireAdmin } from '@/lib/admin';
-import { isValidObjectId, type Model } from 'mongoose';
-
-const MODELS: Record<string, Model<any>> = {
-  'nikah-aid': NikahApplication,
-  naf: NafApplication,
-  'birth-CertificateReform': NafApplication,
-  birthCertificateReform: NafApplication,
-};
-
-const VALID_STATUS = ['new', 'reviewed', 'contacted', 'archived'];
+import { getFormEntry, APPLICATION_STATUSES } from '@/lib/form-registry';
+import { isValidObjectId } from 'mongoose';
 
 export async function GET(
   _request: NextRequest,
@@ -25,7 +15,7 @@ export async function GET(
   }
 
   const { form, id } = await params;
-  const Model = MODELS[form];
+  const Model = getFormEntry(form)?.model;
   const config = getFormConfig(form);
   if (!Model || !config || !isValidObjectId(id)) {
     return NextResponse.json({ error: 'Not found' }, { status: 404 });
@@ -56,7 +46,7 @@ export async function PATCH(
   }
 
   const { form, id } = await params;
-  const Model = MODELS[form];
+  const Model = getFormEntry(form)?.model;
   if (!Model || !isValidObjectId(id)) {
     return NextResponse.json({ error: 'Not found' }, { status: 404 });
   }
@@ -64,7 +54,7 @@ export async function PATCH(
   try {
     const body = await request.json();
     const status = body.status;
-    if (!VALID_STATUS.includes(status)) {
+    if (!(APPLICATION_STATUSES as readonly string[]).includes(status)) {
       return NextResponse.json({ error: 'অবৈধ status' }, { status: 400 });
     }
 

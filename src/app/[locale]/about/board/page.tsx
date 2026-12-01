@@ -11,80 +11,70 @@ const boardMembers = [
         designation: "সভাপতি",
         profession: "খতিব, বাংলাদেশ জার্মান টেকনিক্যাল ট্রেনিং সেন্টার, মিরপুর-২, ঢাকা",
         mobile: "০১৮৬০-৯১৪৯৬১",
-        email: "shamimnazmuddin@gmail.com",
-        image: blobImages.boardMembers.commonHuman,
+        email: "shamimnazmuddin@gmail.com"
     },
     {
         name: "মোঃ মোস্তাফিজুর রহমান",
         designation: "সহ-সভাপতি-১",
         profession: "ব্যবসায়ী",
         mobile: "০১৭৫৪৬৬৬৬৬০",
-        email: "mustafizur.preach@gmail.com",
-        image: blobImages.boardMembers.mostafij,
+        email: "mustafizur.preach@gmail.com"
     },
     {
         name: "মোঃ শহিদুল ইসলাম",
         designation: "সহ-সভাপতি-২",
         profession: "স্থপতি",
         mobile: "০১৭১৭-৪৩৭২০৪",
-        email: "sohidul.arch@gmail.com",
-        image: blobImages.boardMembers.sohid,
+        email: "sohidul.arch@gmail.com"
     },
     {
         name: "জহীরুল ইসলাম",
         designation: "সাধারণ সম্পাদক",
         profession: "শিক্ষক",
         mobile: "০১৫৫২-৩৫৯৩৩৮",
-        email: "muftizahir24@gmail.com",
-        image: blobImages.boardMembers.johir,
+        email: "muftizahir24@gmail.com"
     },
     {
         name: "আবদুল্লাহ আল-আমিন",
         designation: "যুগ্ম সম্পাদক-১",
         profession: "জুনিয়র সহকারি ব্যবস্থাপক (প্রশাসন), রূপনগর বিঃ ও বিঃ বিভাগ, ডেসকো",
         mobile: "০১৫১৭-৮৪৪৯৭৯",
-        email: "abdullah.du.rcc@gmail.com",
-        image: blobImages.boardMembers.commonHuman,
+        email: "abdullah.du.rcc@gmail.com"
     },
     {
         name: "আবু সাঈদ",
         designation: "যুগ্ম সম্পাদক-২",
         profession: "হোমিও চিকিৎসক, বারাকাহ হোমিও সেন্টার, মিরপুর-১০, ঢাকা",
         mobile: "০১৮৪৯-৫৩৮৭২০",
-        email: "abusayedabdullah16@gmail.com",
-        image: blobImages.boardMembers.abuSaid,
+        email: "abusayedabdullah16@gmail.com"
     },
     {
         name: "ফয়সাল আহমাদ",
         designation: "কোষাধ্যক্ষ",
         profession: "বেসরকারী চাকুরিজীবী",
         mobile: "01829-904719",
-        email: "faysalahmad7799@gmail.com",
-        image: blobImages.boardMembers.faysal,
+        email: "faysalahmad7799@gmail.com"
     },
     {
         name: "মোঃ ওমর ফারুক",
         designation: "শিক্ষা ও গবেষণা সম্পাদক",
         profession: "সহকারি অধ্যাপক ও বিভাগীয় প্রধান (এমবিএ প্রোগ্রাম), ড্যাফোডিল ইনস্টিটিউট অফ আইটি, ঢাকা",
         mobile: "01683-689117",
-        email: "head.mba@diit.info",
-        image: blobImages.boardMembers.omar,
+        email: "head.mba@diit.info"
     },
     {
         name: "মোঃ ছুফিয়ান",
         designation: "কার্যনির্বাহী সদস্য",
         profession: "ইমাম, রোয়াংছড়ি থানা জামে মসজিদ, রোয়াংছড়ি সদর, বান্দরবান",
         mobile: "01628177625",
-        email: "saurysufian@gmail.com",
-        image: blobImages.boardMembers.sufian,
+        email: "saurysufian@gmail.com"
     },
     {
         name: "মোঃ আব্দুল্লাহ সাইদ",
         designation: "কার্যনির্বাহী সদস্য",
         profession: "শিক্ষক, দারুল উলুম মাদ্রাসা, মালোপাড়া, রাজশাহী",
         mobile: "01791-111455",
-        email: "abdullahsayed890@gmail.com",
-        image: blobImages.boardMembers.abdullahSaid,
+        email: "abdullahsayed890@gmail.com"
     },
 ];
 
@@ -116,7 +106,7 @@ export default function BoardPage() {
                                     {/* Image */}
                                     <div className="relative w-full md:w-48 lg:w-56 h-56 md:h-auto shrink-0">
                                         <Image
-                                            src={member.image}
+                                            src={blobImages.boardMembers.commonHuman}
                                             alt={member.name}
                                             fill
                                             className="object-cover object-top md:rounded-l-2xl"

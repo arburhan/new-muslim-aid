@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import User from '@/models/User';
+import { verifyUnsubscribeToken } from '@/lib/tokens';
 
 export async function GET(request: NextRequest) {
   try {
@@ -13,11 +14,17 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    // signed token (userId.signature) — referralCode আর গ্রহণযোগ্য না, কারণ সেটা প্রকাশ্য
+    const userId = verifyUnsubscribeToken(token);
+    if (!userId) {
+      return NextResponse.redirect(
+        new URL('/bn/unsubscribe?status=invalid', request.url)
+      );
+    }
+
     await connectDB();
 
-    // Find user by referralCode (used as unsubscribe token)
-    // We use referralCode as the unsubscribe identifier for simplicity
-    const user = await User.findOne({ referralCode: token });
+    const user = await User.findById(userId);
 
     if (!user) {
       return NextResponse.redirect(

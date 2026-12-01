@@ -5,7 +5,6 @@ import Link from 'next/link';
 import {
   UserGroupIcon,
   PhoneIcon,
-  StarIcon,
   CheckCircleIcon,
   ArrowRightIcon,
   ShieldCheckIcon,
@@ -37,23 +36,21 @@ export default function Hero() {
 
           {/* Enhanced Content */}
           <div className="space-y-8">
-            {/* Premium Badge - Fixed Colors */}
-            <div className="inline-flex items-center bg-green-50 border border-green-200 rounded-3xl md:rounded-full px-8 py-4 shadow-lg backdrop-blur-sm">
-              <div className="flex items-center space-x-3">
-                <div className="hidden md:flex w-8 h-8 rounded-full items-center justify-center" style={{ background: `linear-gradient(135deg, var(--color-islamic-primary), var(--color-islamic-secondary))` }}>
-                  <StarIcon className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <span className=" font-bold">
-                    {locale === 'bn' ? 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের RJSC কর্তৃক নিবন্ধনপ্রাপ্ত সেবামূলক সংস্থা ।' : "Registered by RJSC of the Government of the People's Republic of Bangladesh"}
-                    <br />
-                    {locale === 'bn' ? "নিবন্ধন নম্বরঃ " : "Registration Number: "}
+            {/* নিবন্ধন ব্যাজ */}
+            <div className="inline-flex items-center gap-4 bg-white/80 backdrop-blur-sm border border-green-100 rounded-2xl pl-3 pr-5 py-3 shadow-sm">
+              <div className="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center bg-linear-to-br from-green-600 to-emerald-600 shadow-md shadow-green-600/20">
+                <ShieldCheckIcon className="w-6 h-6 text-white" />
+              </div>
+              <div className="leading-snug">
+                <p className="text-sm md:text-[15px] font-medium text-gray-700">
+                  {locale === 'bn' ? 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের RJSC কর্তৃক নিবন্ধনপ্রাপ্ত সেবামূলক সংস্থা' : "Registered by RJSC of the Government of the People's Republic of Bangladesh"}
+                </p>
+                <p className="mt-1.5 flex items-center gap-2 text-xs md:text-sm text-gray-500">
+                  {locale === 'bn' ? 'নিবন্ধন নম্বরঃ' : 'Registration No:'}
+                  <span className="font-semibold tracking-wide text-green-700 bg-green-50 border border-green-200 rounded-md px-2 py-0.5">
+                    RAJS-576/2026
                   </span>
-                  <span className=" font-bold text-green-700">
-                    {locale === 'bn' ? "RAJS-576/2026" : "RAJS-576/2026"}
-                  </span>
-                </div>
-        
+                </p>
               </div>
             </div>
 

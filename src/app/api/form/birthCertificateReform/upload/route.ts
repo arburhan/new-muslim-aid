@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
 import { ALLOWED_UPLOAD_TYPES, MAX_FILE_SIZE } from '@/lib/form-upload';
 import { rateLimit, clientIp } from '@/lib/rate-limit';
+import { nafConfig } from '@/lib/form-configs';
 
 /**
  * Client-direct upload এর token endpoint।
@@ -28,7 +29,7 @@ export async function POST(request: NextRequest) {
       onBeforeGenerateToken: async (pathname) => {
         const ext = (pathname.split('.').pop() || '').toLowerCase();
         const okExt = Object.values(ALLOWED_UPLOAD_TYPES).some((e) => e.includes(ext));
-        if (!pathname.startsWith('forms/naf/') || pathname.includes('..') || !okExt) {
+        if (!pathname.startsWith(`forms/${nafConfig.slug}/`) || pathname.includes('..') || !okExt) {
           throw new Error('অনুমোদিত নয়');
         }
         return {

@@ -114,11 +114,16 @@ export async function POST(request: NextRequest) {
             };
 
             // ✅ MongoDB তে Donation সেভ করা (সবচেয়ে গুরুত্বপূর্ণ)
+            // callback পেজ reload হলে verify আবার চলে — তখন একই লেনদেনের জন্য
+            // আবার Sheets row / invoice email যেন না যায়, তাই alreadyRecorded দেখি।
+            let alreadyRecorded = false;
             try {
                 await connectDB();
                 // Duplicate transaction check
                 const existing = await Donation.findOne({ transactionId: donationDetails.transactionId });
-                if (!existing) {
+                if (existing) {
+                    alreadyRecorded = true;
+                } else {
                     await Donation.create({
                         donorName: donationDetails.donorName,
                         donorEmail: donationDetails.donorEmail,
@@ -133,13 +138,17 @@ export async function POST(request: NextRequest) {
                     });
                 }
             } catch (mongoError) {
+                // একসাথে দুটি verify request এলে unique index এ duplicate key (11000) হয় — তখন আগেই সেভ হয়েছে
+                if ((mongoError as { code?: number })?.code === 11000) {
+                    alreadyRecorded = true;
+                }
                 console.error('⚠️ Failed to save donation to MongoDB:', mongoError);
                 // Don't fail verification because of DB error
             }
 
-            // Try to log to Google Sheets (non-blocking)
+            // Try to log to Google Sheets (non-blocking) — শুধু প্রথমবার
             try {
-                await submitDonationRecord({
+                if (!alreadyRecorded) await submitDonationRecord({
                     name: donationDetails.donorName,
                     email: donationDetails.donorEmail,
                     phone: donationDetails.donorPhone,
@@ -157,7 +166,7 @@ export async function POST(request: NextRequest) {
 
             // Try to send email invoice (non-blocking)
             try {
-                if (donationDetails.donorEmail) {
+                if (!alreadyRecorded && donationDetails.donorEmail) {
                     await sendDonationInvoice({
                         donorName: donationDetails.donorName,
                         donorEmail: donationDetails.donorEmail,

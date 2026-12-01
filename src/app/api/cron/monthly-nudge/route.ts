@@ -3,6 +3,7 @@ import connectDB from '@/lib/mongodb';
 import User from '@/models/User';
 import Donation from '@/models/Donation';
 import { sendNudgeEmail } from '@/lib/email';
+import { makeUnsubscribeToken } from '@/lib/tokens';
 
 // This endpoint is called by a cron job monthly
 // Protect with CRON_SECRET
@@ -57,7 +58,7 @@ export async function GET(request: NextRequest) {
         recipientEmail: user.email,
         donorName: latestReferralDonation.donorName,
         donorAmount: latestReferralDonation.amount,
-        unsubscribeToken: user.referralCode,
+        unsubscribeToken: makeUnsubscribeToken(String(user._id)),
       });
 
       emailsSent++;

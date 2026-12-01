@@ -1,25 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
-import NikahApplication from '@/models/NikahApplication';
-import NafApplication from '@/models/NafApplication';
 import { getFormConfig } from '@/lib/form-configs';
 import { requireAdmin } from '@/lib/admin';
-import type { Model } from 'mongoose';
-
-const MODELS: Record<string, Model<any>> = {
-  'nikah-aid': NikahApplication,
-  naf: NafApplication,
-  'birth-CertificateReform': NafApplication,
-  birthCertificateReform: NafApplication,
-};
-
-// list column + createdAt/status — এই field গুলোতেই sort allowed
-const SORTABLE_TOPLEVEL: Record<string, string[]> = {
-  'nikah-aid': ['candidateName', 'lookingFor', 'guardianPhone', 'createdAt', 'status'],
-  naf: ['newNameBn', 'phone', 'birthDate', 'createdAt', 'status'],
-  'birth-CertificateReform': ['newNameBn', 'phone', 'birthDate', 'createdAt', 'status'],
-  birthCertificateReform: ['newNameBn', 'phone', 'birthDate', 'createdAt', 'status'],
-};
+import { getFormEntry } from '@/lib/form-registry';
 
 export async function GET(
   request: NextRequest,
@@ -31,7 +14,8 @@ export async function GET(
   }
 
   const { form } = await params;
-  const Model = MODELS[form];
+  const entry = getFormEntry(form);
+  const Model = entry?.model;
   const config = getFormConfig(form);
   if (!Model || !config) {
     return NextResponse.json({ error: 'Not found' }, { status: 404 });
@@ -40,7 +24,7 @@ export async function GET(
   const { searchParams } = new URL(request.url);
   const requestedSort = searchParams.get('sort') || 'createdAt';
   const order = searchParams.get('order') === 'asc' ? 1 : -1;
-  const sortBy = SORTABLE_TOPLEVEL[form].includes(requestedSort)
+  const sortBy = entry!.sortable.includes(requestedSort)
     ? requestedSort
     : 'createdAt';
 

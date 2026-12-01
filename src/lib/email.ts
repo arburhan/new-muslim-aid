@@ -273,7 +273,7 @@ export async function sendNudgeEmail(params: NudgeEmailParams): Promise<boolean>
     const fromEmail = process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER;
     const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://newmuslimaid.com').replace(/\/$/, '');
     const logoUrl = `${siteUrl}/logo.png`;
-    const unsubscribeUrl = `${siteUrl}/api/unsubscribe?token=${params.unsubscribeToken}`;
+    const unsubscribeUrl = `${siteUrl}/api/unsubscribe?token=${encodeURIComponent(params.unsubscribeToken)}`;
     const donationUrl = `${siteUrl}/bn/donation`;
 
     const formattedAmount = new Intl.NumberFormat('bn-BD', {
@@ -457,4 +457,115 @@ export async function sendBirthCerReformRequestEmail(params: BirthCerReformEmail
     console.error('❌ Failed to send affidavit email:', error);
     return false;
   }
+}
+
+/* ============================================================
+ *  স্বেচ্ছাসেবক ও ব্লগ — ছোট notification মেইল
+ * ============================================================ */
+
+function simpleEmailHtml(title: string, bodyHtml: string, ctaUrl?: string, ctaText?: string): string {
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://newmuslimaid.com').replace(/\/$/, '');
+  const cta = ctaUrl
+    ? `<p style="margin:24px 0;"><a href="${escapeHtml(ctaUrl)}" style="background:#059669;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:bold;">${escapeHtml(ctaText || 'দেখুন')}</a></p>`
+    : '';
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"></head>
+<body style="margin:0;padding:24px;background:#f0fdf4;font-family:'Noto Sans Bengali',Arial,sans-serif;">
+  <div style="max-width:560px;margin:0 auto;background:#fff;border-radius:16px;padding:28px;border:1px solid #d1fae5;">
+    <img src="${siteUrl}/logo.png" alt="logo" width="56" height="56" style="border-radius:12px;" />
+    <h2 style="color:#065f46;margin:16px 0 8px;">${escapeHtml(title)}</h2>
+    <div style="color:#374151;font-size:15px;line-height:1.7;">${bodyHtml}</div>
+    ${cta}
+    <p style="color:#9ca3af;font-size:12px;margin-top:24px;">NewMuslim Aid Foundation</p>
+  </div>
+</body></html>`;
+}
+
+async function sendSimpleEmail(to: string | string[], subject: string, html: string): Promise<boolean> {
+  const list = (Array.isArray(to) ? to : [to]).filter((e) => EMAIL_RE.test(e));
+  if (list.length === 0) return false;
+  try {
+    const transporter = getTransporter();
+    const fromName = process.env.SMTP_FROM_NAME || 'NewMuslim Aid Foundation';
+    const fromEmail = process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER;
+    await transporter.sendMail({
+      from: `"${fromName}" <${fromEmail}>`,
+      to: list.join(', '),
+      subject: headerSafe(subject, 150),
+      html,
+    });
+    return true;
+  } catch (error) {
+    console.error('❌ Failed to send email:', error);
+    return false;
+  }
+}
+
+/** স্বেচ্ছাসেবক আবেদন অনুমোদিত / বাতিল হলে আবেদনকারীকে জানানো */
+export async function sendVolunteerStatusEmail(params: {
+  name: string;
+  email: string;
+  status: 'approved' | 'rejected';
+}): Promise<boolean> {
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://newmuslimaid.com').replace(/\/$/, '');
+  const name = escapeHtml(params.name);
+  if (params.status === 'approved') {
+    return sendSimpleEmail(
+      params.email,
+      'স্বেচ্ছাসেবক আবেদন অনুমোদিত হয়েছে — NewMuslim Aid',
+      simpleEmailHtml(
+        'আলহামদুলিল্লাহ! আপনার আবেদন অনুমোদিত হয়েছে',
+        `<p>প্রিয় ${name},</p><p>আপনার স্বেচ্ছাসেবক আবেদন অনুমোদন করা হয়েছে। জাযাকাল্লাহু খাইরান। এখন আপনি ড্যাশবোর্ড থেকে ব্লগ লিখতে পারবেন।</p>`,
+        `${siteUrl}/bn/dashboard/user`,
+        'ড্যাশবোর্ডে যান'
+      )
+    );
+  }
+  return sendSimpleEmail(
+    params.email,
+    'স্বেচ্ছাসেবক আবেদন — NewMuslim Aid',
+    simpleEmailHtml(
+      'আপনার আবেদন সম্পর্কে',
+      `<p>প্রিয় ${name},</p><p>আপনার আগ্রহের জন্য জাযাকাল্লাহু খাইরান। এই মুহূর্তে আপনার স্বেচ্ছাসেবক আবেদনটি অনুমোদন করা সম্ভব হয়নি। প্রয়োজনে আমাদের সাথে যোগাযোগ করুন।</p>`
+    )
+  );
+}
+
+/** ব্লগ পোস্ট অনুমোদিত / বাতিল হলে লেখককে জানানো */
+export async function sendBlogReviewEmail(params: {
+  name: string;
+  email: string;
+  title: string;
+  status: 'approved' | 'rejected';
+  note?: string;
+  postUrl?: string;
+}): Promise<boolean> {
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://newmuslimaid.com').replace(/\/$/, '');
+  const name = escapeHtml(params.name);
+  const title = escapeHtml(params.title);
+  const note = params.note ? `<p><b>রিভিউ মন্তব্য:</b> ${escapeHtml(params.note)}</p>` : '';
+  const approved = params.status === 'approved';
+  return sendSimpleEmail(
+    params.email,
+    approved ? `আপনার লেখা প্রকাশিত হয়েছে: ${params.title}` : `আপনার লেখা সম্পর্কে: ${params.title}`,
+    simpleEmailHtml(
+      approved ? 'আপনার লেখা প্রকাশিত হয়েছে' : 'আপনার লেখাটি আরও সম্পাদনা প্রয়োজন',
+      `<p>প্রিয় ${name},</p><p>"${title}" লেখাটি ${approved ? 'অনুমোদন করে প্রকাশ করা হয়েছে। জাযাকাল্লাহু খাইরান।' : 'এই মুহূর্তে প্রকাশ করা হয়নি। মন্তব্য দেখে সম্পাদনা করে আবার জমা দিতে পারেন।'}</p>${note}`,
+      approved && params.postUrl ? params.postUrl : `${siteUrl}/bn/dashboard/user/blogs`,
+      approved ? 'লেখাটি দেখুন' : 'আমার লেখাগুলো'
+    )
+  );
+}
+
+/** admin দের কাছে নোটিফিকেশন (নতুন স্বেচ্ছাসেবক আবেদন / ব্লগ রিভিউর অনুরোধ) */
+export async function sendAdminNotification(params: {
+  to: string[];
+  subject: string;
+  message: string;
+  url: string;
+}): Promise<boolean> {
+  return sendSimpleEmail(
+    params.to,
+    params.subject,
+    simpleEmailHtml(params.subject, `<p>${escapeHtml(params.message)}</p>`, params.url, 'অ্যাডমিন প্যানেলে দেখুন')
+  );
 }

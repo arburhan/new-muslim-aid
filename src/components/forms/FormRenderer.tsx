@@ -467,7 +467,7 @@ function StepBar({ steps, current }: { steps: Step[]; current: number }) {
 }
 
 /* ---------- একক field render ---------- */
-function Field({
+export function Field({
   field,
   values,
   files,
