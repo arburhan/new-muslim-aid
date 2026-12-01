@@ -11,7 +11,7 @@ export default function ComingSoon({ title, description }: ComingSoonProps) {
             {/* Hero */}
             <div className="bg-linear-to-r from-green-700 via-green-600 to-teal-600 text-white py-16 md:py-20">
                 <div className="container-custom text-center">
-                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-black mb-4">
+                    <h1 className="text-2xl md:text-3xl lg:text-4xl font-black mb-4">
                         {title}
                     </h1>
                     <p className="text-green-200 text-lg">
@@ -27,7 +27,7 @@ export default function ComingSoon({ title, description }: ComingSoonProps) {
                         <div className="w-20 h-20 bg-linear-to-br from-green-500 to-teal-600 rounded-full flex items-center justify-center mx-auto mb-8 animate-pulse">
                             <ClockIcon className="w-10 h-10 text-white" />
                         </div>
-                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+                        <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
                             শীঘ্রই আপডেট করা হবে
                         </h2>
                         <p className="text-gray-600 text-lg leading-relaxed mb-6">

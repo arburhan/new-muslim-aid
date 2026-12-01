@@ -214,7 +214,7 @@ export default function CallbackClient() {
                                 <div className="absolute inset-0 w-24 h-24 rounded-full bg-green-400 opacity-30 animate-ping" />
                             </div>
 
-                            <h1 className="text-3xl md:text-4xl font-black text-gray-900 mb-3">
+                            <h1 className="text-xl md:text-2xl lg:text-3xl font-black text-gray-900 mb-3">
                                 জাযাকাল্লাহু খাইরান! 🤲
                             </h1>
                             <p className="text-gray-600 text-lg leading-relaxed max-w-sm mx-auto">

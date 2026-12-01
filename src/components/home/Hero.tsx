@@ -56,7 +56,7 @@ export default function Hero() {
 
             {/* Enhanced Main Heading - Reduced Size */}
             <div className="space-y-6">
-              <h1 className="text-4xl lg:text-5xl font-black leading-[0.9] text-gray-900">
+              <h1 className="text-3xl md:text-4xl lg:text-[2.75rem] font-black leading-tight text-gray-900">
                 {locale === 'bn' ? (
                   <>
                     <p className='mb-2'>
@@ -153,7 +153,7 @@ export default function Hero() {
                   <Image src={logo} alt="new muslim aid logo" width={100} height={100} className='rounded-xl' />
 
                 </div> */}
-                <h3 className="text-3xl font-bold text-gray-900">
+                <h3 className="text-xl md:text-2xl font-bold text-gray-900">
                   {locale === 'bn' ? 'নিউমুসলিম এইড ফাউন্ডেশন কী?' : 'What is New Muslim Aid Foundation?'}
                 </h3>
                 <h4 className='text-2xl font-bold py-2'>কারা এটি পরিচালনা করেন?</h4>

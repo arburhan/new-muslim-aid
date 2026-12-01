@@ -1,4 +1,5 @@
-import mongoose, { Schema, Document, Model } from 'mongoose';
+import { Schema, Document, Model } from 'mongoose';
+import { defineModel } from '@/lib/model';
 
 export interface IPendingDonation extends Document {
   invoiceNumber: string;
@@ -48,7 +49,6 @@ const PendingDonationSchema = new Schema<IPendingDonation>(
 PendingDonationSchema.index({ createdAt: 1 }, { expireAfterSeconds: 3600 });
 
 const PendingDonation: Model<IPendingDonation> =
-  mongoose.models.PendingDonation ||
-  mongoose.model<IPendingDonation>('PendingDonation', PendingDonationSchema);
+  defineModel<IPendingDonation>('PendingDonation', PendingDonationSchema);
 
 export default PendingDonation;

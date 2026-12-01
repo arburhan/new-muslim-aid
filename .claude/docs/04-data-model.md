@@ -1,6 +1,6 @@
 # 04 · Data model (MongoDB via Mongoose, `src/models`)
 
-All models: `timestamps: true`, exported as `mongoose.models.X || mongoose.model(...)` (HMR-safe). DB default name `NAF`.
+All models: `timestamps: true`, exported via `defineModel(name, schema)` from `@/lib/model` (dev: drops the cached model so schema edits apply after HMR; prod: reuses cache). DB default name `NAF`.
 
 ## User
 `name`(req, ≤100) · `email`(unique, lowercase) · `passwordHash`(bcrypt 12) · `referralCode`(unique) ·

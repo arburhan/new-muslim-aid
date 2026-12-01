@@ -1,4 +1,5 @@
-import mongoose, { Schema, Document, Model, Types } from 'mongoose';
+import { Schema, Document, Model, Types } from 'mongoose';
+import { defineModel } from '@/lib/model';
 
 /**
  * স্বেচ্ছাসেবকদের লেখা ব্লগ পোস্ট।
@@ -48,6 +49,6 @@ BlogPostSchema.index({ status: 1, publishedAt: -1 });
 BlogPostSchema.index({ author: 1, updatedAt: -1 });
 
 const BlogPost: Model<IBlogPost> =
-  mongoose.models.BlogPost || mongoose.model<IBlogPost>('BlogPost', BlogPostSchema);
+  defineModel<IBlogPost>('BlogPost', BlogPostSchema);
 
 export default BlogPost;

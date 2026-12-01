@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
                         <div className="inline-block bg-white/10 backdrop-blur-sm rounded-full px-6 py-2 mb-6">
                             <span className="text-sm font-semibold tracking-wide">Privacy Policy</span>
                         </div>
-                        <h1 className="text-4xl md:text-5xl font-black mb-4 leading-tight">গোপনীয়তা নীতি</h1>
+                        <h1 className="text-2xl md:text-3xl lg:text-4xl font-black mb-4 leading-tight">গোপনীয়তা নীতি</h1>
                         <p className="text-lg md:text-xl text-green-200 leading-relaxed max-w-3xl mx-auto">
                             আপনার ব্যক্তিগত তথ্যের সুরক্ষা ও গোপনীয়তা আমাদের কাছে অত্যন্ত গুরুত্বপূর্ণ
                         </p>

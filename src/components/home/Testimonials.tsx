@@ -94,7 +94,7 @@ export default function Testimonials() {
     >
       <div className="text-center mt-12 mb-12">
         <h2
-          className="text-3xl md:text-4xl font-bold mb-4"
+          className="text-xl md:text-2xl lg:text-3xl font-bold mb-4"
           style={{
             background: 'linear-gradient(90deg, #f59e42, #16a34a)',
             WebkitBackgroundClip: 'text',

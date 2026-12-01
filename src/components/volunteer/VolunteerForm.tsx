@@ -50,7 +50,6 @@ export default function VolunteerForm({ locale, registrationOpen, loggedIn, user
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [needLogin, setNeedLogin] = useState(false);
-  const [done, setDone] = useState('');
 
   if (status === 'approved') {
     return (
@@ -66,11 +65,11 @@ export default function VolunteerForm({ locale, registrationOpen, loggedIn, user
     );
   }
 
-  if (status === 'pending' || done) {
+  if (status === 'pending') {
     return (
-      <StateCard icon={ClockIcon} title={done ? 'আবেদন জমা হয়েছে' : 'আপনার আবেদন পর্যালোচনায় আছে'} tone="amber">
+      <StateCard icon={ClockIcon} title="আপনার আবেদন পর্যালোচনায় আছে" tone="amber">
         <p className="mb-5">
-          {done || 'অ্যাডমিন অনুমোদন দিলে ইমেইলে জানানো হবে, ইনশা আল্লাহ।'}
+          অ্যাডমিন অনুমোদন দিলে ইমেইলে জানানো হবে, ইনশা আল্লাহ। এরপর লগইন করে ব্লগ লিখতে পারবেন।
         </p>
         <Link href={`/${locale}/dashboard/user`} className="text-green-700 font-semibold hover:underline">
           ড্যাশবোর্ডে যান →
@@ -148,9 +147,9 @@ export default function VolunteerForm({ locale, registrationOpen, loggedIn, user
           redirect: false,
         });
       }
-      setDone(data.message || 'আবেদন জমা হয়েছে');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      router.refresh();
+      // সফল হলে আলাদা success পেজে পাঠাই
+      router.push(`/${locale}/volunteer/success`);
+      return;
     } catch {
       setError('সার্ভারে সংযোগ ত্রুটি। আবার চেষ্টা করুন।');
     } finally {

@@ -158,11 +158,11 @@ export default function StatsSection() {
             </span>
           </div> */}
 
-          {/* <h2 className="text-5xl md:text-6xl font-black text-gray-900 mb-6 leading-tight">
+          {/* <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-gray-900 mb-6 leading-tight">
             {locale === 'bn' ? 'আমাদের প্রভাব' : 'Our Impact'}
           </h2> */}
 
-          <h2 className="text-2xl md:text-4xl font-black text-gray-900 mb-6 leading-tight">
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-black text-gray-900 mb-6 leading-tight">
             {locale === 'bn' ? 'ফিতনার জমানায় আমাদের করণীয়' : 'What to do in times of fitna'}
           </h2>
 
@@ -220,7 +220,7 @@ export default function StatsSection() {
         {/* Achievements Section - Fixed Colors */}
         <div className="bg-green-50 rounded-3xl p-12 border border-green-200 mb-16">
           <div className="text-center mb-12">
-            <h3 className="text-4xl font-bold text-gray-900 mb-4">
+            <h3 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
               {locale === 'bn' ? 'আমাদের বিশেষত্ব' : 'What Makes Us Special'}
             </h3>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -258,7 +258,7 @@ export default function StatsSection() {
         {/* Enhanced Commitment Section */}
         <div className="text-center">
           <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-12 shadow-xl border border-gray-100">
-            <h3 className="text-4xl font-bold text-green-700 mb-6">
+            <h3 className="text-xl md:text-2xl lg:text-3xl font-bold text-green-700 mb-6">
               {locale === 'bn' ? 'আমাদের অঙ্গীকার' : 'Our Commitment'}
             </h3>
             <p className="text-2xl text-gray-700 max-w-4xl mx-auto leading-relaxed mb-8 font-light">

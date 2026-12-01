@@ -6,7 +6,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useLocale } from 'next-intl';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import BlogContent from '@/components/blog/BlogContent';
-import { BLOG_LIMITS, BLOG_STATUS_LABELS } from '@/lib/blog-shared';
+import RichTextEditor from '@/components/blog/RichTextEditor';
+import { BLOG_LIMITS, BLOG_STATUS_LABELS, htmlToText, isHtmlContent, legacyToHtml } from '@/lib/blog-shared';
 
 const inputBase =
   'w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-800 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all';
@@ -40,7 +41,9 @@ export default function BlogEditor() {
         } else {
           setTitle(data.post.title || '');
           setExcerpt(data.post.excerpt || '');
-          setContent(data.post.content || '');
+          // পুরনো টেক্সট ফরম্যাটের লেখা এডিটরের জন্য HTML এ রূপান্তর
+          const c: string = data.post.content || '';
+          setContent(c && !isHtmlContent(c) ? legacyToHtml(c) : c);
           setStatus(data.post.status || 'draft');
           setReviewNote(data.post.reviewNote || '');
         }
@@ -79,13 +82,15 @@ export default function BlogEditor() {
     }
   };
 
+  const textLength = htmlToText(content).length;
+
   if (loading) {
     return <div className="p-10 text-center text-gray-400 animate-pulse">লোড হচ্ছে...</div>;
   }
 
   return (
     <div className="min-h-screen bg-linear-to-br from-green-50 via-white to-emerald-50">
-      <div className="max-w-3xl mx-auto px-4 py-8 space-y-4">
+      <div className="max-w-4xl mx-auto px-4 py-8 space-y-4">
         <Link href={`/${locale}/dashboard/user/blogs`} className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-green-700">
           <ArrowLeftIcon className="w-4 h-4" /> আমার ব্লগ
         </Link>
@@ -127,17 +132,18 @@ export default function BlogEditor() {
                 {preview ? 'সম্পাদনায় ফিরুন' : 'প্রিভিউ দেখুন'}
               </button>
             </div>
-            {preview ? (
+            {/* এডিটর লুকিয়ে রাখি (unmount নয়) যাতে undo ইতিহাস হারিয়ে না যায় */}
+            {preview && (
               <div className="rounded-xl border border-gray-200 p-5 min-h-60">
                 <BlogContent content={content} />
               </div>
-            ) : (
-              <textarea className={`${inputBase} resize-y leading-7`} rows={18} value={content}
-                maxLength={BLOG_LIMITS.contentMax} onChange={(e) => setContent(e.target.value)}
-                placeholder={'অনুচ্ছেদের মাঝে একটি ফাঁকা লাইন দিন।\n\n## উপশিরোনাম লিখতে লাইনের শুরুতে ## দিন\n\n> আয়াত বা হাদিস উদ্ধৃত করতে লাইনের শুরুতে > দিন'} />
             )}
+            <div className={preview ? 'hidden' : ''}>
+              <RichTextEditor value={content} onChange={setContent} />
+            </div>
             <p className="text-xs text-gray-400 mt-1">
-              {content.trim().length} অক্ষর (কমপক্ষে {BLOG_LIMITS.contentMin})
+              কমপক্ষে {BLOG_LIMITS.contentMin} অক্ষর লিখতে হবে
+              {textLength < BLOG_LIMITS.contentMin && ` — এখন ${textLength}`}
             </p>
           </div>
         </div>

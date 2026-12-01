@@ -84,7 +84,7 @@ export default function BoardPage() {
             {/* Hero */}
             <div className="bg-linear-to-r from-green-700 via-green-600 to-teal-600 text-white py-16 md:py-20">
                 <div className="container-custom text-center">
-                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-black mb-4">
+                    <h1 className="text-2xl md:text-3xl lg:text-4xl font-black mb-4">
                         পরিচালনা পর্ষদ
                     </h1>
                     <p className="text-green-200 text-lg max-w-2xl mx-auto">

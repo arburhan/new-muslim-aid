@@ -414,3 +414,66 @@
     }
   }
 }
+
+/* ===== ব্লগের rich text — পাঠ ও এডিটর দুই জায়গায় একই স্টাইল ===== */
+.blog-prose {
+  color: #1f2937;
+  font-size: 17px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.blog-prose > * + * { margin-top: 1.1em; }
+.blog-prose h2 { font-size: 1.5rem; line-height: 1.4; font-weight: 700; color: #111827; margin-top: 1.6em; }
+.blog-prose h3 { font-size: 1.25rem; line-height: 1.45; font-weight: 700; color: #111827; margin-top: 1.4em; }
+.blog-prose h4 { font-size: 1.08rem; font-weight: 700; color: #111827; margin-top: 1.2em; }
+.blog-prose a { color: #15803d; text-decoration: underline; text-underline-offset: 3px; }
+.blog-prose a:hover { color: #166534; }
+.blog-prose ul { list-style: disc; padding-left: 1.5em; }
+.blog-prose ol { list-style: decimal; padding-left: 1.5em; }
+.blog-prose li + li { margin-top: 0.3em; }
+.blog-prose li > p { margin: 0; }
+.blog-prose blockquote {
+  border-left: 4px solid #22c55e;
+  background: #f0fdf4;
+  color: #14532d;
+  border-radius: 0.75rem;
+  padding: 0.9em 1.2em;
+}
+.blog-prose blockquote > * + * { margin-top: 0.6em; }
+.blog-prose mark { border-radius: 0.2em; padding: 0 0.15em; }
+.blog-prose code { background: #f3f4f6; border-radius: 0.3em; padding: 0.1em 0.35em; font-size: 0.9em; }
+.blog-prose pre { background: #111827; color: #f9fafb; border-radius: 0.75rem; padding: 1em; overflow-x: auto; font-size: 0.9em; line-height: 1.6; }
+.blog-prose pre code { background: none; padding: 0; color: inherit; }
+.blog-prose hr { border: 0; border-top: 1px solid #e5e7eb; margin: 2em 0; }
+.blog-prose img { max-width: 100%; height: auto; border-radius: 0.75rem; margin-left: auto; margin-right: auto; }
+.blog-prose audio { width: 100%; }
+.blog-prose video { width: 100%; max-height: 70vh; border-radius: 0.75rem; background: #000; }
+.blog-prose div[data-youtube-video] iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+}
+.blog-prose table { width: 100%; border-collapse: collapse; font-size: 0.95em; display: block; overflow-x: auto; }
+.blog-prose th, .blog-prose td { border: 1px solid #d1d5db; padding: 0.5em 0.75em; vertical-align: top; min-width: 80px; }
+.blog-prose th { background: #f0fdf4; font-weight: 700; text-align: left; }
+.blog-prose th > p, .blog-prose td > p { margin: 0; }
+
+/* এডিটর-নির্দিষ্ট */
+.blog-editor .ProseMirror { min-height: 420px; outline: none; padding: 1.25rem; }
+.blog-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #9ca3af;
+  pointer-events: none;
+  height: 0;
+}
+.blog-editor .ProseMirror img.ProseMirror-selectednode,
+.blog-editor .ProseMirror audio.ProseMirror-selectednode,
+.blog-editor .ProseMirror video.ProseMirror-selectednode,
+.blog-editor .ProseMirror div[data-youtube-video].ProseMirror-selectednode { outline: 3px solid #22c55e; border-radius: 0.75rem; }
+.blog-editor .ProseMirror table { display: table; }
+.blog-editor .ProseMirror .selectedCell { background: #dcfce7; }
+.blog-editor .ProseMirror .column-resize-handle { position: absolute; right: -2px; top: 0; bottom: 0; width: 4px; background: #22c55e; pointer-events: none; }
+.blog-editor .ProseMirror .tableWrapper { overflow-x: auto; }
+.blog-editor .ProseMirror td, .blog-editor .ProseMirror th { position: relative; }

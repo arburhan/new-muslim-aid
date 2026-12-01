@@ -29,7 +29,7 @@ export default function AboutPage() {
                                 নিবন্ধন নম্বরঃ RAJS-576/2026
                             </span>
                         </div>
-                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
+                        <h1 className="text-2xl md:text-3xl lg:text-4xl font-black mb-6 leading-tight">
                             নিউমুসলিম এইড ফাউন্ডেশন
                         </h1>
                         <p className="text-xl md:text-2xl font-medium text-green-100 mb-3">
@@ -47,7 +47,7 @@ export default function AboutPage() {
             {/* ========== "কী ও কেন?" — Introduction ========== */}
             <section className="py-16 md:py-20">
                 <div className="container-custom max-w-5xl">
-                    <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-10">
+                    <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 text-center mb-10">
                         <span className="bg-linear-to-r from-green-600 to-teal-600 bg-clip-text text-transparent">
                             নিউমুসলিম এইড ফাউন্ডেশন
                         </span>{" "}
@@ -129,7 +129,7 @@ export default function AboutPage() {
             {/* ========== অফিস ও যোগাযোগ ========== */}
             <section className="py-16 md:py-20">
                 <div className="container-custom max-w-5xl">
-                    <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-14">
+                    <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 text-center mb-14">
                         অফিস ও যোগাযোগ
                     </h2>
 

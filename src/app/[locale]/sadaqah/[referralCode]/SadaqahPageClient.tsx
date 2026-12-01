@@ -54,7 +54,7 @@ export default function SadaqahPageClient({ referrerName, referralCode, donors, 
             সাদকায়ে জারিয়া 🌱
           </div>
 
-          <h1 className="text-3xl md:text-4xl font-black mb-4 leading-tight">
+          <h1 className="text-xl md:text-2xl lg:text-3xl font-black mb-4 leading-tight">
             <span className="text-yellow-400">{referrerName}</span>
             <br />
             <span>আপনাকে দান করতে আমন্ত্রণ জানিয়েছেন</span>

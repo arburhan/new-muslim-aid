@@ -43,7 +43,7 @@ export default function DeeniShikkhaPage() {
               <div className="inline-block bg-white/10 backdrop-blur-sm rounded-full px-5 py-2 mb-4">
                 <span className="text-sm font-semibold tracking-wide">দ্বীনি শিক্ষা বিভাগ</span>
               </div>
-              <h1 className="text-3xl md:text-5xl font-black mb-4 leading-tight">মাদরাসাতুদ দাওয়াহ</h1>
+              <h1 className="text-2xl md:text-3xl lg:text-4xl font-black mb-4 leading-tight">মাদরাসাতুদ দাওয়াহ</h1>
               <p className="text-lg md:text-xl text-indigo-200">(বালিকা ও মহিলা শাখা)</p>
               <p className="text-base md:text-lg text-indigo-300 mt-2">দ্বীনি ও জাগতিক শিক্ষার একটি নির্ভরযোগ্য সমন্বিত মডেল</p>
             </div>
@@ -83,7 +83,7 @@ export default function DeeniShikkhaPage() {
       {/* Features */}
       <section className="py-14 md:py-20">
         <div className="container-custom max-w-5xl">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-12">
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 text-center mb-12">
             <span className="bg-linear-to-r from-indigo-600 to-blue-600 bg-clip-text text-transparent">🏫 আমাদের লক্ষ্য ও বৈশিষ্ট্য</span>
           </h2>
           <p className="text-gray-700 text-lg text-center mb-10 max-w-3xl mx-auto">আমরা কওমি মাদরাসার নেসাবের সাথে আধুনিক স্কুল সিলেবাস ও কম্পিউটার শিক্ষার এক অনন্য সমন্বয় ঘটিয়েছি।</p>
@@ -109,7 +109,7 @@ export default function DeeniShikkhaPage() {
       {/* Departments */}
       <section className="py-14 md:py-20 bg-linear-to-r from-indigo-50 to-blue-50">
         <div className="container-custom max-w-5xl">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-12">📚 আমাদের বিভাগসমূহ</h2>
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 text-center mb-12">📚 আমাদের বিভাগসমূহ</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {departments.map((dept, i) => (
               <div key={i} className="bg-white rounded-2xl p-6 shadow-lg border border-indigo-100 flex items-center gap-4 hover:shadow-xl transition-all duration-300">
@@ -126,7 +126,7 @@ export default function DeeniShikkhaPage() {
       {/* Admission Info */}
       <section className="py-14 md:py-20">
         <div className="container-custom max-w-5xl">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-12">📅 ভর্তি সংক্রান্ত তথ্য (২০২৬)</h2>
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 text-center mb-12">📅 ভর্তি সংক্রান্ত তথ্য (২০২৬)</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="space-y-4">
               {[
@@ -158,7 +158,7 @@ export default function DeeniShikkhaPage() {
             <div className="absolute top-0 left-0 w-40 h-40 bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2" />
             <div className="absolute bottom-0 right-0 w-56 h-56 bg-white/10 rounded-full translate-x-1/3 translate-y-1/3" />
             <div className="relative z-10">
-              <h2 className="text-3xl md:text-4xl font-black mb-4">🤝 মাদরাসার কাজে সহযোগিতা করুন</h2>
+              <h2 className="text-xl md:text-2xl lg:text-3xl font-black mb-4">🤝 মাদরাসার কাজে সহযোগিতা করুন</h2>
               <p className="text-lg md:text-xl text-green-100 mb-4 max-w-2xl mx-auto leading-relaxed">
                 রাসুলুল্লাহ ﷺ বলেছেন: &ldquo;মানুষ মারা গেলে তার আমল বন্ধ হয়ে যায়, তবে তিনটি ছাড়া— সদকায়ে জারিয়াহ, উপকারী জ্ঞান, এবং নেক সন্তান যে তার জন্য দোয়া করে।&rdquo;
               </p>
@@ -177,7 +177,7 @@ export default function DeeniShikkhaPage() {
       {/* Needs & Donor Tiers */}
       <section className="py-14 md:py-20 bg-linear-to-r from-indigo-50 to-blue-50">
         <div className="container-custom max-w-5xl">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-6">এই নেক কাজের অংশীদার হোন</h2>
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 text-center mb-6">এই নেক কাজের অংশীদার হোন</h2>
           <p className="text-gray-600 text-center text-lg mb-10 max-w-3xl mx-auto">মাদরাসাতুদ দাওয়াহ-র পথচলায় আপনার আর্থিক সহায়তা, পরামর্শ ও দোয়া একান্ত কাম্য।</p>
 
           {/* Needs */}
@@ -229,7 +229,7 @@ export default function DeeniShikkhaPage() {
       {/* Contact */}
       <section className="py-14 md:py-20">
         <div className="container-custom max-w-5xl">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-12">📍 আমাদের সাথে যোগাযোগ করুন</h2>
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 text-center mb-12">📍 আমাদের সাথে যোগাযোগ করুন</h2>
           <div className="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 md:p-12">
             <div className="mb-8 pb-8 border-b border-gray-100">
               <h3 className="text-xl font-bold text-indigo-700 mb-1">মুহতামিম</h3>
@@ -267,7 +267,7 @@ export default function DeeniShikkhaPage() {
       {/* Final CTA */}
       <section className="py-14 md:py-20 bg-linear-to-r from-indigo-700 to-blue-700 text-white text-center">
         <div className="container-custom max-w-3xl">
-          <h2 className="text-3xl md:text-4xl font-black mb-4">আসুন, আমরা সবাই মিলে দ্বীনের আলো ছড়িয়ে দিই।</h2>
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-black mb-4">আসুন, আমরা সবাই মিলে দ্বীনের আলো ছড়িয়ে দিই।</h2>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
             <Link href={`/${locale}/donation`} className="bg-white text-indigo-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-indigo-50 transition-all duration-300 shadow-lg">
               💚 দান করুন

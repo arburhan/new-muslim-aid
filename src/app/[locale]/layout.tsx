@@ -76,8 +76,9 @@ export default async function LocaleLayout({
     console.warn('[auth] Session error (ignoring):', error);
   }
 
+  // suppressHydrationWarning: ব্রাউজার এক্সটেনশন (যেমন porda) <html> এ class যোগ করে — শুধু এই ট্যাগের attribute এর জন্য
   return (
-    <html lang={locale} dir="ltr" className={locale === 'bn' ? 'font-bengali' : 'font-english'}>
+    <html lang={locale} dir="ltr" className={locale === 'bn' ? 'font-bengali' : 'font-english'} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

@@ -303,7 +303,7 @@ export default function FormRenderer({ config, hasFiles }: Props) {
 
           {/* Heading and user requested text */}
           <div className="space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight">
+            <h2 className="text-xl md:text-2xl font-black text-gray-900 tracking-tight">
               আলহামদুলিল্লাহ! 🎉
             </h2>
             <p className="text-base sm:text-lg font-bold text-emerald-800 leading-snug">
@@ -353,7 +353,7 @@ export default function FormRenderer({ config, hasFiles }: Props) {
     <div className="max-w-3xl mx-auto px-4 py-8">
       {/* Header */}
       <div className="text-center mb-6">
-        <h1 className="text-2xl lg:text-3xl font-black text-gray-900 mb-2">{config.title}</h1>
+        <h1 className="text-xl md:text-2xl font-black text-gray-900 mb-2">{config.title}</h1>
         {config.description && (
           <p className="text-gray-600 max-w-2xl mx-auto text-sm leading-relaxed">
             {config.description}

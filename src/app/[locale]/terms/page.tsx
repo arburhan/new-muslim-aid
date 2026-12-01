@@ -21,7 +21,7 @@ export default function TermsPage() {
                                 Terms & Conditions
                             </span>
                         </div>
-                        <h1 className="text-4xl md:text-5xl font-black mb-4 leading-tight">
+                        <h1 className="text-2xl md:text-3xl lg:text-4xl font-black mb-4 leading-tight">
                             সেবার শর্তাবলী
                         </h1>
                         <p className="text-lg md:text-xl text-green-200 leading-relaxed max-w-3xl mx-auto">

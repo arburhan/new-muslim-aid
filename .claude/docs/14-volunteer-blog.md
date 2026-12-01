@@ -5,7 +5,7 @@
    States: approved card (link to blogs) · pending/done card · closed card · form. Form = account fields (if logged out) + `volunteerConfig` fields rendered with FormRenderer's exported `Field`.
 2. POST `/api/volunteer/register` → `validateSubmission(volunteerConfig)` + BD phone check.
    Logged-in → sets `volunteerStatus:'pending'` + profile on that user (409 if pending/approved). Logged-out → creates User (bcrypt, referralCode, pending) — **no donation requirement**; existing email → 409 `needLogin`.
-   Client auto-signs-in a newly created account. Admins emailed via `after()`.
+   Client auto-signs-in a newly created account, then `router.push('/bn/volunteer/success')` (static steps page). Admins emailed via `after()`.
 3. Admin `/bn/dashboard/admin/volunteers` → PATCH status → applicant emailed on approve/reject.
 4. Registration switch: SiteSetting `volunteerRegistrationOpen` (default **true** when unset). Closed → page shows "রেজিস্ট্রেশন বন্ধ", API 403. Nav links stay visible.
 
@@ -15,7 +15,16 @@
   Editing an approved post sends it back to review and unpublishes it.
 - Admin UI: `/bn/dashboard/admin/blogs` review modal → approved (sets `publishedAt`) / rejected (note required, emailed) / pending (unpublish) / delete.
 - Public: `/bn/blog` (12/page, `?page=`) and `/bn/blog/<slug>` (only `status:'approved'`; slug must match `^[a-z0-9-]+$`). Nav link "ব্লগ" (`navigation.blog`).
-- Content format (BlogContent): blank-line paragraphs, `## ` heading, `> ` quote. Rendered as text (no HTML) → XSS-safe.
+  Home page: `components/home/LatestUpdates` (async server component) shows latest 3 approved posts; empty → CTA to /volunteer.
+- Editor: `components/blog/RichTextEditor` (Tiptap v3; client-only, `immediatelyRender:false`). Toolbar: headings, font size, bold/italic/underline/strike/code,
+  text colour + highlight, align, lists, quote, code block, hr, link, image/audio/video (upload or https URL), YouTube (nocookie), tables.
+  Custom `audio`/`video` nodes live in that file. Paste/drop of images auto-uploads.
+- Media upload: client-direct Vercel Blob via `POST /api/blog/upload` (needs `canWriteBlog`); rules in `lib/blog-media.ts`
+  (image 5 MB jpg/png/webp/gif · audio 20 MB mp3/m4a/ogg/wav · video 50 MB mp4/webm), path `blog/<kind>/…`.
+- Content format: new posts = HTML. `validateBlogInput` sanitises with `sanitizeBlogHtml` (`lib/blog-html.ts`, isomorphic-dompurify:
+  tag/attr allowlist, style limited to colour/bg/align/font-size, iframes only YouTube embed, media src https only) and counts
+  min/max on plain text (`htmlToText`). `BlogContent` re-sanitises on render (`.blog-prose` styles in globals.css).
+  Legacy plain-text posts (`## ` heading, `> ` quote) still render; the editor converts them with `legacyToHtml`.
 
 ## Before this feature
 No blog existed. `lib/sanity.ts` has unused GROQ `allPosts/postBySlug` queries for a Sanity CMS that was never configured — ignore or delete.

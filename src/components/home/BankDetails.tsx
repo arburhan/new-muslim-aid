@@ -11,7 +11,7 @@ export default function BankDetails() {
         <div className="container-custom py-12">
             {/* Why Donate Section */}
             <div className="mb-20">
-                <h2 className="text-4xl font-bold text-gray-900 text-center mb-12">
+                <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 text-center mb-12">
                     {locale === "bn" ? "কেন দান করবেন?" : "Why Donate?"}
                 </h2>
 
@@ -62,7 +62,7 @@ export default function BankDetails() {
 
             {/* Bank Details Section */}
             <div className="mb-12">
-                <h2 className="text-4xl font-bold text-gray-900 text-center mb-12">
+                <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 text-center mb-12">
                     {locale === "bn" ? "ব্যাংক বিবরণ" : "Bank Details"}
                 </h2>
 
@@ -131,7 +131,7 @@ export default function BankDetails() {
                     <div className="absolute bottom-0 right-0 w-40 h-40 bg-white/10 rounded-full translate-y-20 translate-x-20"></div>
 
                     <div className="relative z-10">
-                        <h2 className="text-2xl lg:text-4xl font-black text-white mb-6">
+                        <h2 className="text-xl md:text-2xl lg:text-3xl font-black text-white mb-6">
                             {locale === 'bn' ? 'দাতা সদস্য হোন' : 'Become a Donor Member'}
                         </h2>
                         <p className="text-lg lg:text-xl text-white/90 font-medium mb-6 leading-relaxed max-w-2xl mx-auto">

@@ -101,7 +101,7 @@ export default function ContactPage() {
       <div className="bg-linear-to-r from-green-600 to-blue-700 text-white py-20">
         <div className="container-custom">
           <div className="text-center">
-            <h1 className="text-5xl lg:text-6xl font-black mb-6">
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-black mb-6">
               {locale === "bn" ? "যোগাযোগ করুন" : "Contact Us"}
             </h1>
             <p className="text-2xl max-w-3xl mx-auto leading-relaxed opacity-90">
@@ -214,7 +214,7 @@ export default function ContactPage() {
 
         {/* Services Section */}
         {/* <div className="mb-20">
-          <h2 className="text-4xl font-bold text-gray-900 text-center mb-12">
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 text-center mb-12">
             {locale === "bn" ? "আমাদের সেবাসমূহ" : "Our Services"}
           </h2>
 
@@ -246,7 +246,7 @@ export default function ContactPage() {
         <div className="max-w-4xl mx-auto">
           <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
             <div className="bg-linear-to-r from-green-600 to-blue-700 text-white p-8">
-              <h2 className="text-3xl font-bold mb-2">
+              <h2 className="text-xl md:text-2xl font-bold mb-2">
                 {locale === 'bn' ? 'আমাদের সাথে যোগাযোগ করুন' : 'Get in Touch'}
               </h2>
               <p className="text-xl opacity-90">
@@ -347,7 +347,7 @@ export default function ContactPage() {
         {/* Emergency Contact */}
         <div className="mt-20 text-center">
           <div className="bg-linear-to-r from-red-600 to-red-500 text-white rounded-3xl p-12 max-w-4xl mx-auto">
-            <h3 className="text-3xl font-bold mb-4">
+            <h3 className="text-xl md:text-2xl font-bold mb-4">
               {locale === "bn"
                 ? "জরুরি সহায়তা প্রয়োজন?"
                 : "Need Emergency Support?"}
@@ -357,7 +357,7 @@ export default function ContactPage() {
                 ? "আমাদের জরুরি হটলাইনে কল করুন। আমরা ২৪/৭ আপনার পাশে আছি।"
                 : "Call our emergency hotline. We are available 24/7."}
             </p>
-            <div className="text-4xl font-bold">01861886162</div>
+            <div className="text-2xl md:text-3xl font-bold">01861886162</div>
           </div>
         </div>
       </div>

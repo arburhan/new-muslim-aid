@@ -49,7 +49,7 @@ export default function ZakatFundPage() {
                             <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
                             নিরাপদ অনলাইন যাকাত
                         </div>
-                        <h1 className="text-xl md:text-3xl lg:text-4xl font-black text-gray-900 leading-tight mb-6">
+                        <h1 className="text-xl md:text-2xl lg:text-3xl font-black text-gray-900 leading-tight mb-6">
                             আপনার{" "}
                             <span className="bg-linear-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
                                 যাকাতে
@@ -84,7 +84,7 @@ export default function ZakatFundPage() {
             <section id="bank-details" className="py-10 md:py-16 bg-white/60 backdrop-blur-sm">
                 <div className="container-custom">
                     <div className="text-center mb-8">
-                        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+                        <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-3">
                             অথবা সরাসরি ব্যাংকে যাকাত দিন
                         </h2>
                         <p className="text-gray-500">

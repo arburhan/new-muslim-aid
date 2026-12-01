@@ -21,7 +21,7 @@ export default async function VolunteerPage({ params }: { params: Promise<{ loca
           <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
           স্বেচ্ছাসেবক দল
         </div>
-        <h1 className="text-xl md:text-3xl lg:text-4xl font-black text-gray-900 leading-tight mb-3">
+        <h1 className="text-xl md:text-2xl lg:text-3xl font-black text-gray-900 leading-tight mb-3">
           নওমুসলিমদের পাশে দাঁড়ান{' '}
           <span className="bg-linear-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
             স্বেচ্ছাসেবক হয়ে

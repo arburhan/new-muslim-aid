@@ -39,7 +39,7 @@ export default function MadrasatudDawah() {
                   </span>
                 </div>
 
-                <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">
+                <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-3">
                   {locale === 'bn' ? 'মাদরাসাতুদ দাওয়াহ' : 'Madrasatud Dawah'}
                 </h2>
 

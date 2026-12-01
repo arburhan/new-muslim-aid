@@ -58,7 +58,6 @@ function HeaderInner() {
 
   const mainNavigation = [
     { name: t('bibaho'), href: `/${locale}/under-development` },
-    { name: t('shelter'), href: `/${locale}/under-development` },
     { name: t('deenShikkha'), href: `/${locale}/deeni-shikkha` },
     { name: t('donation'), href: `/${locale}/donation` },
     { name: t('zakat'), href: `/${locale}/zakat-fund` },
@@ -128,17 +127,14 @@ function HeaderInner() {
         <div className="container-custom">
           <div className="flex items-center justify-between h-16">
             {/* Logo - Fixed Colors */}
-            <Link href={`/${locale}`} className="flex items-center space-x-3 group">
-              <div className="relative">
-                <Image src={logo} alt="new muslim aid logo" width={40} height={40} className='rounded-xl' />
-              </div>
-              <div>
-                <h1 className="text-md lg:text-lg font-bold leading-tight text-gray-900 transition-colors duration-300 group-hover:text-green-700">
+            <Link href={`/${locale}`} className="flex items-center gap-2.5 group shrink-0">
+              <Image src={logo} alt="new muslim aid logo" width={36} height={36} className="rounded-lg shrink-0" />
+              <div className="leading-none">
+                <h1 className="text-[15px] xl:text-base font-bold leading-tight text-gray-900 whitespace-nowrap transition-colors duration-300 group-hover:text-green-700">
                   {locale === 'bn' ? 'নিউমুসলিম এইড ফাউন্ডেশন' : 'New Muslim Aid Foundation'}
                 </h1>
-                <p className="text-xs text-gray-500 font-medium">
-                  <span className=" w-1 h-1 rounded-full" style={{ backgroundColor: 'var(--color-islamic-primary)' }}></span>
-                  <span className="text-[11px]">{locale === 'bn' ? 'সত্যের পথে সহযোগী হই, জান্নাতের পথে এগিয়ে যাই' : 'Let us unite on the path of truth and move forward towards Jannah'}</span>
+                <p className="mt-0.5 text-[11px] xl:text-[12px] leading-tight text-gray-800 whitespace-nowrap">
+                  {locale === 'bn' ? 'সত্যের পথে সহযোগী হই, জান্নাতের পথে এগিয়ে যাই' : 'Let us unite on the path of truth and move forward towards Jannah'}
                 </p>
               </div>
             </Link>
@@ -258,10 +254,10 @@ function HeaderInner() {
                 href="https://docs.google.com/forms/u/0/d/1SuoAiAINk5s2KauBBPRRyye7sezcKmxh3Jm14ahiDjA/edit?fromCopy=true&ct=2"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden md:flex items-center text-white px-2 py-2 rounded-lg font-semibold text-sm transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+                className="hidden md:flex items-center whitespace-nowrap text-white px-2.5 py-1.5 rounded-lg font-medium text-[13px] transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                 style={{ background: `linear-gradient(135deg, var(--color-islamic-primary), var(--color-islamic-secondary))` }}
               >
-                <UserPlusIcon className="w-4 h-4 mr-2 text-white text-[14px]" />
+                <UserPlusIcon className="w-3.5 h-3.5 mr-1.5 text-white" />
                 <span className="text-white">{locale === 'bn' ? 'ইসলাম গ্রহণ কেন জরুরি?' : 'Why accepting Islam is essential?'}</span>
               </a>
 

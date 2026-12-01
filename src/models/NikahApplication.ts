@@ -1,4 +1,5 @@
-import mongoose, { Schema, Document, Model } from 'mongoose';
+import { Schema, Document, Model } from 'mongoose';
+import { defineModel } from '@/lib/model';
 
 /**
  * নিকাহ এইড আবেদন।
@@ -34,7 +35,6 @@ NikahApplicationSchema.index({ createdAt: -1 });
 NikahApplicationSchema.index({ candidateName: 1 });
 
 const NikahApplication: Model<INikahApplication> =
-  mongoose.models.NikahApplication ||
-  mongoose.model<INikahApplication>('NikahApplication', NikahApplicationSchema);
+  defineModel<INikahApplication>('NikahApplication', NikahApplicationSchema);
 
 export default NikahApplication;

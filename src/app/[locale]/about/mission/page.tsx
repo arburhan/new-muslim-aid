@@ -104,7 +104,7 @@ export default function MissionPage() {
             {/* ========== Hero ========== */}
             {/*   <div className="bg-linear-to-r from-green-700 via-green-600 to-teal-600 text-white py-16 md:py-20">
                 <div className="container-custom text-center">
-                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-black mb-4">
+                    <h1 className="text-2xl md:text-3xl lg:text-4xl font-black mb-4">
                         মিশন ও ভিশন
                     </h1>
                     <p className="text-green-200 text-lg max-w-2xl mx-auto">
@@ -117,7 +117,7 @@ export default function MissionPage() {
             <section className="py-16 md:py-20 bg-linear-to-r from-green-600 to-teal-600 text-white">
                 <div className="container-custom max-w-5xl text-center">
                     <LightBulbIcon className="w-16 h-16 mx-auto mb-6 opacity-90" />
-                    <h2 className="text-3xl md:text-4xl font-bold mb-8">
+                    <h2 className="text-xl md:text-2xl lg:text-3xl font-bold mb-8">
                         ফাউন্ডেশনের লক্ষ্য ও উদ্দেশ্য
                     </h2>
                     <p className="text-lg md:text-xl leading-relaxed max-w-4xl mx-auto text-green-100">
@@ -132,7 +132,7 @@ export default function MissionPage() {
             <section className="py-16 md:py-20">
                 <div className="container-custom max-w-6xl">
                     <div className="text-center mb-14">
-                        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                        <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
                             চলমান কার্যক্রম
                         </h2>
                         <p className="text-gray-600 text-lg max-w-2xl mx-auto">
@@ -172,7 +172,7 @@ export default function MissionPage() {
             <section className="py-16 md:py-20 bg-linear-to-br from-gray-50 to-green-50">
                 <div className="container-custom max-w-5xl">
                     <div className="text-center mb-14">
-                        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                        <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
                             ভবিষ্যত পরিকল্পনা
                         </h2>
                         <p className="text-gray-600 text-lg max-w-2xl mx-auto">

@@ -1,4 +1,5 @@
-import mongoose, { Schema, Document, Model } from 'mongoose';
+import { Schema, Document, Model } from 'mongoose';
+import { defineModel } from '@/lib/model';
 
 /**
  * NAF — নওমুসলিমদের জন্ম নিবন্ধনে নাম পরিবর্তন সহায়তা আবেদন।
@@ -37,7 +38,6 @@ NafApplicationSchema.index({ createdAt: -1 });
 NafApplicationSchema.index({ newNameBn: 1 });
 
 const NafApplication: Model<INafApplication> =
-  mongoose.models.NafApplication ||
-  mongoose.model<INafApplication>('NafApplication', NafApplicationSchema);
+  defineModel<INafApplication>('NafApplication', NafApplicationSchema);
 
 export default NafApplication;

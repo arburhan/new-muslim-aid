@@ -51,7 +51,7 @@ export default async function BlogListPage({
   return (
     <div className="min-h-screen bg-linear-to-br from-green-50 via-white to-emerald-50">
       <section className="pt-8 pb-6 text-center px-4">
-        <h1 className="text-xl md:text-3xl lg:text-4xl font-black text-gray-900 mb-3">
+        <h1 className="text-xl md:text-2xl lg:text-3xl font-black text-gray-900 mb-3">
           আমাদের{' '}
           <span className="bg-linear-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">ব্লগ</span>
         </h1>

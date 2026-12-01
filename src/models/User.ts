@@ -1,4 +1,5 @@
-import mongoose, { Schema, Document, Model } from 'mongoose';
+import { Schema, Document, Model } from 'mongoose';
+import { defineModel } from '@/lib/model';
 
 export interface IUser extends Document {
   name: string;
@@ -83,6 +84,6 @@ const UserSchema = new Schema<IUser>(
 // already creates unique indexes automatically.
 
 const User: Model<IUser> =
-  mongoose.models.User || mongoose.model<IUser>('User', UserSchema);
+  defineModel<IUser>('User', UserSchema);
 
 export default User;

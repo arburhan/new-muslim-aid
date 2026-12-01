@@ -46,7 +46,7 @@ export default function AdminHomePage() {
     <div className="min-h-screen bg-linear-to-br from-green-50 via-white to-emerald-50">
       <div className="max-w-4xl mx-auto px-4 py-12">
         <div className="text-center mb-12">
-          <h1 className="text-2xl lg:text-3xl font-black text-gray-900 mb-2">অ্যাডমিন ড্যাশবোর্ড</h1>
+          <h1 className="text-xl md:text-2xl font-black text-gray-900 mb-2">অ্যাডমিন ড্যাশবোর্ড</h1>
           <p className="text-gray-500">যে ফর্মের আবেদন দেখতে চান সেটিতে ক্লিক করুন</p>
         </div>
 

@@ -117,7 +117,7 @@ function DonationFormInner({ pageType = "donation" }: DonationFormProps) {
                         <div className="w-16 h-16 bg-linear-to-br from-green-100 to-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
                             <HeartIcon className="w-8 h-8 text-green-600" />
                         </div>
-                        <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-2">
+                        <h2 className="text-xl md:text-2xl font-black text-gray-900 mb-2">
                             {isZakat ? "যাকাত প্রদান করুন" : "দান করুন"}
                         </h2>
                         <p className="text-gray-500 text-sm">

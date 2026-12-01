@@ -1,4 +1,5 @@
-import mongoose, { Schema, Document, Model } from 'mongoose';
+import { Schema, Document, Model } from 'mongoose';
+import { defineModel } from '@/lib/model';
 
 /**
  * সাইট-ব্যাপী ছোট ছোট সেটিং (key → value)।
@@ -19,7 +20,6 @@ const SiteSettingSchema = new Schema<ISiteSetting>(
 );
 
 const SiteSetting: Model<ISiteSetting> =
-  mongoose.models.SiteSetting ||
-  mongoose.model<ISiteSetting>('SiteSetting', SiteSettingSchema);
+  defineModel<ISiteSetting>('SiteSetting', SiteSettingSchema);
 
 export default SiteSetting;

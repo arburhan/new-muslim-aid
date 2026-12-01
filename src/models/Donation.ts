@@ -1,4 +1,5 @@
-import mongoose, { Schema, Document, Model } from 'mongoose';
+import { Schema, Document, Model } from 'mongoose';
+import { defineModel } from '@/lib/model';
 
 export interface IDonation extends Document {
   donorName: string;
@@ -75,7 +76,6 @@ DonationSchema.index({ referralCode: 1 });
 DonationSchema.index({ date: -1 });
 
 const Donation: Model<IDonation> =
-  mongoose.models.Donation ||
-  mongoose.model<IDonation>('Donation', DonationSchema);
+  defineModel<IDonation>('Donation', DonationSchema);
 
 export default Donation;

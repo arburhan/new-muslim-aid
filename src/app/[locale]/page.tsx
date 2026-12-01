@@ -48,7 +48,7 @@ export default async function HomePage({ params }: Props) {
       {/* Statistics Section */}
       <StatsSection />
       {/* Latest Updates */}
-      <LatestUpdates />
+      <LatestUpdates locale={locale} />
       {/* Testimonials */}
       {/* <Testimonials /> */}
       {/* Call to Action */}

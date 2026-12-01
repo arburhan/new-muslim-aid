@@ -162,7 +162,7 @@ export default function GuidelinesPage() {
             <div className="bg-linear-to-r from-green-600 to-blue-700 text-white py-12">
                 <div className="container-custom">
                     <div className="text-center">
-                        <h1 className="text-5xl lg:text-6xl font-black mb-6">
+                        <h1 className="text-2xl md:text-3xl lg:text-4xl font-black mb-6">
                             {locale === "bn" ? "নওমুসলিমদের জন্য গাইডলাইন" : "Guidelines for New Muslims"}
                         </h1>
                         <p className="text-2xl max-w-3xl mx-auto leading-relaxed opacity-90">
@@ -188,7 +188,7 @@ export default function GuidelinesPage() {
                 {/* Video Tutorials Section */}
                 <div className="mb-20">
                     <div className="text-center mb-12">
-                        <h2 className="text-4xl font-bold text-gray-900 mb-4">
+                        <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
                             {locale === "bn" ? "ভিডিও টিউটোরিয়াল" : "Video Tutorials"}
                         </h2>
                         <p className="text-xl text-gray-600">
@@ -231,7 +231,7 @@ export default function GuidelinesPage() {
                 {/* Scholars Section */}
                 <div className="mb-20">
                     <div className="text-center mb-12">
-                        <h2 className="text-4xl font-bold text-gray-900 mb-4">
+                        <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
                             {locale === "bn" ? "প্রখ্যাত শাইখগণ" : "Renowned Scholars"}
                         </h2>
                         <p className="text-xl text-gray-600">
@@ -268,7 +268,7 @@ export default function GuidelinesPage() {
                 {/* Books Section */}
                 <div className="mb-20">
                     <div className="text-center mb-12">
-                        <h2 className="text-4xl font-bold text-gray-900 mb-4">
+                        <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
                             {locale === "bn" ? "পড়ার জন্য বই" : "Recommended Books"}
                         </h2>
                         <p className="text-xl text-gray-600">
@@ -311,7 +311,7 @@ export default function GuidelinesPage() {
 
                 {/* Call to Action */}
                 <div className="text-center bg-linear-to-r from-green-600 to-blue-600 text-white rounded-3xl p-12 shadow-2xl">
-                    <h3 className="text-3xl font-bold mb-4">
+                    <h3 className="text-xl md:text-2xl font-bold mb-4">
                         {locale === "bn" ? "আরও সাহায্য প্রয়োজন?" : "Need More Help?"}
                     </h3>
                     <p className="text-xl mb-6 opacity-90">

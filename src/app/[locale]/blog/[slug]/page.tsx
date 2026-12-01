@@ -54,7 +54,7 @@ export default async function BlogPostPage({ params }: Props) {
         <Link href={`/${locale}/blog`} className="text-sm text-green-700 font-semibold hover:underline">
           ← সব লেখা
         </Link>
-        <h1 className="text-2xl md:text-4xl font-black text-gray-900 leading-tight mt-4 mb-3">{post.title}</h1>
+        <h1 className="text-xl md:text-2xl lg:text-3xl font-black text-gray-900 leading-tight mt-4 mb-3">{post.title}</h1>
         <p className="text-sm text-gray-500 mb-8">
           ✍️ {post.authorName}
           {date && <> · {date}</>}

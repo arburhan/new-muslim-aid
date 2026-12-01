@@ -28,7 +28,7 @@ export default function CallToAction() {
       </div>
 
       <div className="relative z-10 text-center">
-        <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-6 mt-12">
+        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-6 mt-12">
           {locale === 'bn'
             ? 'ইসলামের পথে যাত্রা শুরু করুন আজই'
             : 'Begin Your Journey to Islam Today'
@@ -153,7 +153,7 @@ export default function CallToAction() {
                   {locale === 'bn' ? 'বিশ্বস্ত এবং নির্ভরযোগ্য' : 'Trusted & Reliable'}
                 </span>
               </div>
-              <h3 className="text-4xl lg:text-5xl font-black mb-6 bg-linear-to-r from-green-900 via-emerald-700 to-green-900 bg-clip-text text-transparent">
+              <h3 className="text-2xl md:text-3xl lg:text-4xl font-black mb-6 bg-linear-to-r from-green-900 via-emerald-700 to-green-900 bg-clip-text text-transparent">
                 {locale === 'bn'
                   ? 'আমরা আপনার পাশে আছি'
                   : 'We Are Here For You'

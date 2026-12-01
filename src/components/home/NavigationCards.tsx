@@ -225,7 +225,7 @@ export default function NavigationCards() {
             </span>
           </div>
 
-          <h2 className="text-2xl lg:text-4xl font-black text-gray-900 mb-6 leading-tight">
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-black text-gray-900 mb-6 leading-tight">
             {t('navigationTitle')}
           </h2>
 
@@ -295,7 +295,7 @@ export default function NavigationCards() {
         {/* Call to Action - Fixed Colors */}
         <div className="text-center mt-20">
           <div className="bg-green-50 rounded-3xl p-12 border border-green-200">
-            <h3 className="text-3xl font-bold text-gray-900 mb-4">
+            <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
               {locale === 'bn' ? 'আরও কোনো প্রশ্ন আছে?' : 'Have More Questions?'}
             </h3>
             <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
