@@ -445,7 +445,9 @@
 .blog-prose pre { background: #111827; color: #f9fafb; border-radius: 0.75rem; padding: 1em; overflow-x: auto; font-size: 0.9em; line-height: 1.6; }
 .blog-prose pre code { background: none; padding: 0; color: inherit; }
 .blog-prose hr { border: 0; border-top: 1px solid #e5e7eb; margin: 2em 0; }
-.blog-prose img { max-width: 100%; height: auto; border-radius: 0.75rem; margin-left: auto; margin-right: auto; }
+.blog-prose img { display: block; max-width: 100%; height: auto; border-radius: 0.75rem; margin-left: auto; margin-right: auto; }
+/* আকার বাছাই না করলে বড় ছবিও পুরো স্ক্রিন দখল করবে না */
+.blog-prose img:not([style*="width"]) { width: auto; max-height: 480px; }
 .blog-prose audio { width: 100%; }
 .blog-prose video { width: 100%; max-height: 70vh; border-radius: 0.75rem; background: #000; }
 .blog-prose div[data-youtube-video] iframe {
@@ -468,6 +470,7 @@
   pointer-events: none;
   height: 0;
 }
+.blog-editor .ProseMirror img { cursor: pointer; }
 .blog-editor .ProseMirror img.ProseMirror-selectednode,
 .blog-editor .ProseMirror audio.ProseMirror-selectednode,
 .blog-editor .ProseMirror video.ProseMirror-selectednode,

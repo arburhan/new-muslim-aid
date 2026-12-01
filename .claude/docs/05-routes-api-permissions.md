@@ -13,10 +13,11 @@ Admin client pages also handle 403 from API (`forbidden` state).
 | POST `/api/auth/register` | must have Successful donation ≥10 by that email | create User + referralCode (409 if exists, 403 if non-donor) |
 | POST `/api/auth/forgot-password` | — (always 200, no enumeration) | token 32B hex, 1h, email link `/bn/auth/reset-password?token=` |
 | POST `/api/auth/reset-password` | valid unexpired token | bcrypt new pw, clear token |
+| POST `/api/auth/verify-email/resend` | session, RL 3/h/user | new email-verify link (see 14) · page `/bn/auth/verify-email?token=` verifies |
 | POST `/api/paystation/initiate` | RL 5/min/IP (lib/rate-limit) | validate, call Paystation, save PendingDonation, return `payment_url` |
 | POST `/api/paystation/verify` | none (server re-checks with Paystation) | on success: save Donation (dedupe trxId); Sheets row + invoice email only first time |
 | POST `/api/paystation/cleanup` | RL 20/min/IP, invoice must match `NMA-…` | delete PendingDonation by invoice |
-| GET `/api/dashboard/my-donations` | session | own successful donations + total |
+| GET `/api/dashboard/my-donations?page=` | session | own successful donations, 10/page; total + count over all |
 | GET `/api/dashboard/referral-donations?page=` | session | grouped referral donors, 10/page |
 | POST `/api/form/nikah-aid` | RL 10/h/IP | JSON body → validateSubmission → NikahApplication |
 | POST `/api/form/birthCertificateReform` | RL 5/h/IP, body ≤1MB | multipart(text + blob URLs) → validate → verify URLs → NafApplication → `after()` docx+email |
@@ -28,7 +29,7 @@ Admin client pages also handle 403 from API (`forbidden` state).
 | GET `/api/unsubscribe?token=<userId>.<hmac>` | HMAC verify | isSubscribed=false → redirect `/bn/unsubscribe?status=` |
 | GET `/api/volunteer/status` | — | {registrationOpen, loggedIn, volunteerStatus, isAdmin, canWriteBlog} |
 | POST `/api/volunteer/register` | RL 5/h/IP, registration open | logged-in: attach profile; else create account (409 `needLogin` if email exists) → pending, notify admins |
-| GET,POST `/api/blog` | session; POST needs canWriteBlog, RL 20/h | my posts / create (`submit` → pending) |
+| GET,POST `/api/blog` | session; POST needs canWriteBlog, RL 20/h | my posts (`?page=`, 10/page) / create (`submit` → pending) |
 | GET,PUT,DELETE `/api/blog/[id]` | own post only (404 otherwise) | read / update (→ draft or pending) / delete |
 | GET `/api/admin/volunteers?status&page` · GET,PATCH `/[id]` | requireAdmin | list+counts / detail / approve·reject·pending (+email) |
 | GET `/api/admin/blogs?status&page` · GET,PATCH,DELETE `/[id]` | requireAdmin | list / full post / approve·reject(note required)·pending (+email) / delete |

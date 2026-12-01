@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
+import { PageHeader } from '@/components/dashboard/DashboardShell';
 import { useSession } from 'next-auth/react';
 import { useLocale } from 'next-intl';
 import Link from 'next/link';
@@ -9,12 +10,11 @@ import {
   LinkIcon,
   ClipboardDocumentIcon,
   CheckIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
   UserGroupIcon,
   CurrencyBangladeshiIcon,
 } from '@heroicons/react/24/outline';
 import VolunteerPanel from '@/components/dashboard/VolunteerPanel';
+import Pagination from '@/components/dashboard/Pagination';
 
 interface MyDonation {
   _id: string;
@@ -42,6 +42,9 @@ export default function DashboardPage() {
   // My donations
   const [myDonations, setMyDonations] = useState<MyDonation[]>([]);
   const [myTotal, setMyTotal] = useState(0);
+  const [myCount, setMyCount] = useState(0);
+  const [myPage, setMyPage] = useState(1);
+  const [myTotalPages, setMyTotalPages] = useState(1);
   const [myLoading, setMyLoading] = useState(true);
 
   // Referral donations
@@ -63,13 +66,15 @@ export default function DashboardPage() {
   const referralCode = (session?.user as { referralCode?: string })?.referralCode;
   const referralLink = referralCode && siteUrl ? `${siteUrl}/${locale}/sadaqah/${referralCode}` : null;
 
-  const fetchMyDonations = useCallback(async () => {
+  const fetchMyDonations = useCallback(async (page: number) => {
     setMyLoading(true);
     try {
-      const res = await fetch('/api/dashboard/my-donations');
+      const res = await fetch(`/api/dashboard/my-donations?page=${page}`);
       const data = await res.json();
       setMyDonations(data.donations || []);
       setMyTotal(data.totalAmount || 0);
+      setMyCount(data.count || 0);
+      setMyTotalPages(data.totalPages || 1);
     } catch {
       /* empty */
     } finally {
@@ -94,8 +99,8 @@ export default function DashboardPage() {
   }, []);
 
   useEffect(() => {
-    fetchMyDonations();
-  }, [fetchMyDonations]);
+    fetchMyDonations(myPage);
+  }, [fetchMyDonations, myPage]);
 
   useEffect(() => {
     fetchReferralDonations(referralPage);
@@ -119,12 +124,13 @@ export default function DashboardPage() {
     new Date(dateStr).toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-green-50 via-white to-emerald-50">
+    <div>
 
-      <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
+      <div className="space-y-6">
+        <PageHeader title="ড্যাশবোর্ড" subtitle="আপনার দান, সাদকায়ে জারিয়া লিঙ্ক ও স্বেচ্ছাসেবক তথ্য" />
 
-        {/* স্বেচ্ছাসেবক / ব্লগ / অ্যাডমিন লিঙ্ক */}
-        <VolunteerPanel locale={locale} />
+        {/* স্বেচ্ছাসেবক অবস্থা */}
+        <VolunteerPanel />
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -136,7 +142,7 @@ export default function DashboardPage() {
               <p className="text-sm text-gray-500 font-medium">আমার মোট দান</p>
             </div>
             <p className="text-2xl font-black text-gray-900">{formatAmount(myTotal)}</p>
-            <p className="text-xs text-gray-400 mt-1">{myDonations.length} টি লেনদেন</p>
+            <p className="text-xs text-gray-400 mt-1">{myCount.toLocaleString('bn-BD')} টি লেনদেন</p>
           </div>
 
           <div className="bg-white rounded-2xl p-6 shadow-sm border border-green-100">
@@ -261,30 +267,8 @@ export default function DashboardPage() {
                 </table>
               </div>
 
-              {/* Pagination */}
-              {referralTotalPages > 1 && (
-                <div className="flex items-center justify-between px-6 py-4 border-t border-gray-100">
-                  <p className="text-sm text-gray-500">
-                    পেজ {referralPage} / {referralTotalPages}
-                  </p>
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() => setReferralPage(p => Math.max(1, p - 1))}
-                      disabled={referralPage === 1}
-                      className="p-2 rounded-xl border border-gray-200 hover:bg-green-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
-                    >
-                      <ChevronLeftIcon className="w-4 h-4 text-gray-600" />
-                    </button>
-                    <button
-                      onClick={() => setReferralPage(p => Math.min(referralTotalPages, p + 1))}
-                      disabled={referralPage === referralTotalPages}
-                      className="p-2 rounded-xl border border-gray-200 hover:bg-green-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
-                    >
-                      <ChevronRightIcon className="w-4 h-4 text-gray-600" />
-                    </button>
-                  </div>
-                </div>
-              )}
+              <Pagination page={referralPage} totalPages={referralTotalPages} onChange={setReferralPage}
+                className="px-6 py-4 border-t border-gray-100" />
             </>
           )}
         </div>
@@ -307,6 +291,7 @@ export default function DashboardPage() {
               </Link>
             </div>
           ) : (
+            <>
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead className="bg-gray-50">
@@ -333,6 +318,9 @@ export default function DashboardPage() {
                 </tbody>
               </table>
             </div>
+            <Pagination page={myPage} totalPages={myTotalPages} onChange={setMyPage}
+              className="px-6 py-4 border-t border-gray-100" />
+            </>
           )}
         </div>
 

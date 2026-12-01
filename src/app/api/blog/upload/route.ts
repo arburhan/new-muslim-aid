@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
-import { getCurrentUser, canWriteBlog } from '@/lib/current-user';
+import { getCurrentUser, canWriteBlog, blogDeniedMessage } from '@/lib/current-user';
 import { rateLimit } from '@/lib/rate-limit';
 import { BLOG_MEDIA, mediaKindOf } from '@/lib/blog-media';
 
@@ -11,7 +11,7 @@ import { BLOG_MEDIA, mediaKindOf } from '@/lib/blog-media';
 export async function POST(request: NextRequest) {
   const user = await getCurrentUser();
   if (!canWriteBlog(user)) {
-    return NextResponse.json({ error: 'ব্লগ লেখার অনুমতি নেই' }, { status: 403 });
+    return NextResponse.json({ error: blogDeniedMessage(user, 'ব্লগ লেখার অনুমতি নেই') }, { status: 403 });
   }
   if (!rateLimit(`blog-upload:${String(user!._id)}`, 60, 60 * 60 * 1000)) {
     return NextResponse.json({ error: 'অনেকবার আপলোড করা হয়েছে। কিছুক্ষণ পর চেষ্টা করুন।' }, { status: 429 });

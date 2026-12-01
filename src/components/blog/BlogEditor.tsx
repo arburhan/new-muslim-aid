@@ -7,6 +7,7 @@ import { useLocale } from 'next-intl';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import BlogContent from '@/components/blog/BlogContent';
 import RichTextEditor from '@/components/blog/RichTextEditor';
+import { PageHeader } from '@/components/dashboard/DashboardShell';
 import { BLOG_LIMITS, BLOG_STATUS_LABELS, htmlToText, isHtmlContent, legacyToHtml } from '@/lib/blog-shared';
 
 const inputBase =
@@ -89,16 +90,16 @@ export default function BlogEditor() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-green-50 via-white to-emerald-50">
-      <div className="max-w-4xl mx-auto px-4 py-8 space-y-4">
+    <div>
+      <div className="max-w-5xl space-y-4">
         <Link href={`/${locale}/dashboard/user/blogs`} className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-green-700">
           <ArrowLeftIcon className="w-4 h-4" /> আমার ব্লগ
         </Link>
 
-        <div className="flex items-center justify-between gap-3">
-          <h1 className="text-2xl font-black text-gray-900">{id ? 'লেখা সম্পাদনা' : 'নতুন লেখা'}</h1>
-          {id && <span className="text-xs px-2 py-1 rounded-full bg-gray-100 text-gray-600">{BLOG_STATUS_LABELS[status]}</span>}
-        </div>
+        <PageHeader
+          title={id ? 'লেখা সম্পাদনা' : 'নতুন লেখা'}
+          actions={id && <span className="text-xs px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 font-medium">{BLOG_STATUS_LABELS[status]}</span>}
+        />
 
         {status === 'approved' && (
           <div className="bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl p-4 text-sm">

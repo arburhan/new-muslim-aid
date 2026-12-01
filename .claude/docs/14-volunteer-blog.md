@@ -6,6 +6,11 @@
 2. POST `/api/volunteer/register` → `validateSubmission(volunteerConfig)` + BD phone check.
    Logged-in → sets `volunteerStatus:'pending'` + profile on that user (409 if pending/approved). Logged-out → creates User (bcrypt, referralCode, pending) — **no donation requirement**; existing email → 409 `needLogin`.
    Client auto-signs-in a newly created account, then `router.push('/bn/volunteer/success')` (static steps page). Admins emailed via `after()`.
+   **Email verification (new accounts only):** register sets `emailVerifyDeadline = now + 2 days` and emails a link
+   (`lib/email-verify.ts`; token sha256-hashed in `emailVerifyTokenHash`, link valid 7 days) → `/bn/auth/verify-email?token=` (server page sets `emailVerifiedAt`, unsets deadline/token).
+   `emailVerifyState(user)`: no deadline or verified → `verified` (old/donor/admin accounts untouched) · before deadline → `grace` (amber banner in user dashboard layout) ·
+   after → `locked` (user dashboard layout shows only `EmailVerifyNotice` lock card; `canWriteBlog` returns false; blog APIs say "verify first").
+   Resend: POST `/api/auth/verify-email/resend` (session, 3/h). Success page shows the verify step when `?verify=1`. Admin volunteer list shows "ইমেইল যাচাই হয়নি" badge.
 3. Admin `/bn/dashboard/admin/volunteers` → PATCH status → applicant emailed on approve/reject.
 4. Registration switch: SiteSetting `volunteerRegistrationOpen` (default **true** when unset). Closed → page shows "রেজিস্ট্রেশন বন্ধ", API 403. Nav links stay visible.
 

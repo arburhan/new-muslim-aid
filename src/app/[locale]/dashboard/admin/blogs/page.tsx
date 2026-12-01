@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { PageHeader } from '@/components/dashboard/DashboardShell';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useLocale } from 'next-intl';
-import { ArrowLeftIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { XMarkIcon } from '@heroicons/react/24/outline';
 import BlogContent from '@/components/blog/BlogContent';
 import { BLOG_STATUS_LABELS } from '@/lib/blog-shared';
 
@@ -42,6 +44,7 @@ const fmt = (d?: string) => (d ? new Date(d).toLocaleDateString('bn-BD', { year:
 
 export default function AdminBlogsPage() {
   const locale = useLocale();
+  const router = useRouter();
   const [tab, setTab] = useState<BStatus | 'all'>('pending');
   const [page, setPage] = useState(1);
   const [rows, setRows] = useState<Row[]>([]);
@@ -80,27 +83,31 @@ export default function AdminBlogsPage() {
   if (forbidden) return <div className="p-10 text-center text-red-600">অনুমতি নেই</div>;
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-green-50 via-white to-emerald-50">
-      <div className="max-w-5xl mx-auto px-4 py-8 space-y-6">
-        <Link href={`/${locale}/dashboard/admin`} className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-green-700">
-          <ArrowLeftIcon className="w-4 h-4" /> অ্যাডমিন ড্যাশবোর্ড
-        </Link>
-        <div className="flex items-center justify-between gap-3">
-          <h1 className="text-2xl font-black text-gray-900">ব্লগ রিভিউ</h1>
-          <Link href={`/${locale}/blog`} target="_blank" className="text-sm text-green-700 font-semibold hover:underline">
-            সাইটে ব্লগ দেখুন →
-          </Link>
-        </div>
+    <div>
+      <div className="space-y-6">
+        <PageHeader
+          title="ব্লগ রিভিউ"
+          subtitle="স্বেচ্ছাসেবকদের জমা দেওয়া লেখা পর্যালোচনা ও প্রকাশ"
+          actions={
+            <Link href={`/${locale}/blog`} target="_blank" className="text-sm text-green-700 font-semibold hover:underline">
+              সাইটে ব্লগ দেখুন →
+            </Link>
+          }
+        />
 
-        <div className="flex flex-wrap gap-2">
+        <div className="inline-flex flex-wrap gap-1 p-1 bg-white border border-gray-200 rounded-xl">
           {TABS.map((t) => (
             <button
               key={t.key}
               onClick={() => { setTab(t.key); setPage(1); setLoading(true); }}
-              className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-all ${tab === t.key ? 'bg-green-600 text-white border-green-600' : 'bg-white text-gray-700 border-gray-200 hover:border-green-300'}`}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors ${tab === t.key ? 'bg-green-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'}`}
             >
               {t.label}
-              {t.key !== 'all' && counts[t.key] ? ` (${counts[t.key]})` : ''}
+              {t.key !== 'all' && counts[t.key] ? (
+                <span className={`text-[11px] px-1.5 rounded-full tabular-nums ${tab === t.key ? 'bg-white/20' : 'bg-gray-100 text-gray-600'}`}>
+                  {counts[t.key]}
+                </span>
+              ) : null}
             </button>
           ))}
         </div>
@@ -143,7 +150,7 @@ export default function AdminBlogsPage() {
           id={selected}
           locale={locale}
           onClose={() => setSelected(null)}
-          onChanged={() => { setSelected(null); setLoading(true); setReload((x) => x + 1); }}
+          onChanged={() => { setSelected(null); setLoading(true); setReload((x) => x + 1); router.refresh(); }}
         />
       )}
     </div>

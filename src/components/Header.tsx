@@ -15,6 +15,7 @@ import {
 } from '@heroicons/react/24/outline';
 
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 
 import logo from '../../public/logo.png';
 
@@ -35,6 +36,8 @@ function HeaderInner() {
   const locale = useLocale();
   const t = useTranslations('navigation');
   const { data: session } = useSession();
+  // ড্যাশবোর্ডে লাল হটলাইন বার দেখানো হবে না
+  const isDashboard = /^\/[^/]+\/dashboard(\/|$)/.test(usePathname() ?? '');
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -92,6 +95,7 @@ function HeaderInner() {
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-200">
       {/* Top Emergency Bar - Fixed */}
+      {!isDashboard && (
       <div className="bg-linear-to-r from-red-600 to-red-500 text-white py-2.5">
         <div className="container-custom">
           <div className="flex items-center justify-between text-sm">
@@ -121,6 +125,7 @@ function HeaderInner() {
           </div>
         </div>
       </div>
+      )}
 
       {/* Main Header - Improved */}
       <div className="bg-white">

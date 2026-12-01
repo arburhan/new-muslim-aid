@@ -530,6 +530,42 @@ export async function sendVolunteerStatusEmail(params: {
   );
 }
 
+/** ইমেইল যাচাইয়ের লিংক (স্বেচ্ছাসেবক রেজিস্ট্রেশনে নতুন অ্যাকাউন্ট) */
+export async function sendVerificationEmail(params: {
+  name: string;
+  email: string;
+  url: string;
+  deadline?: Date;
+}): Promise<boolean> {
+  const name = escapeHtml(params.name);
+  const deadline = params.deadline ? new Date(params.deadline) : null;
+  const timeNote =
+    deadline && deadline.getTime() > Date.now()
+      ? `<p>অনুগ্রহ করে <b>${escapeHtml(formatBnDateTime(deadline))}</b> এর মধ্যে যাচাই করুন। নির্ধারিত সময়ের মধ্যে যাচাই না করলে যাচাই সম্পন্ন না হওয়া পর্যন্ত আপনার অ্যাকাউন্টের সেবাগুলো সাময়িকভাবে বন্ধ থাকবে।</p>`
+      : `<p>যাচাই সম্পন্ন হলেই আপনার অ্যাকাউন্টের সেবাগুলো আবার চালু হয়ে যাবে।</p>`;
+  return sendSimpleEmail(
+    params.email,
+    'আপনার ইমেইল ঠিকানা যাচাই করুন — NewMuslim Aid',
+    simpleEmailHtml(
+      'ইমেইল ঠিকানা যাচাই করুন',
+      `<p>প্রিয় ${name},</p><p>নিউমুসলিম এইড ফাউন্ডেশনে অ্যাকাউন্ট খোলার জন্য ধন্যবাদ। ইমেইল ঠিকানাটি আপনার কিনা নিশ্চিত করতে নিচের বাটনে ক্লিক করুন।</p>${timeNote}<p style="color:#6b7280;font-size:13px;">লিংকটি ৭ দিন পর্যন্ত কার্যকর থাকবে। আপনি এই অ্যাকাউন্ট না খুলে থাকলে ইমেইলটি উপেক্ষা করুন।</p>`,
+      params.url,
+      'ইমেইল যাচাই করুন'
+    )
+  );
+}
+
+function formatBnDateTime(d: Date): string {
+  return d.toLocaleString('bn-BD', {
+    timeZone: 'Asia/Dhaka',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
+
 /** ব্লগ পোস্ট অনুমোদিত / বাতিল হলে লেখককে জানানো */
 export async function sendBlogReviewEmail(params: {
   name: string;

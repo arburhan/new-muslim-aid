@@ -147,8 +147,8 @@ export default function VolunteerForm({ locale, registrationOpen, loggedIn, user
           redirect: false,
         });
       }
-      // সফল হলে আলাদা success পেজে পাঠাই
-      router.push(`/${locale}/volunteer/success`);
+      // সফল হলে আলাদা success পেজে পাঠাই — নতুন অ্যাকাউন্ট হলে ইমেইল যাচাইয়ের ধাপও দেখাবে
+      router.push(`/${locale}/volunteer/success${data.createdAccount ? '?verify=1' : ''}`);
       return;
     } catch {
       setError('সার্ভারে সংযোগ ত্রুটি। আবার চেষ্টা করুন।');

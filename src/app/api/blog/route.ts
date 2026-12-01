@@ -1,24 +1,40 @@
 import { NextRequest, NextResponse, after } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import BlogPost from '@/models/BlogPost';
-import { getCurrentUser, canWriteBlog } from '@/lib/current-user';
+import { getCurrentUser, canWriteBlog, blogDeniedMessage } from '@/lib/current-user';
 import { validateBlogInput, makeSlug, autoExcerpt } from '@/lib/blog';
 import { rateLimit, clientIp } from '@/lib/rate-limit';
 import { notifyAdminsBlogSubmitted } from '@/lib/blog-notify';
 
-/** আমার লেখা ব্লগগুলো (লেখক নিজে) */
-export async function GET() {
+const MY_BLOGS_LIMIT = 10;
+
+/** আমার লেখা ব্লগগুলো (লেখক নিজে) — ?page= অনুযায়ী */
+export async function GET(request: NextRequest) {
   try {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-    await connectDB();
-    const posts = await BlogPost.find({ author: user._id })
-      .sort({ updatedAt: -1 })
-      .select('title slug excerpt status reviewNote submittedAt publishedAt updatedAt createdAt')
-      .lean();
+    const page = Math.max(1, parseInt(request.nextUrl.searchParams.get('page') || '1', 10) || 1);
 
-    return NextResponse.json({ posts, canWrite: canWriteBlog(user) });
+    await connectDB();
+    const filter = { author: user._id };
+    const [posts, total] = await Promise.all([
+      BlogPost.find(filter)
+        .sort({ updatedAt: -1, _id: -1 })
+        .skip((page - 1) * MY_BLOGS_LIMIT)
+        .limit(MY_BLOGS_LIMIT)
+        .select('title slug excerpt status reviewNote submittedAt publishedAt updatedAt createdAt')
+        .lean(),
+      BlogPost.countDocuments(filter),
+    ]);
+
+    return NextResponse.json({
+      posts,
+      canWrite: canWriteBlog(user),
+      total,
+      page,
+      totalPages: Math.max(1, Math.ceil(total / MY_BLOGS_LIMIT)),
+    });
   } catch (err) {
     console.error('❌ My blogs error:', err);
     return NextResponse.json({ error: 'সার্ভারে ত্রুটি হয়েছে' }, { status: 500 });
@@ -31,7 +47,7 @@ export async function POST(request: NextRequest) {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     if (!canWriteBlog(user)) {
-      return NextResponse.json({ error: 'শুধু অনুমোদিত স্বেচ্ছাসেবকরা ব্লগ লিখতে পারবেন' }, { status: 403 });
+      return NextResponse.json({ error: blogDeniedMessage(user) }, { status: 403 });
     }
     if (!rateLimit(`blog-create:${String(user._id)}:${clientIp(request.headers)}`, 20, 60 * 60 * 1000)) {
       return NextResponse.json({ error: 'অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পর চেষ্টা করুন।' }, { status: 429 });

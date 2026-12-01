@@ -1,15 +1,14 @@
 'use client';
 
 import { useEffect, useState, useCallback, use } from 'react';
-import Link from 'next/link';
-import { useLocale } from 'next-intl';
+import { PageHeader } from '@/components/dashboard/DashboardShell';
+import { useRouter } from 'next/navigation';
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
   ChevronUpDownIcon,
   ArrowUpIcon,
   ArrowDownIcon,
-  ArrowLeftIcon,
 } from '@heroicons/react/24/outline';
 import AdminDetailModal from '@/components/forms/AdminDetailModal';
 
@@ -43,7 +42,7 @@ export default function AdminFormListPage({
   params: Promise<{ form: string }>;
 }) {
   const { form } = use(params);
-  const locale = useLocale();
+  const router = useRouter();
 
   const [rows, setRows] = useState<Row[]>([]);
   const [columns, setColumns] = useState<Column[]>([]);
@@ -121,24 +120,12 @@ export default function AdminFormListPage({
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-6xl mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="flex items-center gap-4 mb-6">
-          <Link
-            href={`/${locale}/dashboard/admin`}
-            className="p-2 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 transition-colors"
-          >
-            <ArrowLeftIcon className="w-5 h-5 text-gray-600" />
-          </Link>
-          <div>
-            <h1 className="text-xl lg:text-2xl font-black text-gray-900">{title}</h1>
-            <p className="text-sm text-gray-500">মোট {total} টি আবেদন</p>
-          </div>
-        </div>
+    <div>
+      <div>
+        <PageHeader title={title} subtitle={`মোট ${total} টি আবেদন`} />
 
         {/* Table */}
-        <div className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
           {loading ? (
             <div className="flex items-center justify-center py-20">
               <div className="animate-spin w-8 h-8 border-4 border-green-200 border-t-green-600 rounded-full" />
@@ -247,7 +234,7 @@ export default function AdminFormListPage({
           form={form}
           id={selectedId}
           onClose={() => setSelectedId(null)}
-          onStatusChange={fetchRows}
+          onStatusChange={() => { fetchRows(); router.refresh(); }}
         />
       )}
     </div>

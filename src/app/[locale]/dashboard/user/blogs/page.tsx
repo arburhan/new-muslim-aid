@@ -1,10 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { PageHeader } from '@/components/dashboard/DashboardShell';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
-import { PlusIcon, PencilSquareIcon, TrashIcon, EyeIcon, ArrowLeftIcon } from '@heroicons/react/24/outline';
+import { PlusIcon, PencilSquareIcon, TrashIcon, EyeIcon } from '@heroicons/react/24/outline';
 import { BLOG_STATUS_LABELS } from '@/lib/blog-shared';
+import Pagination from '@/components/dashboard/Pagination';
 
 interface MyPost {
   _id: string;
@@ -29,16 +31,27 @@ export default function MyBlogsPage() {
   const [canWrite, setCanWrite] = useState(false);
   const [loading, setLoading] = useState(true);
   const [reload, setReload] = useState(0);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [total, setTotal] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch('/api/blog');
+        const res = await fetch(`/api/blog?page=${page}`);
         const data = await res.json();
         if (cancelled) return;
+        const pages = data.totalPages || 1;
+        // শেষ পেজের শেষ লেখা মুছলে আগের পেজে ফিরে যাই
+        if (page > pages) {
+          setPage(pages);
+          return;
+        }
         setPosts(data.posts || []);
         setCanWrite(Boolean(data.canWrite));
+        setTotalPages(pages);
+        setTotal(data.total || 0);
       } catch {
         /* empty */
       } finally {
@@ -48,7 +61,7 @@ export default function MyBlogsPage() {
     return () => {
       cancelled = true;
     };
-  }, [reload]);
+  }, [reload, page]);
 
   const remove = async (id: string) => {
     if (!confirm('লেখাটি মুছে ফেলতে চান? এটি আর ফেরত আনা যাবে না।')) return;
@@ -58,23 +71,22 @@ export default function MyBlogsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-green-50 via-white to-emerald-50">
-      <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
-        <Link href={`/${locale}/dashboard/user`} className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-green-700">
-          <ArrowLeftIcon className="w-4 h-4" /> ড্যাশবোর্ড
-        </Link>
-
-        <div className="flex items-center justify-between gap-4">
-          <h1 className="text-2xl font-black text-gray-900">আমার ব্লগ</h1>
-          {canWrite && (
-            <Link
-              href={`/${locale}/dashboard/user/blogs/editor`}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-green-600 text-white text-sm font-bold hover:bg-green-700"
-            >
-              <PlusIcon className="w-4 h-4" /> নতুন লেখা
-            </Link>
-          )}
-        </div>
+    <div>
+      <div className="space-y-6">
+        <PageHeader
+          title="আমার ব্লগ"
+          subtitle={`আপনার লেখা, খসড়া ও রিভিউর অবস্থা${total ? ` — মোট ${total.toLocaleString('bn-BD')}টি` : ''}`}
+          actions={
+            canWrite && (
+              <Link
+                href={`/${locale}/dashboard/user/blogs/editor`}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-green-600 text-white text-sm font-semibold hover:bg-green-700"
+              >
+                <PlusIcon className="w-4 h-4" /> নতুন লেখা
+              </Link>
+            )
+          }
+        />
 
         {loading ? (
           <div className="bg-white rounded-2xl p-8 text-center text-gray-400 animate-pulse">লোড হচ্ছে...</div>
@@ -132,6 +144,8 @@ export default function MyBlogsPage() {
                 </div>
               </div>
             ))}
+            <Pagination page={page} totalPages={totalPages} onChange={(p) => { setPage(p); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              className="pt-2" />
           </div>
         )}
       </div>

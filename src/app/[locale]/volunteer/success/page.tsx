@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
+  AtSymbolIcon,
   CheckIcon,
   DocumentCheckIcon,
   EnvelopeIcon,
@@ -13,8 +14,18 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
+type Step = { icon: typeof CheckIcon; title: string; text: string; done?: boolean; highlight?: boolean };
+
+// নতুন অ্যাকাউন্টের জন্য — ইমেইল যাচাই (২ দিন সময়)
+const verifyStep: Step = {
+  icon: AtSymbolIcon,
+  title: 'ইমেইল যাচাই করুন — ২ দিনের মধ্যে',
+  text: 'আপনার ইমেইলে একটি যাচাই লিংক পাঠানো হয়েছে। লিংকে ক্লিক করে ঠিকানাটি নিশ্চিত করুন। ২ দিনের মধ্যে যাচাই না করলে যাচাই সম্পন্ন না হওয়া পর্যন্ত অ্যাকাউন্টের সেবাগুলো সাময়িকভাবে বন্ধ থাকবে।',
+  highlight: true,
+};
+
 // আবেদন জমার পর কী কী ধাপ বাকি — ক্রমানুসারে
-const steps = [
+const baseSteps: Step[] = [
   {
     icon: DocumentCheckIcon,
     title: 'আবেদন জমা হয়েছে',
@@ -38,8 +49,16 @@ const steps = [
   },
 ];
 
-export default async function VolunteerSuccessPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function VolunteerSuccessPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ verify?: string }>;
+}) {
   const { locale } = await params;
+  const needVerify = (await searchParams).verify === '1';
+  const steps = needVerify ? [baseSteps[0], verifyStep, ...baseSteps.slice(1)] : baseSteps;
 
   return (
     <div className="min-h-screen bg-linear-to-br from-green-50 via-white to-emerald-50 px-4 py-12 md:py-16">
@@ -73,13 +92,17 @@ export default async function VolunteerSuccessPage({ params }: { params: Promise
                 )}
                 <div
                   className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center ${
-                    s.done ? 'bg-green-600 text-white' : 'bg-green-50 text-green-700 border border-green-100'
+                    s.done
+                      ? 'bg-green-600 text-white'
+                      : s.highlight
+                        ? 'bg-amber-100 text-amber-700 border border-amber-200'
+                        : 'bg-green-50 text-green-700 border border-green-100'
                   }`}
                 >
                   <s.icon className="w-5 h-5" />
                 </div>
                 <div className="pt-1">
-                  <p className="font-semibold text-gray-900">{s.title}</p>
+                  <p className={`font-semibold ${s.highlight ? 'text-amber-800' : 'text-gray-900'}`}>{s.title}</p>
                   <p className="text-sm text-gray-600 mt-0.5">{s.text}</p>
                 </div>
               </li>

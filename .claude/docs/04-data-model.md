@@ -5,7 +5,7 @@ All models: `timestamps: true`, exported via `defineModel(name, schema)` from `@
 ## User
 `name`(req, ≤100) · `email`(unique, lowercase) · `passwordHash`(bcrypt 12) · `referralCode`(unique) ·
 `role` 'user'|'admin' (default user) · `isSubscribed`(default true) · `resetToken?` · `resetTokenExpiry?`(1h) ·
-`volunteerStatus` none|pending|approved|rejected (default none, indexed) · `volunteerProfile?` Mixed (volunteerConfig answers) · `volunteerAppliedAt?` · `volunteerReviewedAt?`
+`volunteerStatus` none|pending|approved|rejected (default none, indexed) · `volunteerProfile?` Mixed (volunteerConfig answers) · `volunteerAppliedAt?` · `volunteerReviewedAt?` · `emailVerifiedAt?` · `emailVerifyDeadline?` (set only for volunteer-created accounts) · `emailVerifyTokenHash?` (sparse idx) · `emailVerifyTokenExpiry?`
 
 ## Donation
 `donorName` · `donorEmail`(lowercase) · `donorPhone` · `amount`(Number ≥1) · `transactionId`(unique = Paystation trx_id) ·

@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { PageHeader } from '@/components/dashboard/DashboardShell';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useLocale } from 'next-intl';
-import { ArrowLeftIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { XMarkIcon } from '@heroicons/react/24/outline';
 
 type VStatus = 'pending' | 'approved' | 'rejected';
 
@@ -14,6 +16,7 @@ interface Row {
   volunteerStatus: VStatus;
   volunteerAppliedAt?: string;
   volunteerProfile?: { phone?: string; district?: string };
+  emailUnverified?: boolean;
 }
 
 interface FieldDef {
@@ -40,6 +43,7 @@ const fmt = (d?: string) => (d ? new Date(d).toLocaleDateString('bn-BD', { year:
 
 export default function AdminVolunteersPage() {
   const locale = useLocale();
+  const router = useRouter();
   const [tab, setTab] = useState<VStatus | 'all'>('pending');
   const [page, setPage] = useState(1);
   const [rows, setRows] = useState<Row[]>([]);
@@ -114,15 +118,12 @@ export default function AdminVolunteersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-green-50 via-white to-emerald-50">
-      <div className="max-w-5xl mx-auto px-4 py-8 space-y-6">
-        <Link href={`/${locale}/dashboard/admin`} className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-green-700">
-          <ArrowLeftIcon className="w-4 h-4" /> অ্যাডমিন ড্যাশবোর্ড
-        </Link>
-        <h1 className="text-2xl font-black text-gray-900">স্বেচ্ছাসেবক</h1>
+    <div>
+      <div className="space-y-6">
+        <PageHeader title="স্বেচ্ছাসেবক" subtitle="আবেদন পর্যালোচনা, অনুমোদন ও রেজিস্ট্রেশন নিয়ন্ত্রণ" />
 
         {/* রেজিস্ট্রেশন লিঙ্ক চালু/বন্ধ */}
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex items-center justify-between gap-4">
+        <div className="bg-white rounded-2xl border border-gray-200 p-5 flex items-center justify-between gap-4">
           <div>
             <p className="font-bold text-gray-900">রেজিস্ট্রেশন লিঙ্ক</p>
             <p className="text-sm text-gray-500">
@@ -130,34 +131,41 @@ export default function AdminVolunteersPage() {
               &quot;রেজিস্ট্রেশন বন্ধ&quot; দেখাবে এবং নতুন আবেদন নেওয়া হবে না।
             </p>
           </div>
-          <button
-            onClick={toggleRegistration}
-            disabled={regOpen === null || toggling}
-            aria-pressed={Boolean(regOpen)}
-            className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${regOpen ? 'bg-green-600' : 'bg-gray-300'}`}
-          >
-            <span className={`inline-block h-6 w-6 rounded-full bg-white shadow transition-transform ${regOpen ? 'translate-x-7' : 'translate-x-1'}`} />
-          </button>
+          <div className="flex items-center gap-3 shrink-0">
+            <span className={`text-sm font-semibold ${regOpen ? 'text-green-700' : 'text-gray-500'}`}>
+              {regOpen === null ? '' : regOpen ? 'চালু' : 'বন্ধ'}
+            </span>
+            <button
+              onClick={toggleRegistration}
+              disabled={regOpen === null || toggling}
+              aria-pressed={Boolean(regOpen)}
+              aria-label="রেজিস্ট্রেশন চালু/বন্ধ"
+              className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${regOpen ? 'bg-green-600' : 'bg-gray-300'}`}
+            >
+              <span className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${regOpen ? 'translate-x-6' : 'translate-x-1'}`} />
+            </button>
+          </div>
         </div>
-        <p className="text-sm -mt-4 font-semibold text-right">
-          {regOpen === null ? '' : regOpen ? <span className="text-green-700">চালু আছে</span> : <span className="text-gray-500">বন্ধ আছে</span>}
-        </p>
 
         {/* Tabs */}
-        <div className="flex flex-wrap gap-2">
+        <div className="inline-flex flex-wrap gap-1 p-1 bg-white border border-gray-200 rounded-xl">
           {TABS.map((t) => (
             <button
               key={t.key}
               onClick={() => { setTab(t.key); setPage(1); setLoading(true); }}
-              className={`px-4 py-2 rounded-xl text-sm font-semibold border transition-all ${tab === t.key ? 'bg-green-600 text-white border-green-600' : 'bg-white text-gray-700 border-gray-200 hover:border-green-300'}`}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors ${tab === t.key ? 'bg-green-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'}`}
             >
               {t.label}
-              {t.key !== 'all' && counts[t.key] ? ` (${counts[t.key]})` : ''}
+              {t.key !== 'all' && counts[t.key] ? (
+                <span className={`text-[11px] px-1.5 rounded-full tabular-nums ${tab === t.key ? 'bg-white/20' : 'bg-gray-100 text-gray-600'}`}>
+                  {counts[t.key]}
+                </span>
+              ) : null}
             </button>
           ))}
         </div>
 
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-x-auto">
+        <div className="bg-white rounded-2xl border border-gray-200 overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-gray-50 text-gray-600">
               <tr>
@@ -178,7 +186,14 @@ export default function AdminVolunteersPage() {
                 rows.map((r) => (
                   <tr key={r._id} onClick={() => setSelected(r._id)} className="border-t border-gray-100 hover:bg-green-50 cursor-pointer">
                     <td className="px-4 py-3 font-semibold text-gray-900">{r.name}</td>
-                    <td className="px-4 py-3 text-gray-600">{r.email}</td>
+                    <td className="px-4 py-3 text-gray-600">
+                      {r.email}
+                      {r.emailUnverified && (
+                        <span className="ml-2 text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-semibold whitespace-nowrap">
+                          ইমেইল যাচাই হয়নি
+                        </span>
+                      )}
+                    </td>
                     <td className="px-4 py-3 text-gray-600">{r.volunteerProfile?.phone || '—'}</td>
                     <td className="px-4 py-3 text-gray-600">{r.volunteerProfile?.district || '—'}</td>
                     <td className="px-4 py-3 text-gray-500">{fmt(r.volunteerAppliedAt)}</td>
@@ -207,7 +222,7 @@ export default function AdminVolunteersPage() {
         <VolunteerModal
           id={selected}
           onClose={() => setSelected(null)}
-          onChanged={() => { setSelected(null); setLoading(true); setReload((x) => x + 1); }}
+          onChanged={() => { setSelected(null); setLoading(true); setReload((x) => x + 1); router.refresh(); }}
         />
       )}
     </div>

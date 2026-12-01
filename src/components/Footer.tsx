@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import {
   PhoneIcon,
@@ -21,7 +22,14 @@ const FacebookIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
 );
 
 
+/** ড্যাশবোর্ডে (sidebar layout) ফুটার দেখানো হয় না */
 export default function Footer() {
+  const pathname = usePathname();
+  if (/\/dashboard(\/|$)/.test(pathname)) return null;
+  return <FooterInner />;
+}
+
+function FooterInner() {
   const locale = useLocale();
   const t = useTranslations('footer');
 

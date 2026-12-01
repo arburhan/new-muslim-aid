@@ -61,6 +61,30 @@ const VideoNode = Node.create({
   },
 });
 
+/* ---------- ছবি — প্রস্থ % এ (মোবাইলেও ঠিক থাকে) ---------- */
+
+const IMAGE_SIZES = [
+  { label: 'ছোট', width: '25%' },
+  { label: 'মাঝারি', width: '50%' },
+  { label: 'বড়', width: '75%' },
+  { label: 'পূর্ণ প্রস্থ', width: '100%' },
+] as const;
+
+/** প্রস্থ style="width: 50%" হিসেবে সংরক্ষিত হয় (sanitizer এ width style অনুমোদিত) */
+const BlogImage = Image.extend({
+  addAttributes() {
+    return {
+      ...this.parent?.(),
+      width: {
+        default: null,
+        parseHTML: (el) => (/^\d{1,3}%$/.test(el.style.width) ? el.style.width : null),
+        renderHTML: (attrs) => (attrs.width ? { style: `width: ${attrs.width}` } : {}),
+      },
+      height: { default: null, parseHTML: () => null, renderHTML: () => ({}) },
+    };
+  },
+});
+
 /* ---------- রং ---------- */
 
 const TEXT_COLORS = ['#111827', '#4b5563', '#9ca3af', '#dc2626', '#ea580c', '#ca8a04', '#16a34a', '#0d9488', '#2563eb', '#7c3aed', '#db2777', '#92400e'];
@@ -312,7 +336,7 @@ export default function RichTextEditor({
       FontSize,
       Highlight.configure({ multicolor: true }),
       TextAlign.configure({ types: ['heading', 'paragraph'] }),
-      Image.configure({ allowBase64: false }),
+      BlogImage.configure({ allowBase64: false }),
       Audio,
       VideoNode,
       Youtube.configure({ nocookie: true, width: 640, height: 360 }),
@@ -325,7 +349,13 @@ export default function RichTextEditor({
       attributes: { class: 'blog-prose' },
       // কপি করা বা টেনে আনা ছবি সরাসরি আপলোড
       handlePaste: (_view, event) => handleImageFiles(event.clipboardData?.files),
-      handleDrop: (_view, event) => handleImageFiles((event as DragEvent).dataTransfer?.files),
+      // ফাইল যেখানে ছাড়া হয়েছে সেখানেই বসাই; এডিটরের ভেতরের drag (moved) এ হাত দিই না
+      handleDrop: (view, event, _slice, moved) => {
+        if (moved) return false;
+        const e = event as DragEvent;
+        const pos = view.posAtCoords({ left: e.clientX, top: e.clientY })?.pos;
+        return handleImageFiles(e.dataTransfer?.files, pos);
+      },
     },
     onUpdate: ({ editor }) => onChange(editor.isEmpty ? '' : editor.getHTML()),
   });
@@ -336,17 +366,20 @@ export default function RichTextEditor({
     editorRef.current = editor;
   }, [editor]);
 
-  function handleImageFiles(files?: FileList | null): boolean {
+  function handleImageFiles(files?: FileList | null, pos?: number): boolean {
     const images = Array.from(files || []).filter((f) => f.type.startsWith('image/'));
     if (images.length === 0) return false;
     (async () => {
       setUploadError('');
       setUploading(true);
       try {
-        for (const f of images) {
-          const src = await uploadMedia('image', f);
-          editorRef.current?.chain().focus().setImage({ src }).run();
-        }
+        const srcs: string[] = [];
+        for (const f of images) srcs.push(await uploadMedia('image', f));
+        const nodes = srcs.map((src) => ({ type: 'image', attrs: { src } }));
+        const ed = editorRef.current;
+        if (!ed) return;
+        if (pos !== undefined && pos <= ed.state.doc.content.size) ed.chain().focus().insertContentAt(pos, nodes).run();
+        else ed.chain().focus().insertContent(nodes).run();
       } catch (e) {
         setUploadError(e instanceof Error ? e.message : 'ছবি আপলোড ব্যর্থ হয়েছে');
       } finally {
@@ -369,13 +402,15 @@ export default function RichTextEditor({
         : 'p';
   const fontSize = (editor.getAttributes('textStyle').fontSize as string) || '';
   const inTable = editor.isActive('table');
+  const imageSelected = editor.isActive('image');
+  const imageWidth = (editor.getAttributes('image').width as string | null) || '';
   const words = editor.storage.characterCount.words();
   const chars = editor.storage.characterCount.characters();
 
   return (
     <div className="blog-editor rounded-xl border border-gray-200 bg-white focus-within:border-green-500 focus-within:ring-2 focus-within:ring-green-200 transition-all">
       {/* টুলবার */}
-      <div className="sticky top-0 z-20 flex flex-wrap items-center gap-0.5 p-1.5 border-b border-gray-200 bg-gray-50/95 backdrop-blur rounded-t-xl">
+      <div className="sticky top-[65px] z-20 flex flex-wrap items-center gap-0.5 p-1.5 border-b border-gray-200 bg-gray-50/95 backdrop-blur rounded-t-xl">
         <Btn title="আগের অবস্থায় (Ctrl+Z)" onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()}>
           <Undo2 className="w-4 h-4" />
         </Btn>
@@ -530,6 +565,30 @@ export default function RichTextEditor({
         <Btn title="ফরম্যাট মুছুন" onClick={() => editor.chain().focus().unsetAllMarks().clearNodes().run()}>
           <RemoveFormatting className="w-4 h-4" />
         </Btn>
+
+        {/* ছবি সিলেক্ট করা থাকলে আকার বদলানোর অপশন */}
+        {imageSelected && (
+          <div className="w-full flex flex-wrap items-center gap-1 pt-1.5 mt-1 border-t border-gray-200 text-xs">
+            <span className="text-gray-500 mr-1">ছবির আকার:</span>
+            {IMAGE_SIZES.map((sz) => (
+              <button key={sz.width} type="button" onMouseDown={(e) => e.preventDefault()}
+                onClick={() => editor.chain().focus().updateAttributes('image', { width: sz.width }).run()}
+                className={`px-2 py-1 rounded-md ${imageWidth === sz.width ? 'bg-green-100 text-green-800 font-semibold' : 'hover:bg-gray-100'}`}>
+                {sz.label}
+              </button>
+            ))}
+            <button type="button" onMouseDown={(e) => e.preventDefault()}
+              onClick={() => editor.chain().focus().updateAttributes('image', { width: null }).run()}
+              className={`px-2 py-1 rounded-md ${!imageWidth ? 'bg-green-100 text-green-800 font-semibold' : 'hover:bg-gray-100'}`}>
+              স্বয়ংক্রিয়
+            </button>
+            <button type="button" onMouseDown={(e) => e.preventDefault()}
+              onClick={() => editor.chain().focus().deleteSelection().run()}
+              className="px-2 py-1 rounded-md text-red-600 hover:bg-red-50 inline-flex items-center gap-1 ml-auto">
+              <Trash2 className="w-3.5 h-3.5" /> ছবি মুছুন
+            </button>
+          </div>
+        )}
 
         {/* টেবিলের ভেতরে থাকলে অতিরিক্ত অপশন */}
         {inTable && (

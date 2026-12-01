@@ -1,9 +1,12 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import connectDB from '@/lib/mongodb';
 import Donation from '@/models/Donation';
 
-export async function GET() {
+const LIMIT = 10;
+
+/** আমার দানের ইতিহাস — পেজ অনুযায়ী (?page=), মোট পরিমাণ ও সংখ্যা সব দানের উপর */
+export async function GET(request: NextRequest) {
   try {
     const session = await auth();
 
@@ -11,22 +14,32 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
+    const page = Math.max(1, parseInt(request.nextUrl.searchParams.get('page') || '1', 10) || 1);
+
     await connectDB();
 
-    const donations = await Donation.find({
-      donorEmail: session.user.email,
-      status: 'Successful',
-    })
-      .sort({ date: -1 })
-      .select('donorName amount transactionId paymentMethod type date')
-      .lean();
+    const match = { donorEmail: session.user.email, status: 'Successful' };
+    const [donations, totals] = await Promise.all([
+      Donation.find(match)
+        .sort({ date: -1 })
+        .skip((page - 1) * LIMIT)
+        .limit(LIMIT)
+        .select('donorName amount transactionId paymentMethod type date')
+        .lean(),
+      Donation.aggregate<{ total: number; n: number }>([
+        { $match: match },
+        { $group: { _id: null, total: { $sum: '$amount' }, n: { $sum: 1 } } },
+      ]),
+    ]);
 
-    const totalAmount = donations.reduce((sum, d) => sum + d.amount, 0);
+    const count = totals[0]?.n ?? 0;
 
     return NextResponse.json({
       donations,
-      totalAmount,
-      count: donations.length,
+      totalAmount: totals[0]?.total ?? 0,
+      count,
+      page,
+      totalPages: Math.max(1, Math.ceil(count / LIMIT)),
     });
   } catch (error) {
     console.error('❌ My donations error:', error);

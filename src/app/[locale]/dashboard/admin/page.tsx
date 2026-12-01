@@ -1,75 +1,152 @@
-'use client';
-
 import Link from 'next/link';
-import { useLocale } from 'next-intl';
-import { HeartIcon, DocumentTextIcon, HandRaisedIcon, PencilSquareIcon } from '@heroicons/react/24/outline';
+import type { ComponentType, SVGProps } from 'react';
+import {
+  ArrowRightIcon,
+  BanknotesIcon,
+  DocumentTextIcon,
+  HandRaisedIcon,
+  HeartIcon,
+  NewspaperIcon,
+  UsersIcon,
+} from '@heroicons/react/24/outline';
+import { PageHeader } from '@/components/dashboard/DashboardShell';
+import { getAdminOverview } from '@/lib/admin-stats';
 
-export default function AdminHomePage() {
-  const locale = useLocale();
+export const dynamic = 'force-dynamic';
 
-  const cards = [
-    {
-      slug: 'nikah-aid',
-      title: 'Nikah Aid',
-      subtitle: 'পাত্র/পাত্রীর তথ্য',
-      icon: HeartIcon,
-      gradient: 'from-rose-500 to-pink-500',
-      bg: 'from-rose-50 to-pink-50',
-    },
-    {
-      slug: 'birth-CertificateReform',
-      title: 'Birth Certificate Reform',
-      subtitle: 'জন্ম নিবন্ধনে নাম পরিবর্তন সহায়তা',
-      icon: DocumentTextIcon,
-      gradient: 'from-green-500 to-emerald-500',
-      bg: 'from-green-50 to-emerald-50',
-    },
-    {
-      slug: 'volunteers',
-      title: 'Volunteers',
-      subtitle: 'আবেদন অনুমোদন ও রেজিস্ট্রেশন চালু/বন্ধ',
-      icon: HandRaisedIcon,
-      gradient: 'from-sky-500 to-blue-500',
-      bg: 'from-sky-50 to-blue-50',
-    },
-    {
-      slug: 'blogs',
-      title: 'Blog Review',
-      subtitle: 'স্বেচ্ছাসেবকদের লেখা অনুমোদন',
-      icon: PencilSquareIcon,
-      gradient: 'from-amber-500 to-orange-500',
-      bg: 'from-amber-50 to-orange-50',
-    },
-  ];
+type Icon = ComponentType<SVGProps<SVGSVGElement>>;
+
+const bn = (n: number) => n.toLocaleString('bn-BD');
+const taka = (n: number) => `৳${n.toLocaleString('bn-BD')}`;
+const date = (d?: Date) =>
+  d ? new Date(d).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+
+const FORM_STATUS: Record<string, { label: string; cls: string }> = {
+  new: { label: 'নতুন', cls: 'bg-blue-50 text-blue-700' },
+  reviewed: { label: 'দেখা হয়েছে', cls: 'bg-amber-50 text-amber-700' },
+  contacted: { label: 'যোগাযোগ হয়েছে', cls: 'bg-green-50 text-green-700' },
+  archived: { label: 'আর্কাইভ', cls: 'bg-gray-100 text-gray-600' },
+};
+
+/** "করণীয়" কার্ড — অপেক্ষমাণ কাজের সংখ্যা */
+function ActionCard({ href, icon: Icon, label, value, total, tone }: {
+  href: string; icon: Icon; label: string; value: number; total?: string; tone: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className="group bg-white rounded-2xl border border-gray-200 p-5 hover:border-green-300 hover:shadow-md transition-all"
+    >
+      <div className="flex items-start justify-between">
+        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${tone}`}>
+          <Icon className="w-5 h-5" />
+        </div>
+        <ArrowRightIcon className="w-4 h-4 text-gray-300 group-hover:text-green-600 group-hover:translate-x-0.5 transition-all" />
+      </div>
+      <p className="text-3xl font-bold text-gray-900 mt-4 tabular-nums">{bn(value)}</p>
+      <p className="text-sm text-gray-600 mt-0.5">{label}</p>
+      {total && <p className="text-xs text-gray-400 mt-2">{total}</p>}
+    </Link>
+  );
+}
+
+function Stat({ icon: Icon, label, value, sub }: { icon: Icon; label: string; value: string; sub?: string }) {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="w-9 h-9 rounded-lg bg-gray-50 border border-gray-100 flex items-center justify-center shrink-0">
+        <Icon className="w-5 h-5 text-gray-500" />
+      </div>
+      <div className="min-w-0">
+        <p className="text-xs text-gray-500">{label}</p>
+        <p className="font-semibold text-gray-900 tabular-nums truncate">
+          {value} {sub && <span className="text-xs font-normal text-gray-400">{sub}</span>}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function ListCard({ title, href, empty, children }: { title: string; href: string; empty: boolean; children: React.ReactNode }) {
+  return (
+    <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+      <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-100">
+        <h2 className="font-semibold text-gray-900">{title}</h2>
+        <Link href={href} className="text-xs font-semibold text-green-700 hover:underline">সব দেখুন →</Link>
+      </div>
+      {empty ? <p className="px-5 py-8 text-center text-sm text-gray-400">কিছু নেই</p> : <ul className="divide-y divide-gray-100">{children}</ul>}
+    </div>
+  );
+}
+
+function Row({ href, title, meta, badge }: { href: string; title: string; meta: string; badge?: { label: string; cls: string } }) {
+  return (
+    <li>
+      <Link href={href} className="flex items-center gap-3 px-5 py-3 hover:bg-gray-50 transition-colors">
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-medium text-gray-900 truncate">{title}</p>
+          <p className="text-xs text-gray-500">{meta}</p>
+        </div>
+        {badge && <span className={`text-[11px] px-2 py-0.5 rounded-full font-semibold shrink-0 ${badge.cls}`}>{badge.label}</span>}
+      </Link>
+    </li>
+  );
+}
+
+export default async function AdminOverviewPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const base = `/${locale}/dashboard/admin`;
+  const o = await getAdminOverview();
+  const pendingTotal = o.counts.nikahNew + o.counts.nafNew + o.counts.volunteersPending + o.counts.blogsPending;
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-green-50 via-white to-emerald-50">
-      <div className="max-w-4xl mx-auto px-4 py-12">
-        <div className="text-center mb-12">
-          <h1 className="text-xl md:text-2xl font-black text-gray-900 mb-2">অ্যাডমিন ড্যাশবোর্ড</h1>
-          <p className="text-gray-500">যে ফর্মের আবেদন দেখতে চান সেটিতে ক্লিক করুন</p>
-        </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="ওভারভিউ"
+        subtitle={pendingTotal > 0 ? `আপনার মনোযোগের অপেক্ষায় ${bn(pendingTotal)} টি কাজ` : 'সব কাজ হালনাগাদ আছে, আলহামদুলিল্লাহ'}
+      />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {cards.map((c) => {
-            const Icon = c.icon;
-            return (
-              <Link
-                key={c.slug}
-                href={`/${locale}/dashboard/admin/${c.slug}`}
-                className={`group bg-linear-to-br ${c.bg} rounded-3xl p-8 border-2 border-white shadow-sm hover:shadow-xl transition-all hover:-translate-y-1`}
-              >
-                <div
-                  className={`w-16 h-16 bg-linear-to-br ${c.gradient} rounded-2xl flex items-center justify-center shadow-lg mb-5 group-hover:scale-110 transition-transform`}
-                >
-                  <Icon className="w-8 h-8 text-white" />
-                </div>
-                <h2 className="text-2xl font-black text-gray-900 mb-1">{c.title}</h2>
-                <p className="text-gray-600 text-sm">{c.subtitle}</p>
-              </Link>
-            );
-          })}
-        </div>
+      {/* করণীয় */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <ActionCard href={`${base}/nikah-aid`} icon={HeartIcon} tone="bg-rose-50 text-rose-600"
+          label="নতুন নিকাহ আবেদন" value={o.counts.nikahNew} total={`মোট ${bn(o.nikahTotal)} টি`} />
+        <ActionCard href={`${base}/birth-CertificateReform`} icon={DocumentTextIcon} tone="bg-sky-50 text-sky-600"
+          label="নতুন জন্মনিবন্ধন আবেদন" value={o.counts.nafNew} total={`মোট ${bn(o.nafTotal)} টি`} />
+        <ActionCard href={`${base}/volunteers`} icon={HandRaisedIcon} tone="bg-amber-50 text-amber-600"
+          label="অপেক্ষমাণ স্বেচ্ছাসেবক" value={o.counts.volunteersPending} total={`অনুমোদিত ${bn(o.volunteersApproved)} জন`} />
+        <ActionCard href={`${base}/blogs`} icon={NewspaperIcon} tone="bg-green-50 text-green-600"
+          label="রিভিউর অপেক্ষায় ব্লগ" value={o.counts.blogsPending} total={`প্রকাশিত ${bn(o.blogsPublished)} টি`} />
+      </div>
+
+      {/* সাধারণ পরিসংখ্যান */}
+      <div className="bg-white rounded-2xl border border-gray-200 p-5 grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <Stat icon={BanknotesIcon} label="মোট দান" value={taka(o.donationTotal)} sub={`(${bn(o.donationCount)} টি)`} />
+        <Stat icon={BanknotesIcon} label="মোট যাকাত" value={taka(o.zakatTotal)} sub={`(${bn(o.zakatCount)} টি)`} />
+        <Stat icon={UsersIcon} label="নিবন্ধিত ব্যবহারকারী" value={`${bn(o.users)} জন`} />
+      </div>
+
+      {/* সাম্প্রতিক */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+        <ListCard title="অপেক্ষমাণ স্বেচ্ছাসেবক" href={`${base}/volunteers`} empty={o.recentVolunteers.length === 0}>
+          {o.recentVolunteers.map((v) => (
+            <Row key={String(v._id)} href={`${base}/volunteers`} title={v.name} meta={`আবেদন: ${date(v.volunteerAppliedAt)}`}
+              badge={{ label: 'অপেক্ষমাণ', cls: 'bg-amber-50 text-amber-700' }} />
+          ))}
+        </ListCard>
+        <ListCard title="রিভিউর অপেক্ষায় ব্লগ" href={`${base}/blogs`} empty={o.recentBlogs.length === 0}>
+          {o.recentBlogs.map((b) => (
+            <Row key={String(b._id)} href={`${base}/blogs`} title={b.title} meta={`${b.authorName} · ${date(b.submittedAt)}`} />
+          ))}
+        </ListCard>
+        <ListCard title="সাম্প্রতিক নিকাহ আবেদন" href={`${base}/nikah-aid`} empty={o.recentNikah.length === 0}>
+          {o.recentNikah.map((r) => (
+            <Row key={String(r._id)} href={`${base}/nikah-aid`} title={r.candidateName} meta={date(r.createdAt)} badge={FORM_STATUS[r.status]} />
+          ))}
+        </ListCard>
+        <ListCard title="সাম্প্রতিক জন্মনিবন্ধন আবেদন" href={`${base}/birth-CertificateReform`} empty={o.recentNaf.length === 0}>
+          {o.recentNaf.map((r) => (
+            <Row key={String(r._id)} href={`${base}/birth-CertificateReform`} title={r.newNameBn} meta={date(r.createdAt)} badge={FORM_STATUS[r.status]} />
+          ))}
+        </ListCard>
       </div>
     </div>
   );

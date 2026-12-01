@@ -16,6 +16,13 @@ export interface IUser extends Document {
   volunteerProfile?: Record<string, unknown>;
   volunteerAppliedAt?: Date;
   volunteerReviewedAt?: Date;
+  /** ইমেইল যাচাইয়ের সময় — শুধু যেসব অ্যাকাউন্টে emailVerifyDeadline আছে তাদের জন্য বাধ্যতামূলক */
+  emailVerifiedAt?: Date;
+  /** এই সময়ের মধ্যে যাচাই না করলে অ্যাক্সেস বন্ধ (পুরনো অ্যাকাউন্টে থাকে না = যাচাই লাগবে না) */
+  emailVerifyDeadline?: Date;
+  /** যাচাই লিংকের token এর sha256 hash (আসল token শুধু ইমেইলে থাকে) */
+  emailVerifyTokenHash?: string;
+  emailVerifyTokenExpiry?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -74,6 +81,10 @@ const UserSchema = new Schema<IUser>(
     },
     volunteerAppliedAt: { type: Date, default: undefined },
     volunteerReviewedAt: { type: Date, default: undefined },
+    emailVerifiedAt: { type: Date, default: undefined },
+    emailVerifyDeadline: { type: Date, default: undefined },
+    emailVerifyTokenHash: { type: String, default: undefined, index: { sparse: true } },
+    emailVerifyTokenExpiry: { type: Date, default: undefined },
   },
   {
     timestamps: true,

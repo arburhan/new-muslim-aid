@@ -2,7 +2,7 @@ import { NextRequest, NextResponse, after } from 'next/server';
 import { isValidObjectId } from 'mongoose';
 import connectDB from '@/lib/mongodb';
 import BlogPost from '@/models/BlogPost';
-import { getCurrentUser, canWriteBlog } from '@/lib/current-user';
+import { getCurrentUser, canWriteBlog, blogDeniedMessage } from '@/lib/current-user';
 import { validateBlogInput, autoExcerpt } from '@/lib/blog';
 import { notifyAdminsBlogSubmitted } from '@/lib/blog-notify';
 
@@ -35,7 +35,7 @@ export async function PUT(request: NextRequest, { params }: Ctx) {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     if (!canWriteBlog(user)) {
-      return NextResponse.json({ error: 'শুধু অনুমোদিত স্বেচ্ছাসেবকরা ব্লগ লিখতে পারবেন' }, { status: 403 });
+      return NextResponse.json({ error: blogDeniedMessage(user) }, { status: 403 });
     }
     const { id } = await params;
     if (!isValidObjectId(id)) return NextResponse.json({ error: 'Not found' }, { status: 404 });

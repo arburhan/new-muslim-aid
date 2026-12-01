@@ -29,7 +29,7 @@ export async function GET(request: NextRequest) {
         .sort({ volunteerAppliedAt: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
-        .select('name email volunteerStatus volunteerAppliedAt volunteerReviewedAt volunteerProfile.phone volunteerProfile.district')
+        .select('name email volunteerStatus volunteerAppliedAt volunteerReviewedAt volunteerProfile.phone volunteerProfile.district emailVerifiedAt emailVerifyDeadline')
         .lean(),
       User.countDocuments(filter),
       User.aggregate([
@@ -39,7 +39,11 @@ export async function GET(request: NextRequest) {
     ]);
 
     return NextResponse.json({
-      rows,
+      // ইমেইল যাচাই বাকি থাকলে admin কে দেখাতে; deadline/hash বাইরে পাঠাই না
+      rows: rows.map(({ emailVerifiedAt, emailVerifyDeadline, ...r }) => ({
+        ...r,
+        emailUnverified: !emailVerifiedAt && Boolean(emailVerifyDeadline),
+      })),
       total,
       page,
       totalPages: Math.max(1, Math.ceil(total / limit)),

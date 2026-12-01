@@ -10,6 +10,8 @@ import { isVolunteerRegistrationOpen } from '@/lib/settings';
 import { generateReferralCode } from '@/lib/referral';
 import { getAdminEmails } from '@/lib/admin';
 import { sendAdminNotification } from '@/lib/email';
+import { VERIFY_GRACE_MS, sendNewVerifyEmail } from '@/lib/email-verify';
+import type { IUser } from '@/models/User';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -49,6 +51,7 @@ export async function POST(request: NextRequest) {
     const now = new Date();
     let createdAccount = false;
     let applicantName = '';
+    let newUser: IUser | null = null;
 
     const current = await getCurrentUser();
 
@@ -90,7 +93,7 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      await User.create({
+      newUser = await User.create({
         name: name.trim(),
         email: normalizedEmail,
         passwordHash: await bcrypt.hash(password, 12),
@@ -99,9 +102,23 @@ export async function POST(request: NextRequest) {
         volunteerStatus: 'pending',
         volunteerProfile: answers,
         volunteerAppliedAt: now,
+        // সাথে সাথে login হবে, কিন্তু ২ দিনের মধ্যে ইমেইল যাচাই করতে হবে
+        emailVerifyDeadline: new Date(now.getTime() + VERIFY_GRACE_MS),
       });
       createdAccount = true;
       applicantName = name.trim();
+    }
+
+    // নতুন অ্যাকাউন্ট — যাচাই লিংক পাঠানো (response এর পরে)
+    if (newUser) {
+      const u = newUser;
+      after(async () => {
+        try {
+          await sendNewVerifyEmail(u);
+        } catch (err) {
+          console.error('⚠️ Verify email error:', err);
+        }
+      });
     }
 
     // admin দের জানানো — response এর পরে background এ
