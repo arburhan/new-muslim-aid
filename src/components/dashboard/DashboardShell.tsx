@@ -82,22 +82,22 @@ export default function DashboardShell({ variant, sections, user, switchLink, lo
   const nav = (
     <div className="flex flex-col h-full">
       {/* ব্র্যান্ড */}
-      <div className="flex items-center gap-3 px-4 py-4 border-b border-gray-100">
-        <div className={`w-9 h-9 rounded-xl bg-linear-to-br ${brand.tone} flex items-center justify-center shadow-sm`}>
+      <div className="flex items-center gap-3 px-4 h-16 shrink-0 border-b border-gray-100">
+        <div className={`w-9 h-9 rounded-xl bg-linear-to-br ${brand.tone} flex items-center justify-center shadow-sm ring-1 ring-black/5`}>
           <brand.icon className="w-5 h-5 text-white" />
         </div>
         <div className="min-w-0">
-          <p className="font-bold text-gray-900 leading-tight">{brand.title}</p>
-          <p className="text-[11px] text-gray-500 leading-tight">নিউমুসলিম এইড ফাউন্ডেশন</p>
+          <p className="font-bold text-gray-900 leading-tight truncate">{brand.title}</p>
+          <p className="text-[11px] text-gray-500 leading-tight truncate">নিউমুসলিম এইড ফাউন্ডেশন</p>
         </div>
       </div>
 
-      {/* মেনু */}
-      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+      {/* মেনু — জায়গা কম হলে শুধু এই অংশ scroll হবে */}
+      <nav aria-label="ড্যাশবোর্ড মেনু" className="flex-1 min-h-0 overflow-y-auto overscroll-contain scrollbar-thin px-3 py-3 space-y-4">
         {sections.map((section, si) => (
           <div key={si}>
             {section.title && (
-              <p className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-400">{section.title}</p>
+              <p className="px-3 mb-1 text-[11px] font-semibold tracking-wide text-gray-400">{section.title}</p>
             )}
             <ul className="space-y-0.5">
               {section.items.map((item) => {
@@ -108,16 +108,21 @@ export default function DashboardShell({ variant, sections, user, switchLink, lo
                     <Link
                       href={item.href}
                       aria-current={active ? 'page' : undefined}
-                      className={`group flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors ${
+                      className={`group relative flex items-center gap-3 pl-3 pr-2 py-2 rounded-lg text-sm transition-colors ${
                         active
                           ? 'bg-green-50 text-green-800 font-semibold'
                           : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
                       }`}
                     >
+                      {active && <span aria-hidden className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-green-600" />}
                       <Icon className={`w-5 h-5 shrink-0 ${active ? 'text-green-600' : 'text-gray-400 group-hover:text-gray-600'}`} />
                       <span className="flex-1 truncate">{item.label}</span>
                       {item.badge ? (
-                        <span className="min-w-5 h-5 px-1.5 rounded-full bg-red-500 text-white text-[11px] font-bold flex items-center justify-center">
+                        <span
+                          className={`min-w-5 h-5 px-1.5 rounded-full text-[11px] font-bold tabular-nums flex items-center justify-center ${
+                            active ? 'bg-green-600 text-white' : 'bg-red-50 text-red-600 ring-1 ring-red-100'
+                          }`}
+                        >
                           {item.badge > 99 ? '99+' : item.badge}
                         </span>
                       ) : null}
@@ -130,27 +135,35 @@ export default function DashboardShell({ variant, sections, user, switchLink, lo
         ))}
       </nav>
 
-      {/* নিচের অংশ: অন্য প্যানেল, সাইট, ইউজার, লগআউট */}
-      <div className="border-t border-gray-100 p-3 space-y-0.5">
-        {switchLink && (
-          <Link href={switchLink.href} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900">
-            {(() => {
-              const Icon = ICONS[switchLink.icon];
-              return <Icon className="w-5 h-5 text-gray-400" />;
-            })()}
-            {switchLink.label}
+      {/* নিচের অংশ: অন্য প্যানেল ও সাইটে যাওয়া (পাশাপাশি), তারপর ইউজার + লগআউট */}
+      <div className="shrink-0 border-t border-gray-100 p-3 space-y-3 bg-gray-50/60">
+        <div className={`grid gap-2 ${switchLink ? 'grid-cols-2' : 'grid-cols-1'}`}>
+          {switchLink && (
+            <Link
+              href={switchLink.href}
+              className="flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg bg-white border border-gray-200 text-xs font-medium text-gray-700 hover:border-green-300 hover:text-green-800 transition-colors"
+            >
+              {(() => {
+                const Icon = ICONS[switchLink.icon];
+                return <Icon className="w-4 h-4 shrink-0 text-gray-400" />;
+              })()}
+              <span className="truncate">{switchLink.label}</span>
+            </Link>
+          )}
+          <Link
+            href={`/${locale}`}
+            className="flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg bg-white border border-gray-200 text-xs font-medium text-gray-700 hover:border-green-300 hover:text-green-800 transition-colors"
+          >
+            <GlobeAltIcon className="w-4 h-4 shrink-0 text-gray-400" />
+            <span className="truncate">ওয়েবসাইট</span>
           </Link>
-        )}
-        <Link href={`/${locale}`} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-900">
-          <GlobeAltIcon className="w-5 h-5 text-gray-400" />
-          ওয়েবসাইটে ফিরুন
-        </Link>
-        <div className="flex items-center gap-3 px-3 pt-3 mt-2 border-t border-gray-100">
-          <div className="w-9 h-9 rounded-full bg-green-100 text-green-800 font-bold flex items-center justify-center shrink-0">
+        </div>
+        <div className="flex items-center gap-3 px-1">
+          <div className={`w-9 h-9 rounded-full bg-linear-to-br ${brand.tone} text-white text-sm font-bold flex items-center justify-center shrink-0`}>
             {initials}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-gray-900 truncate">{user.name}</p>
+            <p className="text-sm font-semibold text-gray-900 truncate" title={user.email}>{user.name}</p>
             <p className="text-[11px] text-gray-500 truncate">{user.roleLabel}</p>
           </div>
           <button
@@ -168,11 +181,11 @@ export default function DashboardShell({ variant, sections, user, switchLink, lo
   );
 
   return (
-    <div className="bg-gray-50 min-h-[calc(100vh-65px)]">
-      <div className="max-w-screen-2xl mx-auto lg:flex lg:gap-6 lg:px-6 lg:py-6">
-        {/* ডেস্কটপ sidebar */}
-        <aside className="hidden lg:block w-64 shrink-0">
-          <div className="sticky top-[89px] h-[calc(100vh-113px)] bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+    <div className="bg-gray-50 min-h-[calc(100dvh-65px)]">
+      <div className="lg:flex">
+        {/* ডেস্কটপ sidebar — হেডারের (৬৪px + ১px বর্ডার) ঠিক নিচ থেকে স্ক্রিনের নিচ পর্যন্ত, ফাঁকা জায়গা ছাড়া */}
+        <aside className="hidden lg:block w-64 shrink-0 bg-white border-r border-gray-200">
+          <div className="sticky top-[65px] h-[calc(100dvh-65px)]">
             {nav}
           </div>
         </aside>
@@ -204,7 +217,7 @@ export default function DashboardShell({ variant, sections, user, switchLink, lo
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="absolute top-4 right-3 p-1.5 rounded-lg hover:bg-gray-100"
+                className="absolute top-4 right-3 z-10 p-1.5 rounded-lg hover:bg-gray-100"
                 aria-label="মেনু বন্ধ করুন"
               >
                 <XMarkIcon className="w-5 h-5 text-gray-500" />
@@ -215,7 +228,9 @@ export default function DashboardShell({ variant, sections, user, switchLink, lo
         )}
 
         {/* মূল কনটেন্ট */}
-        <div className="flex-1 min-w-0 px-4 py-6 lg:p-0">{children}</div>
+        <div className="flex-1 min-w-0 px-4 py-6 lg:px-8 lg:py-6">
+          <div className="max-w-screen-xl mx-auto">{children}</div>
+        </div>
       </div>
     </div>
   );

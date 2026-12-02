@@ -38,6 +38,10 @@ export default async function AdminLayout({
         { label: 'ব্লগ রিভিউ', href: `${base}/blogs`, icon: 'blog', badge: c.blogsPending },
       ],
     },
+    {
+      title: 'ব্যবস্থাপনা',
+      items: [{ label: 'অ্যাডমিন', href: `${base}/admins`, icon: 'admin', badge: c.adminsPending }],
+    },
   ];
 
   return (

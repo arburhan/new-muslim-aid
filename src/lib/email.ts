@@ -605,3 +605,35 @@ export async function sendAdminNotification(params: {
     simpleEmailHtml(params.subject, `<p>${escapeHtml(params.message)}</p>`, params.url, 'অ্যাডমিন প্যানেলে দেখুন')
   );
 }
+
+/** অ্যাডমিন আবেদন অনুমোদিত / বাতিল হলে, বা অ্যাডমিন থেকে অপসারণ করলে জানানো */
+export async function sendAdminStatusEmail(params: {
+  name: string;
+  email: string;
+  status: 'approved' | 'rejected' | 'removed';
+}): Promise<boolean> {
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://newmuslimaid.com').replace(/\/$/, '');
+  const name = escapeHtml(params.name);
+  if (params.status === 'approved') {
+    return sendSimpleEmail(
+      params.email,
+      'অ্যাডমিন আবেদন অনুমোদিত হয়েছে — NewMuslim Aid',
+      simpleEmailHtml(
+        'আপনাকে অ্যাডমিন হিসেবে যুক্ত করা হয়েছে',
+        `<p>প্রিয় ${name},</p><p>আপনার অ্যাডমিন আবেদন অনুমোদন করা হয়েছে। লগইন করে অ্যাডমিন প্যানেল ব্যবহার করতে পারবেন।</p>`,
+        `${siteUrl}/bn/dashboard/admin`,
+        'অ্যাডমিন প্যানেল'
+      )
+    );
+  }
+  return sendSimpleEmail(
+    params.email,
+    'অ্যাডমিন অ্যাক্সেস — NewMuslim Aid',
+    simpleEmailHtml(
+      params.status === 'removed' ? 'অ্যাডমিন অ্যাক্সেস সরানো হয়েছে' : 'আপনার অ্যাডমিন আবেদন সম্পর্কে',
+      params.status === 'removed'
+        ? `<p>প্রিয় ${name},</p><p>আপনার অ্যাকাউন্ট থেকে অ্যাডমিন অ্যাক্সেস সরিয়ে নেওয়া হয়েছে। সাধারণ অ্যাকাউন্ট আগের মতোই থাকবে। কোনো প্রশ্ন থাকলে আমাদের সাথে যোগাযোগ করুন।</p>`
+        : `<p>প্রিয় ${name},</p><p>এই মুহূর্তে আপনার অ্যাডমিন আবেদনটি অনুমোদন করা সম্ভব হয়নি। প্রয়োজনে আমাদের সাথে যোগাযোগ করুন।</p>`
+    )
+  );
+}

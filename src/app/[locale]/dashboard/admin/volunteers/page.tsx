@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLocale } from 'next-intl';
 import { XMarkIcon } from '@heroicons/react/24/outline';
+import { useFeedback } from '@/components/ui/Feedback';
 
 type VStatus = 'pending' | 'approved' | 'rejected';
 
@@ -53,6 +54,7 @@ export default function AdminVolunteersPage() {
   const [forbidden, setForbidden] = useState(false);
   const [regOpen, setRegOpen] = useState<boolean | null>(null);
   const [toggling, setToggling] = useState(false);
+  const { toast } = useFeedback();
   const [selected, setSelected] = useState<string | null>(null);
   const [reload, setReload] = useState(0);
 
@@ -104,10 +106,12 @@ export default function AdminVolunteersPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ key: 'volunteerRegistrationOpen', value: !regOpen }),
       });
-      if (res.ok) setRegOpen(!regOpen);
-      else alert('পরিবর্তন করা যায়নি');
+      if (res.ok) {
+        setRegOpen(!regOpen);
+        toast.success(regOpen ? 'স্বেচ্ছাসেবক রেজিস্ট্রেশন বন্ধ করা হয়েছে' : 'স্বেচ্ছাসেবক রেজিস্ট্রেশন চালু করা হয়েছে');
+      } else toast.error('পরিবর্তন করা যায়নি');
     } catch {
-      alert('সার্ভারে সংযোগ ত্রুটি');
+      toast.error('সার্ভারে সংযোগ ত্রুটি');
     } finally {
       setToggling(false);
     }
@@ -233,6 +237,7 @@ function VolunteerModal({ id, onClose, onChanged }: { id: string; onClose: () =>
   const [doc, setDoc] = useState<(Row & { volunteerProfile?: Record<string, unknown>; createdAt?: string }) | null>(null);
   const [fields, setFields] = useState<FieldDef[]>([]);
   const [busy, setBusy] = useState(false);
+  const { toast, confirm } = useFeedback();
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -263,7 +268,10 @@ function VolunteerModal({ id, onClose, onChanged }: { id: string; onClose: () =>
       });
       const data = await res.json();
       if (!res.ok) setError(data.error || 'পরিবর্তন করা যায়নি');
-      else onChanged();
+      else {
+        toast.success(status === 'approved' ? 'আবেদন অনুমোদিত হয়েছে' : status === 'rejected' ? 'আবেদন বাতিল করা হয়েছে' : 'অপেক্ষমাণে ফেরত পাঠানো হয়েছে');
+        onChanged();
+      }
     } catch {
       setError('সার্ভারে সংযোগ ত্রুটি');
     } finally {
@@ -303,7 +311,7 @@ function VolunteerModal({ id, onClose, onChanged }: { id: string; onClose: () =>
                   </button>
                 )}
                 {doc.volunteerStatus !== 'rejected' && (
-                  <button disabled={busy} onClick={() => { if (confirm('আবেদনটি বাতিল করবেন?')) setStatus('rejected'); }} className="px-5 py-2.5 rounded-xl bg-red-50 text-red-700 border border-red-200 font-bold hover:bg-red-100 disabled:opacity-50">
+                  <button disabled={busy} onClick={async () => { if (await confirm({ title: 'আবেদনটি বাতিল করবেন?', message: 'আবেদনকারীকে ইমেইলে জানানো হবে।', confirmLabel: 'বাতিল করুন', cancelLabel: 'ফিরে যান', tone: 'danger' })) setStatus('rejected'); }} className="px-5 py-2.5 rounded-xl bg-red-50 text-red-700 border border-red-200 font-bold hover:bg-red-100 disabled:opacity-50">
                     ✕ বাতিল
                   </button>
                 )}

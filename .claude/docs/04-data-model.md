@@ -5,7 +5,7 @@ All models: `timestamps: true`, exported via `defineModel(name, schema)` from `@
 ## User
 `name`(req, ≤100) · `email`(unique, lowercase) · `passwordHash`(bcrypt 12) · `referralCode`(unique) ·
 `role` 'user'|'admin' (default user) · `isSubscribed`(default true) · `resetToken?` · `resetTokenExpiry?`(1h) ·
-`volunteerStatus` none|pending|approved|rejected (default none, indexed) · `volunteerProfile?` Mixed (volunteerConfig answers) · `volunteerAppliedAt?` · `volunteerReviewedAt?` · `emailVerifiedAt?` · `emailVerifyDeadline?` (set only for volunteer-created accounts) · `emailVerifyTokenHash?` (sparse idx) · `emailVerifyTokenExpiry?`
+`volunteerStatus` none|pending|approved|rejected (default none, indexed) · `volunteerProfile?` Mixed (volunteerConfig answers) · `volunteerAppliedAt?` · `volunteerReviewedAt?` · `emailVerifiedAt?` · `emailVerifyDeadline?` (set only for volunteer-created accounts) · `emailVerifyTokenHash?` (sparse idx) · `emailVerifyTokenExpiry?` · `adminStatus` none|pending|approved|rejected|removed (default none, indexed; DB-made admins stay none) · `adminApplication?` {phone, note} · `adminAppliedAt?` · `adminReviewedAt?`
 
 ## Donation
 `donorName` · `donorEmail`(lowercase) · `donorPhone` · `amount`(Number ≥1) · `transactionId`(unique = Paystation trx_id) ·
@@ -31,6 +31,10 @@ Indexes: {status, publishedAt:-1}, {author, updatedAt:-1}. Author edit → back 
 
 ## SiteSetting
 `key`(unique) · `value` Mixed. Keys + defaults in `lib/settings.ts` (`volunteerRegistrationOpen`: true).
+Key `adminRegistration` (not in settings.ts — managed by `lib/admin-registration.ts`): value `{token, openedAt, openedBy}` or null = closed.
+
+## AdminLog (append-only, no delete API)
+`action` link_opened|link_closed|registered|approved|rejected|removed · `actor` {userId,name,email} snapshot · `target?` same · `note?` (≤500) · `ip?` · `createdAt` (idx -1).
 
 ## Query patterns in use
 - My donations: `find({donorEmail, status:'Successful'}).sort({date:-1})`.

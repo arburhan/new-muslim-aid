@@ -26,3 +26,9 @@ Footer (links, contact, policies), FloatingButtons (WhatsApp/Messenger). Images:
 ## Recent direction (uncommitted diff)
 Header compacted (logo 40px, text-[14px] nav, zakat link added); zakat hero smaller (`text-xl md:text-3xl lg:text-4xl`, `pt-6`).
 Prefer compact typography for new pages.
+
+## Toast & confirm (no browser alert/confirm/prompt)
+`components/ui/Feedback.tsx` — `FeedbackProvider` wraps the app in `[locale]/layout.tsx`.
+`const { toast, confirm } = useFeedback();` → `toast.success|error|info(msg)` (top-right, auto-hide 4s / errors 6s);
+`await confirm({ title, message?, confirmLabel?, cancelLabel?, tone?: 'danger', input?: { label, required?, multiline?, maxLength? } })` → `false | { value }`.
+Never use `window.alert/confirm/prompt`.

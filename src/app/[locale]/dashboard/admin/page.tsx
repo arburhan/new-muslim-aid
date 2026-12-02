@@ -96,7 +96,7 @@ export default async function AdminOverviewPage({ params }: { params: Promise<{ 
   const { locale } = await params;
   const base = `/${locale}/dashboard/admin`;
   const o = await getAdminOverview();
-  const pendingTotal = o.counts.nikahNew + o.counts.nafNew + o.counts.volunteersPending + o.counts.blogsPending;
+  const pendingTotal = o.counts.nikahNew + o.counts.nafNew + o.counts.volunteersPending + o.counts.blogsPending + o.counts.adminsPending;
 
   return (
     <div className="space-y-6">

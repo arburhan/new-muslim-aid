@@ -7,6 +7,7 @@ import { useLocale } from 'next-intl';
 import { PlusIcon, PencilSquareIcon, TrashIcon, EyeIcon } from '@heroicons/react/24/outline';
 import { BLOG_STATUS_LABELS } from '@/lib/blog-shared';
 import Pagination from '@/components/dashboard/Pagination';
+import { useFeedback } from '@/components/ui/Feedback';
 
 interface MyPost {
   _id: string;
@@ -29,6 +30,7 @@ export default function MyBlogsPage() {
   const locale = useLocale();
   const [posts, setPosts] = useState<MyPost[]>([]);
   const [canWrite, setCanWrite] = useState(false);
+  const { toast, confirm } = useFeedback();
   const [loading, setLoading] = useState(true);
   const [reload, setReload] = useState(0);
   const [page, setPage] = useState(1);
@@ -64,10 +66,17 @@ export default function MyBlogsPage() {
   }, [reload, page]);
 
   const remove = async (id: string) => {
-    if (!confirm('লেখাটি মুছে ফেলতে চান? এটি আর ফেরত আনা যাবে না।')) return;
-    const res = await fetch(`/api/blog/${id}`, { method: 'DELETE' });
-    if (res.ok) setReload((r) => r + 1);
-    else alert('মুছতে সমস্যা হয়েছে');
+    const ok = await confirm({ title: 'লেখাটি মুছে ফেলতে চান?', message: 'এটি আর ফেরত আনা যাবে না।', confirmLabel: 'মুছে ফেলুন', cancelLabel: 'ফিরে যান', tone: 'danger' });
+    if (!ok) return;
+    try {
+      const res = await fetch(`/api/blog/${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        setReload((r) => r + 1);
+        toast.success('লেখাটি মুছে ফেলা হয়েছে');
+      } else toast.error('মুছতে সমস্যা হয়েছে');
+    } catch {
+      toast.error('সার্ভারে সংযোগ ত্রুটি');
+    }
   };
 
   return (

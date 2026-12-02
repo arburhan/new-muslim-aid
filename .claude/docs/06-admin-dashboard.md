@@ -17,7 +17,10 @@
   (sections as headings, file fields as links), PATCH status, link to `/docx` download.
 - `volunteers/page.tsx` — registration on/off switch (`/api/admin/settings`), tabs pending/approved/rejected/all with counts, row → modal (profile by volunteerConfig labels) with approve / reject / back-to-pending.
 - `blogs/page.tsx` — tabs pending/approved/rejected/all, card → review modal (BlogContent preview, note textarea; reject needs note), approve&publish / send back / unpublish / delete.
-- No search, filters, export-all, or analytics yet. No admin-user management UI (set `role:'admin'` in DB).
+- `admins/page.tsx` — অ্যাডমিন ব্যবস্থাপনা: registration-link switch (on → secret one-use link `/bn/admin-register?token=` with copy; auto-closes after one application),
+  tabs pending / current admins / rejected / removed with approve·reject·remove, and the AdminLog list (who did what to whom). Public form: `components/admin/AdminRegisterForm`.
+  First admin still has to be made in DB (`role:'admin'`).
+- No search, filters, export-all, or analytics yet.
 
 ## User dashboard (`dashboard/user/page.tsx`, client, 339 lines)
 - Stats: own total + count (`/api/dashboard/my-donations`), referral total + donor count.

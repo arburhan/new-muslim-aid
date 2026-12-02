@@ -8,6 +8,7 @@ import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import BlogContent from '@/components/blog/BlogContent';
 import RichTextEditor from '@/components/blog/RichTextEditor';
 import { PageHeader } from '@/components/dashboard/DashboardShell';
+import { useFeedback } from '@/components/ui/Feedback';
 import { BLOG_LIMITS, BLOG_STATUS_LABELS, htmlToText, isHtmlContent, legacyToHtml } from '@/lib/blog-shared';
 
 const inputBase =
@@ -26,6 +27,7 @@ export default function BlogEditor() {
   const [reviewNote, setReviewNote] = useState('');
   const [loading, setLoading] = useState(Boolean(id));
   const [saving, setSaving] = useState(false);
+  const { toast, confirm } = useFeedback();
   const [preview, setPreview] = useState(false);
   const [error, setError] = useState('');
 
@@ -61,7 +63,10 @@ export default function BlogEditor() {
 
   const save = async (submit: boolean) => {
     setError('');
-    if (submit && !confirm('লেখাটি অ্যাডমিনের রিভিউর জন্য জমা দিতে চান?')) return;
+    if (submit) {
+      const ok = await confirm({ title: 'রিভিউর জন্য জমা দেবেন?', message: 'অ্যাডমিন অনুমোদন দিলে লেখাটি প্রকাশিত হবে।', confirmLabel: 'জমা দিন', cancelLabel: 'ফিরে যান' });
+      if (!ok) return;
+    }
     setSaving(true);
     try {
       const res = await fetch(id ? `/api/blog/${id}` : '/api/blog', {
@@ -75,6 +80,7 @@ export default function BlogEditor() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
+      toast.success(submit ? 'লেখাটি রিভিউর জন্য জমা হয়েছে' : 'খসড়া সংরক্ষিত হয়েছে');
       router.push(`/${locale}/dashboard/user/blogs`);
     } catch {
       setError('সার্ভারে সংযোগ ত্রুটি। আবার চেষ্টা করুন।');

@@ -23,6 +23,12 @@ export interface IUser extends Document {
   /** যাচাই লিংকের token এর sha256 hash (আসল token শুধু ইমেইলে থাকে) */
   emailVerifyTokenHash?: string;
   emailVerifyTokenExpiry?: Date;
+  /** অ্যাডমিন আবেদনের অবস্থা — 'none' মানে কখনো আবেদন করেননি (DB তে সরাসরি বানানো পুরনো admin ও 'none') */
+  adminStatus: 'none' | 'pending' | 'approved' | 'rejected' | 'removed';
+  /** অ্যাডমিন আবেদনের তথ্য (মোবাইল, কেন যুক্ত হতে চান) */
+  adminApplication?: { phone?: string; note?: string };
+  adminAppliedAt?: Date;
+  adminReviewedAt?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -85,6 +91,15 @@ const UserSchema = new Schema<IUser>(
     emailVerifyDeadline: { type: Date, default: undefined },
     emailVerifyTokenHash: { type: String, default: undefined, index: { sparse: true } },
     emailVerifyTokenExpiry: { type: Date, default: undefined },
+    adminStatus: {
+      type: String,
+      enum: ['none', 'pending', 'approved', 'rejected', 'removed'],
+      default: 'none',
+      index: true,
+    },
+    adminApplication: { type: Schema.Types.Mixed, default: undefined },
+    adminAppliedAt: { type: Date, default: undefined },
+    adminReviewedAt: { type: Date, default: undefined },
   },
   {
     timestamps: true,

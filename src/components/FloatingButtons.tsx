@@ -1,6 +1,15 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
+
+/** ড্যাশবোর্ডে (sidebar layout) ভাসমান বাটন দেখানো হয় না — sidebar এর ইউজার অংশ ঢেকে যেত */
 export default function FloatingButtons() {
+    const pathname = usePathname();
+    if (/\/dashboard(\/|$)/.test(pathname)) return null;
+    return <FloatingButtonsInner />;
+}
+
+function FloatingButtonsInner() {
     const whatsappNumber = '8801861886162'; // Bangladesh country code + hotline
     const messengerLink = 'https://m.me/newmuslimaid';
 

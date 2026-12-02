@@ -30,14 +30,8 @@ export default async function middleware(request: NextRequest) {
       return NextResponse.redirect(loginUrl);
     }
 
-    // admin route শুধুমাত্র admin role এর জন্য
-    const isAdminRoute = /^\/[^/]+\/dashboard\/admin(\/|$)/.test(pathname);
-    if (isAdminRoute) {
-      const role = (session.user as { role?: string })?.role;
-      if (role !== 'admin') {
-        return NextResponse.redirect(new URL(`/${locale}/dashboard/user`, request.url));
-      }
-    }
+    // admin route এর role যাচাই এখানে JWT দিয়ে নয় — admin/layout.tsx DB থেকে role দেখে redirect করে।
+    // (নতুন অনুমোদিত admin এর পুরনো token এ role 'user', অপসারিত admin এর token এ 'admin' থেকে যায়)
   }
 
   // Apply next-intl middleware for all other routes

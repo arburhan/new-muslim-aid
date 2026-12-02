@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLocale } from 'next-intl';
 import { XMarkIcon } from '@heroicons/react/24/outline';
+import { useFeedback } from '@/components/ui/Feedback';
 import BlogContent from '@/components/blog/BlogContent';
 import { BLOG_STATUS_LABELS } from '@/lib/blog-shared';
 
@@ -161,6 +162,7 @@ function ReviewModal({ id, locale, onClose, onChanged }: { id: string; locale: s
   const [post, setPost] = useState<FullPost | null>(null);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const { toast, confirm } = useFeedback();
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -204,12 +206,15 @@ function ReviewModal({ id, locale, onClose, onChanged }: { id: string; locale: s
   };
 
   const remove = async () => {
-    if (!confirm('লেখাটি স্থায়ীভাবে মুছে ফেলবেন?')) return;
+    const ok = await confirm({ title: 'লেখাটি স্থায়ীভাবে মুছে ফেলবেন?', message: 'মুছে ফেললে আর ফেরত আনা যাবে না।', confirmLabel: 'মুছে ফেলুন', cancelLabel: 'ফিরে যান', tone: 'danger' });
+    if (!ok) return;
     setBusy(true);
     try {
       const res = await fetch(`/api/admin/blogs/${id}`, { method: 'DELETE' });
-      if (res.ok) onChanged();
-      else setError('মুছতে সমস্যা হয়েছে');
+      if (res.ok) {
+        toast.success('লেখাটি মুছে ফেলা হয়েছে');
+        onChanged();
+      } else setError('মুছতে সমস্যা হয়েছে');
     } catch {
       setError('সার্ভারে সংযোগ ত্রুটি');
     } finally {

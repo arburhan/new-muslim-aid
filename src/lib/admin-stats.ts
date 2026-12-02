@@ -8,13 +8,14 @@ import NafApplication from '@/models/NafApplication';
 /** অ্যাডমিন sidebar ব্যাজ ও ওভারভিউ এর সংখ্যা */
 export async function getAdminCounts() {
   await connectDB();
-  const [nikahNew, nafNew, volunteersPending, blogsPending] = await Promise.all([
+  const [nikahNew, nafNew, volunteersPending, blogsPending, adminsPending] = await Promise.all([
     NikahApplication.countDocuments({ status: 'new' }),
     NafApplication.countDocuments({ status: 'new' }),
     User.countDocuments({ volunteerStatus: 'pending' }),
     BlogPost.countDocuments({ status: 'pending' }),
+    User.countDocuments({ adminStatus: 'pending' }),
   ]);
-  return { nikahNew, nafNew, volunteersPending, blogsPending };
+  return { nikahNew, nafNew, volunteersPending, blogsPending, adminsPending };
 }
 
 /** ওভারভিউ পেজের বিস্তারিত পরিসংখ্যান */

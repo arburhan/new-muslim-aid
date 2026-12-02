@@ -3,7 +3,8 @@
 ## Page protection
 `src/proxy.ts` matcher `['/', '/(bn)/:path*']`:
 - `/<loc>/dashboard...` needs session → else `/<loc>/auth/login?callbackUrl=<path>`.
-- `/<loc>/dashboard/admin...` needs `role==='admin'` → else `/<loc>/dashboard/user`.
+- `/<loc>/dashboard/admin...` role is NOT checked from JWT in proxy — `admin/layout.tsx` checks DB role → else `/<loc>/dashboard/user`.
+  (JWT `role` is stale after approve/remove; `requireAdmin()` / `requireAdminUser()` also read role from DB.)
 Admin client pages also handle 403 from API (`forbidden` state).
 
 ## API (`src/app/api`)
@@ -34,8 +35,12 @@ Admin client pages also handle 403 from API (`forbidden` state).
 | GET `/api/admin/volunteers?status&page` · GET,PATCH `/[id]` | requireAdmin | list+counts / detail / approve·reject·pending (+email) |
 | GET `/api/admin/blogs?status&page` · GET,PATCH,DELETE `/[id]` | requireAdmin | list / full post / approve·reject(note required)·pending (+email) / delete |
 | GET,PATCH `/api/admin/settings` | requireAdmin | read / set `{key, value:boolean}` |
+| POST `/api/admin-register` | RL 5/h/IP, valid link token | validate → atomic consume token (link auto-closes) → logged-in: attach `adminStatus:'pending'`; else create account (pw ≥8) → AdminLog `registered`, email admins |
+| GET,POST `/api/admin/admins?tab=pending\|admins\|rejected\|removed` | requireAdminUser | list (≤200) + counts + link state / `{action:'open_link'\|'close_link'}` (logged) |
+| PATCH `/api/admin/admins/[id]` | requireAdminUser | `{action:'approve'\|'reject'\|'remove', note?}` — approve/reject only from pending (atomic); remove: not self, ≥1 admin must remain; logged + emailed |
+| GET `/api/admin/admins/logs?page=` | requireAdmin | AdminLog, 20/page, newest first |
 
-`[form]` slugs accepted: `nikah-aid`, `naf`, `birth-CertificateReform`, `birthCertificateReform` (last 3 → NafApplication), all from `lib/form-registry.ts` (single place). Static admin segments (`volunteers`, `blogs`, `settings`) win over `[form]`.
+`[form]` slugs accepted: `nikah-aid`, `naf`, `birth-CertificateReform`, `birthCertificateReform` (last 3 → NafApplication), all from `lib/form-registry.ts` (single place). Static admin segments (`volunteers`, `blogs`, `settings`, `admins`) win over `[form]`.
 
 ## Response conventions
 Errors `{ error: '<Bangla>' }` + 400/401/403/404/409/413/429/500. Success `{ success:true, message }` or data object. Log server errors with `console.error('❌ ...', err)`, non-fatal with `⚠️`.

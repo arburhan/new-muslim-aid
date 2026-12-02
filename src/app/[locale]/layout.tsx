@@ -7,6 +7,7 @@ import { auth } from '@/auth';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingButtons from '@/components/FloatingButtons';
+import { FeedbackProvider } from '@/components/ui/Feedback';
 
 const locales = ['bn'];
 
@@ -91,21 +92,23 @@ export default async function LocaleLayout({
       <body className="min-h-screen bg-gray-50">
         <NextIntlClientProvider messages={messages}>
           <SessionProvider session={session}>
-            <div className="min-h-screen flex flex-col">
-              {/* Main Header */}
-              <Header />
+            <FeedbackProvider>
+              <div className="min-h-screen flex flex-col">
+                {/* Main Header */}
+                <Header />
 
-              {/* Main Content */}
-              <main className="flex-1">
-                {children}
-              </main>
+                {/* Main Content */}
+                <main className="flex-1">
+                  {children}
+                </main>
 
-              {/* Footer */}
-              <Footer />
+                {/* Footer */}
+                <Footer />
 
-              {/* Floating WhatsApp & Messenger */}
-              <FloatingButtons />
-            </div>
+                {/* Floating WhatsApp & Messenger */}
+                <FloatingButtons />
+              </div>
+            </FeedbackProvider>
           </SessionProvider>
         </NextIntlClientProvider>
       </body>
