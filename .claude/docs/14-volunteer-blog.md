@@ -31,5 +31,11 @@
   min/max on plain text (`htmlToText`). `BlogContent` re-sanitises on render (`.blog-prose` styles in globals.css).
   Legacy plain-text posts (`## ` heading, `> ` quote) still render; the editor converts them with `legacyToHtml`.
 
+## First post seed script
+`scripts/seed-first-blog.mjs` inserts one approved post ("নিউমুসলিম এইড ফাউন্ডেশন কী ও কেন?", text taken from the About + Mission pages)
+so `/bn/blog` is not empty. Run: `MONGODB_URI="<target db>" node scripts/seed-first-blog.mjs` — idempotent (skips if the slug exists),
+needs an admin user as author (`AUTHOR_EMAIL` optional), refuses to run without `MONGODB_URI`.
+Note: `.env.local` points at the **demo** Atlas DB; the live site uses a different DB (configured on Vercel).
+
 ## Before this feature
 No blog existed. `lib/sanity.ts` has unused GROQ `allPosts/postBySlug` queries for a Sanity CMS that was never configured — ignore or delete.
