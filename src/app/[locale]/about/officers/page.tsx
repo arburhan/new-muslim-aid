@@ -1,16 +1,12 @@
-import ComingSoon from "@/components/ComingSoon";
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-    title: "কর্মকর্তাবৃন্দ | নিউমুসলিম এইড ফাউন্ডেশন",
-    description: "নিউমুসলিম এইড ফাউন্ডেশনের কর্মকর্তাবৃন্দের তথ্য।",
-};
-
-export default function OfficersPage() {
-    return (
-        <ComingSoon
-            title="কর্মকর্তাবৃন্দ"
-            description="নিউমুসলিম এইড ফাউন্ডেশনের কর্মকর্তাদের তথ্য শীঘ্রই এখানে প্রকাশ করা হবে, ইনশাআল্লাহ।"
-        />
-    );
+// কর্মকর্তাদের তথ্য এখনো প্রকাশিত হয়নি — খালি "শীঘ্রই আসছে" পেজ না দেখিয়ে পরিচালনা পর্ষদে পাঠানো হয়।
+// আসল তথ্য যোগ করার সময় এই ফাইলে আবার পূর্ণ পেজ লিখুন এবং Header/Footer-এ লিংক দিন।
+export default async function OfficersPage({
+    params,
+}: {
+    params: Promise<{ locale: string }>;
+}) {
+    const { locale } = await params;
+    redirect(`/${locale}/about/board`);
 }

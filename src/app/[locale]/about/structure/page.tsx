@@ -1,16 +1,12 @@
-import ComingSoon from "@/components/ComingSoon";
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-    title: "সাংগাঠনিক কাঠামো | নিউমুসলিম এইড ফাউন্ডেশন",
-    description: "নিউমুসলিম এইড ফাউন্ডেশনের সাংগাঠনিক কাঠামো।",
-};
-
-export default function StructurePage() {
-    return (
-        <ComingSoon
-            title="সাংগাঠনিক কাঠামো"
-            description="নিউমুসলিম এইড ফাউন্ডেশনের সাংগাঠনিক কাঠামোর বিস্তারিত তথ্য শীঘ্রই এখানে প্রকাশ করা হবে, ইনশাআল্লাহ।"
-        />
-    );
+// সাংগঠনিক কাঠামোর তথ্য এখনো প্রকাশিত হয়নি — খালি "শীঘ্রই আসছে" পেজ না দেখিয়ে পরিচালনা পর্ষদে পাঠানো হয়।
+// আসল তথ্য যোগ করার সময় এই ফাইলে আবার পূর্ণ পেজ লিখুন এবং Header/Footer-এ লিংক দিন।
+export default async function StructurePage({
+    params,
+}: {
+    params: Promise<{ locale: string }>;
+}) {
+    const { locale } = await params;
+    redirect(`/${locale}/about/board`);
 }

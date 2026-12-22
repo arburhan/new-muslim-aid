@@ -1,16 +1,12 @@
-import ComingSoon from "@/components/ComingSoon";
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-    title: "মেন্টরস | নিউমুসলিম এইড ফাউন্ডেশন",
-    description: "নিউমুসলিম এইড ফাউন্ডেশনের মেন্টরদের তথ্য।",
-};
-
-export default function MentorsPage() {
-    return (
-        <ComingSoon
-            title="মেন্টরস"
-            description="নিউমুসলিম এইড ফাউন্ডেশনের মেন্টরদের তথ্য শীঘ্রই এখানে প্রকাশ করা হবে, ইনশাআল্লাহ।"
-        />
-    );
+// মেন্টরদের তথ্য এখনো প্রকাশিত হয়নি — খালি "শীঘ্রই আসছে" পেজ না দেখিয়ে পরিচালনা পর্ষদে পাঠানো হয়।
+// আসল তথ্য যোগ করার সময় এই ফাইলে আবার পূর্ণ পেজ লিখুন এবং Header/Footer-এ লিংক দিন।
+export default async function MentorsPage({
+    params,
+}: {
+    params: Promise<{ locale: string }>;
+}) {
+    const { locale } = await params;
+    redirect(`/${locale}/about/board`);
 }
