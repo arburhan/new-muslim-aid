@@ -79,7 +79,7 @@ export default function Hero() {
 
               <p className="text-xl lg:text-2xl text-gray-600 leading-relaxed max-w-2xl font-light">
                 {locale === 'bn'
-                  ? 'আপনি কি ইসলাম গ্রহণ করার কথা ভাবছেন ? বা সম্প্রতি ইসলাম গ্রহণ করেছেন ? অথবা ইসলাম গ্রহন করার কারণে আপনি কি সমস্যার সম্মুখীন ?'
+                  ? 'আপনি কি ইসলাম গ্রহণ করার কথা ভাবছেন ? বা সম্প্রতি ইসলাম গ্রহণ করেছেন ? অথবা ইসলাম গ্রহণ করার কারণে আপনি কি সমস্যার সম্মুখীন ?'
                   : 'Are you thinking of embracing Islam? Have you recently accepted Islam? Or are you facing challenges because of your conversion?'
                 }
               </p>
@@ -147,7 +147,7 @@ export default function Hero() {
                 </h3>
                 <h4 className='text-2xl font-bold py-2'>কারা এটি পরিচালনা করেন?</h4>
                 <p className="text-gray-600 text-xl">
-                  {locale === 'bn' ? "‘দাওয়াতুল ইসলাম বাংলাদেশ’ - এর নওমুসলিম বিভাগের  তত্ত্বাবধানে  ইসলাম গ্রহণেচ্ছুক ভাই- বোন, নওমুসলিম এবং অসহায় মানুষদের কল্যাণে নিবেদিত একটি সেবামূলক প্রতিষ্ঠান ‘নিউ মুসলিম এইড ফাউন্ডেশন’।" : "'New Muslim Aid Foundation' is a service-oriented organization dedicated to the welfare of brothers and sisters who wish to embrace Islam, new Muslims, and helpless people, under the supervision of the New Muslim Division of 'Dawatul Islam Bangladesh'."}
+                  {locale === 'bn' ? "‘দাওয়াতুল ইসলাম বাংলাদেশ’ - এর নওমুসলিম বিভাগের  তত্ত্বাবধানে  ইসলাম গ্রহণেচ্ছুক ভাই- বোন, নওমুসলিম এবং অসহায় মানুষদের কল্যাণে নিবেদিত একটি সেবামূলক প্রতিষ্ঠান ‘নিউমুসলিম এইড ফাউন্ডেশন’।" : "'New Muslim Aid Foundation' is a service-oriented organization dedicated to the welfare of brothers and sisters who wish to embrace Islam, new Muslims, and helpless people, under the supervision of the New Muslim Division of 'Dawatul Islam Bangladesh'."}
                 </p>
               </div>
 

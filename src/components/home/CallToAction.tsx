@@ -54,7 +54,7 @@ export default function CallToAction() {
               {locale === 'bn' ? 'ইসলামে নতুন?' : 'New to Islam?'}
             </h3>
 
-            <p className="text-white/80 mb-6 leading-relaxed">
+            <p className="text-gray-600 mb-6 leading-relaxed">
               {locale === 'bn'
                 ? 'ইসলাম গ্রহণের সম্পূর্ণ গাইড এবং প্রয়োজনীয় সহায়তা পান।'
                 : 'Get complete guidance and necessary support for embracing Islam.'
@@ -82,7 +82,7 @@ export default function CallToAction() {
               {locale === 'bn' ? 'সাহায্য করতে চান?' : 'Want to Help?'}
             </h3>
 
-            <p className="text-white/80 mb-6 leading-relaxed">
+            <p className="text-gray-600 mb-6 leading-relaxed">
               {locale === 'bn'
                 ? 'দ্বায়ী হয়ে অন্যদের ইসলামিক যাত্রায় সহায়তা করুন।'
                 : 'Become a volunteer and help others in their Islamic journey.'
@@ -112,7 +112,7 @@ export default function CallToAction() {
               {locale === 'bn' ? 'সাহায্য প্রয়োজন?' : 'Need Help?'}
             </h3>
 
-            <p className="text-white/80 mb-6 leading-relaxed">
+            <p className="text-gray-600 mb-6 leading-relaxed">
               {locale === 'bn'
                 ? 'যেকোনো সমস্যায় আমাদের সাথে যোগাযোগ করুন। আমরা আছি।'
                 : 'Contact us for any problem. We are here for you.'
