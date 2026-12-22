@@ -10,7 +10,7 @@ import {
 } from '@heroicons/react/24/outline';
 
 export const metadata: Metadata = {
-  title: 'আবেদন সফল হয়েছে | NewMuslim Aid Foundation',
+  title: 'আবেদন সফল হয়েছে | Newmuslim Aid Foundation',
   robots: { index: false },
 };
 

@@ -24,5 +24,5 @@ admin MODELS duplication → lib/form-registry · ESLint flat config + `npm run 
 
 ## Feature gaps
 Contact form submit · admin search/filter/export · admin user/role UI · donation admin view & reports ·
-pages behind `/under-development` (বিবাহ, আশ্রয়, entrepreneurs, projects, events) · about subpages (ComingSoon) ·
+real pages for the removed cards (আশ্রয়, legal aid, projects, events …) · about subpages advisors/officers/mentors/structure (redirect to board until data is provided) · `/bn/blog` shows an empty state when there are no approved posts (home section is hidden, menu link is not) ·
 email verification on register.

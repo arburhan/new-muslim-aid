@@ -11,14 +11,14 @@ import TextAlign from '@tiptap/extension-text-align';
 import Youtube from '@tiptap/extension-youtube';
 import { TableKit } from '@tiptap/extension-table';
 import { Placeholder, CharacterCount } from '@tiptap/extensions';
-import { upload } from '@vercel/blob/client';
+import { uploadBlogMedia } from '@/lib/blog-upload';
 import {
   AlignCenter, AlignJustify, AlignLeft, AlignRight, Baseline, Bold, Code, Columns3, Highlighter,
   Image as ImageIcon, Italic, Link as LinkIcon, List, ListOrdered, LoaderCircle, Minus, Music, Quote,
   Redo2, RemoveFormatting, Rows3, SquareCode, Strikethrough, Table, Trash2, Underline, Undo2, Unlink,
   Video, X, Youtube as YoutubeIcon,
 } from 'lucide-react';
-import { BLOG_MEDIA, acceptFor, type BlogMediaKind } from '@/lib/blog-media';
+import { BLOG_MEDIA, acceptFor } from '@/lib/blog-media';
 
 /* ---------- অডিও ও ভিডিও node (Tiptap এ বিল্ট-ইন নেই) ---------- */
 
@@ -91,25 +91,8 @@ const TEXT_COLORS = ['#111827', '#4b5563', '#9ca3af', '#dc2626', '#ea580c', '#ca
 const HIGHLIGHTS = ['#fef08a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#fed7aa', '#e9d5ff', '#e5e7eb'];
 const FONT_SIZES = ['14px', '16px', '18px', '20px', '24px', '28px'];
 
-/* ---------- আপলোড ---------- */
-
-async function uploadMedia(kind: BlogMediaKind, file: File): Promise<string> {
-  const rule = BLOG_MEDIA[kind];
-  const ext = (file.name.split('.').pop() || '').toLowerCase();
-  if (!Object.values(rule.types).some((e) => e.includes(ext))) {
-    throw new Error(`এই ধরনের ${rule.label} ফাইল গ্রহণযোগ্য নয়`);
-  }
-  if (file.size > rule.maxBytes) {
-    throw new Error(`${rule.label} সর্বোচ্চ ${Math.round(rule.maxBytes / 1024 / 1024)} MB হতে পারবে`);
-  }
-  const safe = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-60) || `file.${ext}`;
-  const blob = await upload(`blog/${kind}/${safe}`, file, {
-    access: 'public',
-    handleUploadUrl: '/api/blog/upload',
-    multipart: file.size > 5 * 1024 * 1024,
-  });
-  return blob.url;
-}
+/* আপলোড: lib/blog-upload.ts (থাম্বনেইলও একই ফাংশন ব্যবহার করে) */
+const uploadMedia = uploadBlogMedia;
 
 /* ---------- ছোট UI অংশ ---------- */
 
@@ -410,7 +393,7 @@ export default function RichTextEditor({
   return (
     <div className="blog-editor rounded-xl border border-gray-200 bg-white focus-within:border-green-500 focus-within:ring-2 focus-within:ring-green-200 transition-all">
       {/* টুলবার */}
-      <div className="sticky top-[65px] z-20 flex flex-wrap items-center gap-0.5 p-1.5 border-b border-gray-200 bg-gray-50/95 backdrop-blur rounded-t-xl">
+      <div className="sticky top-14 z-20 flex flex-wrap items-center gap-0.5 p-1.5 border-b border-gray-200 bg-gray-50/95 backdrop-blur rounded-t-xl">
         <Btn title="আগের অবস্থায় (Ctrl+Z)" onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()}>
           <Undo2 className="w-4 h-4" />
         </Btn>

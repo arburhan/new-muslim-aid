@@ -4,6 +4,7 @@ import {
     MapPinIcon,
 } from "@heroicons/react/24/outline";
 import type { Metadata } from "next";
+import { ORG_IDENTITY_EN } from "@/lib/org-identity";
 
 export const metadata: Metadata = {
     title: "এক নজরে | নিউমুসলিম এইড ফাউন্ডেশন",
@@ -45,7 +46,8 @@ export default function AboutPage() {
             </div>
 
             {/* ========== "কী ও কেন?" — Introduction ========== */}
-            <section className="py-16 md:py-20">
+            {/* id="why": Header ও হোমের "ইসলাম গ্রহণ কেন জরুরি?" বাটন সরাসরি এই অংশে আসে */}
+            <section id="why" className="py-16 md:py-20 scroll-mt-28">
                 <div className="container-custom max-w-5xl">
                     <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 text-center mb-10">
                         <span className="bg-linear-to-r from-green-600 to-teal-600 bg-clip-text text-transparent">
@@ -122,6 +124,10 @@ export default function AboutPage() {
                                 টিম।
                             </p>
                         </div>
+                        {/* ইংরেজি পরিচিতি — Footer-এর সাথে হুবহু একই বাক্য (lib/org-identity.ts) */}
+                        <p lang="en" className="mt-6 text-gray-700 text-base md:text-lg leading-relaxed">
+                            {ORG_IDENTITY_EN}
+                        </p>
                     </div>
                 </div>
             </section>

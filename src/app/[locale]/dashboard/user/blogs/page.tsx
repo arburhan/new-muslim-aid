@@ -4,27 +4,23 @@ import { useEffect, useState } from 'react';
 import { PageHeader } from '@/components/dashboard/DashboardShell';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
-import { PlusIcon, PencilSquareIcon, TrashIcon, EyeIcon } from '@heroicons/react/24/outline';
+import { PlusIcon, PencilSquareIcon, TrashIcon, EyeIcon, NewspaperIcon, HandRaisedIcon } from '@heroicons/react/24/outline';
 import { BLOG_STATUS_LABELS } from '@/lib/blog-shared';
 import Pagination from '@/components/dashboard/Pagination';
 import { useFeedback } from '@/components/ui/Feedback';
+import BlogThumbnail from '@/components/blog/BlogThumbnail';
+import { Badge, BLOG_STATUS_TONE, Card, EmptyState, Notice, SkeletonRows, bn, buttonClass, iconButtonClass } from '@/components/dashboard/ui';
 
 interface MyPost {
   _id: string;
   title: string;
   slug: string;
   excerpt: string;
+  thumbnail?: string;
   status: 'draft' | 'pending' | 'approved' | 'rejected';
   reviewNote: string;
   updatedAt: string;
 }
-
-const STATUS_STYLES: Record<string, string> = {
-  draft: 'bg-gray-100 text-gray-600',
-  pending: 'bg-amber-100 text-amber-700',
-  approved: 'bg-green-100 text-green-700',
-  rejected: 'bg-red-100 text-red-700',
-};
 
 export default function MyBlogsPage() {
   const locale = useLocale();
@@ -79,85 +75,93 @@ export default function MyBlogsPage() {
     }
   };
 
-  return (
-    <div>
-      <div className="space-y-6">
-        <PageHeader
-          title="আমার ব্লগ"
-          subtitle={`আপনার লেখা, খসড়া ও রিভিউর অবস্থা${total ? ` — মোট ${total.toLocaleString('bn-BD')}টি` : ''}`}
-          actions={
-            canWrite && (
-              <Link
-                href={`/${locale}/dashboard/user/blogs/editor`}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-green-600 text-white text-sm font-semibold hover:bg-green-700"
-              >
-                <PlusIcon className="w-4 h-4" /> নতুন লেখা
-              </Link>
-            )
-          }
-        />
+  const fmtDate = (d: string) => new Date(d).toLocaleDateString('bn-BD', { year: 'numeric', month: 'short', day: 'numeric' });
 
-        {loading ? (
-          <div className="bg-white rounded-2xl p-8 text-center text-gray-400 animate-pulse">লোড হচ্ছে...</div>
-        ) : !canWrite && posts.length === 0 ? (
-          <div className="bg-white rounded-2xl p-8 text-center text-gray-600 border border-gray-100">
-            শুধু অনুমোদিত স্বেচ্ছাসেবকরা ব্লগ লিখতে পারবেন।{' '}
-            <Link href={`/${locale}/volunteer`} className="text-green-700 font-semibold hover:underline">
-              স্বেচ্ছাসেবক হিসেবে আবেদন করুন
+  return (
+    <div className="space-y-5">
+      <PageHeader
+        title="আমার ব্লগ"
+        subtitle={`আপনার লেখা, খসড়া ও রিভিউর অবস্থা${total ? ` · মোট ${bn(total)}টি` : ''}`}
+        actions={
+          canWrite && (
+            <Link href={`/${locale}/dashboard/user/blogs/editor`} className={buttonClass('primary')}>
+              <PlusIcon className="h-4 w-4" aria-hidden="true" /> নতুন লেখা
             </Link>
-          </div>
+          )
+        }
+      />
+
+      <Card className="overflow-hidden">
+        {loading ? (
+          <SkeletonRows rows={4} />
+        ) : !canWrite && posts.length === 0 ? (
+          <EmptyState
+            icon={HandRaisedIcon}
+            title="শুধু অনুমোদিত স্বেচ্ছাসেবকরা ব্লগ লিখতে পারবেন"
+            action={
+              <Link href={`/${locale}/volunteer`} className={buttonClass('primary', 'sm')}>
+                স্বেচ্ছাসেবক হিসেবে আবেদন করুন
+              </Link>
+            }
+          />
         ) : posts.length === 0 ? (
-          <div className="bg-white rounded-2xl p-8 text-center text-gray-500 border border-gray-100">
-            এখনো কোনো লেখা নেই। &quot;নতুন লেখা&quot; বাটনে ক্লিক করে শুরু করুন।
-          </div>
+          <EmptyState
+            icon={NewspaperIcon}
+            title="এখনো কোনো লেখা নেই"
+            hint="আপনার অভিজ্ঞতা বা দিকনির্দেশনামূলক প্রথম লেখাটি শুরু করুন।"
+            action={
+              <Link href={`/${locale}/dashboard/user/blogs/editor`} className={buttonClass('primary', 'sm')}>
+                <PlusIcon className="h-4 w-4" aria-hidden="true" /> নতুন লেখা
+              </Link>
+            }
+          />
         ) : (
-          <div className="space-y-3">
+          <ul className="divide-y divide-slate-100">
             {posts.map((p) => (
-              <div key={p._id} className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-                <div className="flex flex-col sm:flex-row sm:items-start gap-3">
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1 flex-wrap">
-                      <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${STATUS_STYLES[p.status]}`}>
-                        {BLOG_STATUS_LABELS[p.status]}
-                      </span>
-                      <span className="text-xs text-gray-400">
-                        {new Date(p.updatedAt).toLocaleDateString('bn-BD')}
-                      </span>
+              <li key={p._id} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-start">
+                {/* কভার ছবি — না থাকলে একই মাপের placeholder, যাতে সারিগুলো সমান থাকে */}
+                <BlogThumbnail src={p.thumbnail} alt="" sizes="160px" placeholder className="hidden w-36 shrink-0 rounded-lg sm:block" />
+                <div className="min-w-0 flex-1">
+                  <div className="mb-1.5 flex flex-wrap items-center gap-2">
+                    <Badge tone={BLOG_STATUS_TONE[p.status]}>{BLOG_STATUS_LABELS[p.status]}</Badge>
+                    <span className="text-[13px] text-slate-500">হালনাগাদ: {fmtDate(p.updatedAt)}</span>
+                  </div>
+                  <h2 className="truncate text-[15px] font-semibold text-slate-900">
+                    {canWrite ? (
+                      <Link href={`/${locale}/dashboard/user/blogs/editor?id=${p._id}`} className="hover:text-green-800">{p.title}</Link>
+                    ) : (
+                      p.title
+                    )}
+                  </h2>
+                  <p className="mt-0.5 text-sm text-slate-500 line-clamp-2">{p.excerpt}</p>
+                  {p.status === 'rejected' && p.reviewNote && (
+                    <div className="mt-3">
+                      <Notice tone="red"><span className="font-semibold">রিভিউ মন্তব্য:</span> {p.reviewNote}</Notice>
                     </div>
-                    <h2 className="font-bold text-gray-900 truncate">{p.title}</h2>
-                    <p className="text-sm text-gray-500 line-clamp-2">{p.excerpt}</p>
-                    {p.status === 'rejected' && p.reviewNote && (
-                      <p className="mt-2 text-sm bg-red-50 text-red-700 rounded-xl px-3 py-2">
-                        <b>রিভিউ মন্তব্য:</b> {p.reviewNote}
-                      </p>
-                    )}
-                  </div>
-                  <div className="flex gap-2 shrink-0">
-                    {p.status === 'approved' && (
-                      <Link href={`/${locale}/blog/${p.slug}`} target="_blank" title="দেখুন"
-                        className="p-2 rounded-lg border border-gray-200 hover:bg-gray-50">
-                        <EyeIcon className="w-4 h-4 text-gray-600" />
-                      </Link>
-                    )}
-                    {canWrite && (
-                      <Link href={`/${locale}/dashboard/user/blogs/editor?id=${p._id}`} title="সম্পাদনা"
-                        className="p-2 rounded-lg border border-gray-200 hover:bg-green-50">
-                        <PencilSquareIcon className="w-4 h-4 text-green-700" />
-                      </Link>
-                    )}
-                    <button onClick={() => remove(p._id)} title="মুছুন"
-                      className="p-2 rounded-lg border border-gray-200 hover:bg-red-50">
-                      <TrashIcon className="w-4 h-4 text-red-500" />
-                    </button>
-                  </div>
+                  )}
                 </div>
-              </div>
+                <div className="flex shrink-0 gap-1">
+                  {p.status === 'approved' && (
+                    <Link href={`/${locale}/blog/${p.slug}`} target="_blank" title="সাইটে দেখুন" aria-label="সাইটে দেখুন" className={iconButtonClass}>
+                      <EyeIcon className="h-4.5 w-4.5" />
+                    </Link>
+                  )}
+                  {canWrite && (
+                    <Link href={`/${locale}/dashboard/user/blogs/editor?id=${p._id}`} title="সম্পাদনা" aria-label="সম্পাদনা" className={iconButtonClass}>
+                      <PencilSquareIcon className="h-4.5 w-4.5" />
+                    </Link>
+                  )}
+                  <button type="button" onClick={() => remove(p._id)} title="মুছুন" aria-label="মুছুন" className={`${iconButtonClass} hover:!bg-red-50 hover:!text-red-600`}>
+                    <TrashIcon className="h-4.5 w-4.5" />
+                  </button>
+                </div>
+              </li>
             ))}
-            <Pagination page={page} totalPages={totalPages} onChange={(p) => { setPage(p); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className="pt-2" />
-          </div>
+          </ul>
         )}
-      </div>
+        <Pagination page={page} totalPages={totalPages} onChange={(p) => { setPage(p); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+          className="border-t border-slate-100 px-5 py-3" />
+      </Card>
     </div>
   );
 }

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const typedUser = user as { name: string };
 
   return {
-    title: `${typedUser.name}-এর সাদকায়ে জারিয়া লিঙ্ক | NewMuslim Aid Foundation`,
+    title: `${typedUser.name}-এর সাদকায়ে জারিয়া লিঙ্ক | Newmuslim Aid Foundation`,
     description: `${typedUser.name} আপনাকে দান করতে আমন্ত্রণ জানিয়েছেন। নওমুসলিমদের সাহায্যে এগিয়ে আসুন।`,
   };
 }

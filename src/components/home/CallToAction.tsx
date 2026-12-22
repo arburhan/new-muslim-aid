@@ -54,7 +54,7 @@ export default function CallToAction() {
               {locale === 'bn' ? 'ইসলামে নতুন?' : 'New to Islam?'}
             </h3>
 
-            <p className="text-white/80 mb-6 leading-relaxed">
+            <p className="text-gray-600 mb-6 leading-relaxed">
               {locale === 'bn'
                 ? 'ইসলাম গ্রহণের সম্পূর্ণ গাইড এবং প্রয়োজনীয় সহায়তা পান।'
                 : 'Get complete guidance and necessary support for embracing Islam.'
@@ -62,7 +62,7 @@ export default function CallToAction() {
             </p>
 
             <Link
-              href={`/${locale}/under-development`}
+              href={`/${locale}/guidelines`}
               className="inline-flex items-center bg-islamic-accent hover:bg-yellow-500 text-islamic-dark font-bold py-3 px-6 rounded-lg transition-colors duration-200 group-hover:translate-y-1"
             >
               <span className="mr-2">
@@ -82,7 +82,7 @@ export default function CallToAction() {
               {locale === 'bn' ? 'সাহায্য করতে চান?' : 'Want to Help?'}
             </h3>
 
-            <p className="text-white/80 mb-6 leading-relaxed">
+            <p className="text-gray-600 mb-6 leading-relaxed">
               {locale === 'bn'
                 ? 'দ্বায়ী হয়ে অন্যদের ইসলামিক যাত্রায় সহায়তা করুন।'
                 : 'Become a volunteer and help others in their Islamic journey.'
@@ -90,7 +90,7 @@ export default function CallToAction() {
             </p>
 
             <a
-              href="https://docs.google.com/forms/u/0/d/1SuoAiAINk5s2KauBBPRRyye7sezcKmxh3Jm14ahiDjA/edit?fromCopy=true&ct=2"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSfG0rfVmHXHV9Szi17LV5pI22dUDS58D_sBlG78zFWJ88zMSA/viewform"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center bg-white hover:bg-gray-100 text-islamic-primary font-bold py-3 px-6 rounded-lg transition-colors duration-200 group-hover:translate-y-1"
@@ -112,7 +112,7 @@ export default function CallToAction() {
               {locale === 'bn' ? 'সাহায্য প্রয়োজন?' : 'Need Help?'}
             </h3>
 
-            <p className="text-white/80 mb-6 leading-relaxed">
+            <p className="text-gray-600 mb-6 leading-relaxed">
               {locale === 'bn'
                 ? 'যেকোনো সমস্যায় আমাদের সাথে যোগাযোগ করুন। আমরা আছি।'
                 : 'Contact us for any problem. We are here for you.'

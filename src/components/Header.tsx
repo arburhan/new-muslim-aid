@@ -36,7 +36,7 @@ function HeaderInner() {
   const locale = useLocale();
   const t = useTranslations('navigation');
   const { data: session } = useSession();
-  // ড্যাশবোর্ডে লাল হটলাইন বার দেখানো হবে না
+  // ড্যাশবোর্ডের নিজস্ব sidebar ও টপবার আছে (DashboardShell) — সেখানে পাবলিক হেডার দেখানো হয় না
   const isDashboard = /^\/[^/]+\/dashboard(\/|$)/.test(usePathname() ?? '');
 
   // Close dropdown when clicking outside
@@ -60,30 +60,23 @@ function HeaderInner() {
   }, []);
 
   const mainNavigation = [
-    { name: t('bibaho'), href: `/${locale}/under-development` },
+    { name: t('bibaho'), href: `/${locale}/form/nikah-aid` },
     { name: t('deenShikkha'), href: `/${locale}/deeni-shikkha` },
     { name: t('donation'), href: `/${locale}/donation` },
     { name: t('zakat'), href: `/${locale}/zakat-fund` },
   ];
 
   const resourcesNavigation = [
-    { name: t('entrepreneurs'), href: `/${locale}/under-development` },
     { name: t('newMuslimGuide'), href: `/${locale}/guidelines` },
     { name: t('volunteer'), href: `/${locale}/volunteer` },
     { name: t('blog'), href: `/${locale}/blog` },
-    { name: t('projects'), href: `/${locale}/under-development` },
-    { name: t('events'), href: `/${locale}/under-development` },
     { name: t('contact'), href: `/${locale}/contact` },
   ];
 
   const aboutDropdownItems = [
+    // শুধু সেই পেজ যেগুলোতে আসল তথ্য আছে — উপদেষ্টা/কর্মকর্তা/কাঠামো/মেন্টর পেজে তথ্য যোগ হলে এখানে ফিরিয়ে দিন
     { name: locale === 'bn' ? 'এক নজরে' : 'At a Glance', href: `/${locale}/about` },
-    { name: locale === 'bn' ? 'উপদেষ্টামন্ডলী' : 'Advisors', href: `/${locale}/about/advisors` },
     { name: locale === 'bn' ? 'মিশন ও ভিশন' : 'Mission & Vision', href: `/${locale}/about/mission` },
-    { name: locale === 'bn' ? 'কর্মকর্তাবৃন্দ' : 'Officers', href: `/${locale}/about/officers` },
-    { name: locale === 'bn' ? 'সাংগঠনিক কাঠামো' : 'Organizational Structure', href: `/${locale}/about/structure` },
-
-    { name: locale === 'bn' ? 'মেন্টরস' : 'Mentors', href: `/${locale}/about/mentors` },
     { name: locale === 'bn' ? 'পরিচালনা পর্ষদ' : 'Board of Directors', href: `/${locale}/about/board` },
   ];
 
@@ -91,6 +84,8 @@ function HeaderInner() {
     ...mainNavigation,
     ...resourcesNavigation,
   ];
+
+  if (isDashboard) return null;
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-200">
@@ -136,7 +131,7 @@ function HeaderInner() {
               <Image src={logo} alt="new muslim aid logo" width={36} height={36} className="rounded-lg shrink-0" />
               <div className="leading-none">
                 <h1 className="text-[15px] xl:text-base font-bold leading-tight text-gray-900 whitespace-nowrap transition-colors duration-300 group-hover:text-green-700">
-                  {locale === 'bn' ? 'নিউমুসলিম এইড ফাউন্ডেশন' : 'New Muslim Aid Foundation'}
+                  {locale === 'bn' ? 'নিউমুসলিম এইড ফাউন্ডেশন' : 'Newmuslim Aid Foundation'}
                 </h1>
                 <p className="mt-0.5 text-[11px] xl:text-[12px] leading-tight text-gray-800 whitespace-nowrap">
                   {locale === 'bn' ? 'সত্যের পথে সহযোগী হই, জান্নাতের পথে এগিয়ে যাই' : 'Let us unite on the path of truth and move forward towards Jannah'}
@@ -168,8 +163,8 @@ function HeaderInner() {
                 </button>
 
                 {isAboutDropdownOpen && (
-                  <div className="absolute top-full left-0 mt-2 w-105 bg-white rounded-xl shadow-xl border border-gray-100 py-3 px-2 z-50">
-                    <div className="grid grid-cols-2 gap-1">
+                  <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 py-3 px-2 z-50">
+                    <div className="grid grid-cols-1 gap-1">
                       {aboutDropdownItems.map((item) => (
                         <Link
                           key={item.name}
@@ -254,17 +249,15 @@ function HeaderInner() {
                   দাতার লগইন
                 </Link>
               )}
-              {/* Donate CTA */}
-              <a
-                href="https://docs.google.com/forms/u/0/d/1SuoAiAINk5s2KauBBPRRyye7sezcKmxh3Jm14ahiDjA/edit?fromCopy=true&ct=2"
-                target="_blank"
-                rel="noopener noreferrer"
+              {/* "ইসলাম গ্রহণ কেন জরুরি?" → About পেজের "কী ও কেন?" অংশ */}
+              <Link
+                href={`/${locale}/about#why`}
                 className="hidden md:flex items-center whitespace-nowrap text-white px-2.5 py-1.5 rounded-lg font-medium text-[13px] transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                 style={{ background: `linear-gradient(135deg, var(--color-islamic-primary), var(--color-islamic-secondary))` }}
               >
                 <UserPlusIcon className="w-3.5 h-3.5 mr-1.5 text-white" />
                 <span className="text-white">{locale === 'bn' ? 'ইসলাম গ্রহণ কেন জরুরি?' : 'Why accepting Islam is essential?'}</span>
-              </a>
+              </Link>
 
               {/* Mobile menu button */}
               <button
@@ -351,17 +344,15 @@ function HeaderInner() {
                     দাতার লগইন
                   </Link>
                 )}
-                <a
-                  href="https://docs.google.com/forms/u/0/d/1SuoAiAINk5s2KauBBPRRyye7sezcKmxh3Jm14ahiDjA/edit?fromCopy=true&ct=2"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href={`/${locale}/about#why`}
                   className="flex items-center text-white px-3 py-2 rounded-lg font-semibold w-full justify-center"
                   style={{ background: `linear-gradient(135deg, var(--color-islamic-primary), var(--color-islamic-secondary))` }}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   <UserPlusIcon className="w-4 h-4 mr-2 text-white" />
                   <span className="text-white">{locale === 'bn' ? 'ইসলাম গ্রহণ কেন জরুরি?' : 'Why accepting Islam is essential?'}</span>
-                </a>
+                </Link>
               </div>
             </nav>
           </div>

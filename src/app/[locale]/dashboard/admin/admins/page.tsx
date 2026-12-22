@@ -4,6 +4,9 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { PageHeader } from '@/components/dashboard/DashboardShell';
 import { useFeedback } from '@/components/ui/Feedback';
+import { CheckIcon, ClipboardDocumentIcon, ClockIcon, LockClosedIcon, ShieldCheckIcon, UserMinusIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import Pagination from '@/components/dashboard/Pagination';
+import { Avatar, Badge, Card, EmptyState, SectionCard, SkeletonRows, Tabs, buttonClass, cardClass, inputClass, tableClass, type Tone } from '@/components/dashboard/ui';
 
 type Tab = 'pending' | 'admins' | 'rejected' | 'removed';
 
@@ -42,13 +45,13 @@ const TABS: { key: Tab; label: string }[] = [
   { key: 'removed', label: 'অপসারিত' },
 ];
 
-const LOG_TEXT: Record<LogRow['action'], { label: string; style: string }> = {
-  link_opened: { label: 'লিঙ্ক চালু করেছেন', style: 'bg-blue-100 text-blue-700' },
-  link_closed: { label: 'লিঙ্ক বন্ধ করেছেন', style: 'bg-gray-100 text-gray-700' },
-  registered: { label: 'আবেদন করেছেন (লিঙ্ক অটো বন্ধ)', style: 'bg-amber-100 text-amber-700' },
-  approved: { label: 'অ্যাডমিন হিসেবে যুক্ত করেছেন', style: 'bg-green-100 text-green-700' },
-  rejected: { label: 'আবেদন বাতিল করেছেন', style: 'bg-red-100 text-red-700' },
-  removed: { label: 'অ্যাডমিন থেকে অপসারণ করেছেন', style: 'bg-red-100 text-red-700' },
+const LOG_TEXT: Record<LogRow['action'], { label: string; tone: Tone }> = {
+  link_opened: { label: 'লিঙ্ক চালু করেছেন', tone: 'blue' },
+  link_closed: { label: 'লিঙ্ক বন্ধ করেছেন', tone: 'slate' },
+  registered: { label: 'আবেদন করেছেন (লিঙ্ক অটো বন্ধ)', tone: 'amber' },
+  approved: { label: 'অ্যাডমিন হিসেবে যুক্ত করেছেন', tone: 'green' },
+  rejected: { label: 'আবেদন বাতিল করেছেন', tone: 'red' },
+  removed: { label: 'অ্যাডমিন থেকে অপসারণ করেছেন', tone: 'red' },
 };
 
 const fmt = (d?: string) =>
@@ -212,157 +215,161 @@ export default function AdminAdminsPage() {
   };
 
   if (forbidden) {
-    return <div className="p-10 text-center text-red-600">অনুমতি নেই</div>;
+    return (
+      <Card>
+        <EmptyState icon={LockClosedIcon} title="অনুমতি নেই" hint="এই পেজটি শুধুমাত্র অ্যাডমিনদের জন্য।" />
+      </Card>
+    );
   }
 
+  const dateLabel = tab === 'pending' ? 'আবেদন' : tab === 'admins' ? 'যুক্ত' : 'সিদ্ধান্ত';
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <PageHeader title="অ্যাডমিন ব্যবস্থাপনা" subtitle="নতুন অ্যাডমিন রেজিস্ট্রেশন লিঙ্ক, অনুমোদন, অপসারণ ও লগ" />
 
       {/* রেজিস্ট্রেশন লিঙ্ক */}
-      <div className="bg-white rounded-2xl border border-gray-200 p-5 space-y-3">
+      <div className={`${cardClass} space-y-4 p-5`}>
         <div className="flex items-center justify-between gap-4">
-          <div>
-            <p className="font-bold text-gray-900">অ্যাডমিন রেজিস্ট্রেশন লিঙ্ক</p>
-            <p className="text-sm text-gray-500">
+          <div className="min-w-0">
+            <p className="flex items-center gap-2 text-[15px] font-semibold text-slate-900">
+              অ্যাডমিন রেজিস্ট্রেশন লিঙ্ক
+              {link !== null && <Badge tone={link.open ? 'green' : 'slate'}>{link.open ? 'চালু' : 'বন্ধ'}</Badge>}
+            </p>
+            <p className="mt-1 text-[13px] text-slate-500">
               চালু করলে একটি গোপন লিঙ্ক তৈরি হবে। একজন আবেদন করলেই লিঙ্কটি নিজে থেকে বন্ধ হয়ে যাবে — পরের জনের জন্য আবার চালু করুন।
             </p>
           </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <span className={`text-sm font-semibold ${link?.open ? 'text-green-700' : 'text-gray-500'}`}>
-              {link === null ? '' : link.open ? 'চালু' : 'বন্ধ'}
-            </span>
-            <button
-              onClick={toggleLink}
-              disabled={link === null || busy}
-              aria-pressed={Boolean(link?.open)}
-              aria-label="অ্যাডমিন রেজিস্ট্রেশন লিঙ্ক চালু/বন্ধ"
-              className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${link?.open ? 'bg-green-600' : 'bg-gray-300'}`}
-            >
-              <span className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${link?.open ? 'translate-x-6' : 'translate-x-1'}`} />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={toggleLink}
+            disabled={link === null || busy}
+            role="switch"
+            aria-checked={Boolean(link?.open)}
+            aria-label="অ্যাডমিন রেজিস্ট্রেশন লিঙ্ক চালু/বন্ধ"
+            className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600/30 disabled:opacity-50 ${link?.open ? 'bg-green-700' : 'bg-slate-300'}`}
+          >
+            <span className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${link?.open ? 'translate-x-[22px]' : 'translate-x-0.5'}`} />
+          </button>
         </div>
         {link?.open && link.url && (
-          <div className="bg-green-50 border border-green-200 rounded-xl p-3 space-y-2">
-            <div className="flex flex-col sm:flex-row gap-2">
-              <input readOnly value={link.url} onFocus={(e) => e.target.select()} className="flex-1 px-3 py-2 rounded-lg border border-green-200 bg-white text-sm text-gray-700 font-mono" />
-              <button onClick={copyLink} className="px-4 py-2 rounded-lg bg-green-600 text-white text-sm font-bold hover:bg-green-700">
-                {copied ? '✓ কপি হয়েছে' : 'কপি করুন'}
+          <div className="space-y-2 rounded-lg border border-green-200 bg-green-50/60 p-3">
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <input readOnly value={link.url} onFocus={(e) => e.target.select()} aria-label="রেজিস্ট্রেশন লিঙ্ক" className={`${inputClass} flex-1 font-mono !text-[13px]`} />
+              <button type="button" onClick={copyLink} className={buttonClass('primary')}>
+                {copied ? <CheckIcon className="h-4 w-4" aria-hidden="true" /> : <ClipboardDocumentIcon className="h-4 w-4" aria-hidden="true" />}
+                {copied ? 'কপি হয়েছে' : 'কপি করুন'}
               </button>
             </div>
-            <p className="text-xs text-green-800">
+            <p className="text-xs text-green-900">
               {link.openedBy} চালু করেছেন · {fmt(link.openedAt)} · শুধু যাকে অ্যাডমিন বানাতে চান তাকেই পাঠান।
             </p>
           </div>
         )}
       </div>
 
-      {/* Tabs */}
-      <div className="inline-flex flex-wrap gap-1 p-1 bg-white border border-gray-200 rounded-xl">
-        {TABS.map((t) => (
-          <button
-            key={t.key}
-            onClick={() => { setTab(t.key); setLoading(true); }}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors ${tab === t.key ? 'bg-green-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'}`}
-          >
-            {t.label}
-            {counts[t.key] ? (
-              <span className={`text-[11px] px-1.5 rounded-full tabular-nums ${tab === t.key ? 'bg-white/20' : 'bg-gray-100 text-gray-600'}`}>
-                {counts[t.key]}
-              </span>
-            ) : null}
-          </button>
-        ))}
-      </div>
+      <Tabs
+        tabs={TABS.map((t) => ({ ...t, count: counts[t.key] }))}
+        value={tab}
+        onChange={(k) => { setTab(k); setLoading(true); }}
+      />
 
-      <div className="bg-white rounded-2xl border border-gray-200 overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead className="bg-gray-50 text-gray-600">
-            <tr>
-              <th className="text-left px-4 py-3">নাম</th>
-              <th className="text-left px-4 py-3">ইমেইল</th>
-              <th className="text-left px-4 py-3">মোবাইল</th>
-              <th className="text-left px-4 py-3">পরিচিতি</th>
-              <th className="text-left px-4 py-3">{tab === 'pending' ? 'আবেদন' : tab === 'admins' ? 'যুক্ত' : 'সিদ্ধান্ত'}</th>
-              <th className="text-left px-4 py-3"></th>
-            </tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              <tr><td colSpan={6} className="px-4 py-8 text-center text-gray-400">লোড হচ্ছে...</td></tr>
-            ) : rows.length === 0 ? (
-              <tr><td colSpan={6} className="px-4 py-8 text-center text-gray-400">কেউ নেই</td></tr>
-            ) : (
-              rows.map((r) => (
-                <tr key={r._id} className="border-t border-gray-100 align-top">
-                  <td className="px-4 py-3 font-semibold text-gray-900">
-                    {r.name}
-                    {r._id === meId && <span className="ml-2 text-[11px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">আপনি</span>}
-                  </td>
-                  <td className="px-4 py-3 text-gray-600 break-all">{r.email}</td>
-                  <td className="px-4 py-3 text-gray-600">{r.adminApplication?.phone || '—'}</td>
-                  <td className="px-4 py-3 text-gray-600 max-w-xs whitespace-pre-line break-words">{r.adminApplication?.note || '—'}</td>
-                  <td className="px-4 py-3 text-gray-500 whitespace-nowrap">
-                    {fmt(tab === 'pending' ? r.adminAppliedAt : tab === 'admins' ? r.adminReviewedAt ?? r.createdAt : r.adminReviewedAt)}
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="flex gap-2 justify-end">
-                      {tab === 'pending' && (
-                        <>
-                          <button disabled={busy} onClick={() => act(r, 'approve')} className="px-3 py-1.5 rounded-lg bg-green-600 text-white font-bold hover:bg-green-700 disabled:opacity-50 whitespace-nowrap">✓ অনুমোদন</button>
-                          <button disabled={busy} onClick={() => act(r, 'reject')} className="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200 font-bold hover:bg-red-100 disabled:opacity-50 whitespace-nowrap">✕ বাতিল</button>
-                        </>
-                      )}
-                      {tab === 'admins' && r._id !== meId && (
-                        <button disabled={busy} onClick={() => act(r, 'remove')} className="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200 font-bold hover:bg-red-100 disabled:opacity-50 whitespace-nowrap">অপসারণ</button>
-                      )}
-                    </div>
-                  </td>
+      <Card className="overflow-hidden">
+        {loading ? (
+          <SkeletonRows rows={4} />
+        ) : rows.length === 0 ? (
+          <EmptyState icon={ShieldCheckIcon} title="কেউ নেই" hint="এই তালিকায় এখন কেউ নেই।" />
+        ) : (
+          <div className={tableClass.wrap}>
+            <table className={tableClass.table}>
+              <thead className={tableClass.thead}>
+                <tr>
+                  <th scope="col" className={tableClass.th}>নাম</th>
+                  <th scope="col" className={tableClass.th}>মোবাইল</th>
+                  <th scope="col" className={tableClass.th}>পরিচিতি</th>
+                  <th scope="col" className={tableClass.th}>{dateLabel}</th>
+                  <th scope="col" className={tableClass.th}><span className="sr-only">পদক্ষেপ</span></th>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+              </thead>
+              <tbody className={tableClass.tbody}>
+                {rows.map((r) => (
+                  <tr key={r._id} className="align-top">
+                    <td className={tableClass.td}>
+                      <div className="flex items-center gap-3">
+                        <Avatar name={r.name} />
+                        <div className="min-w-0">
+                          <p className="flex items-center gap-2 font-medium text-slate-900">
+                            {r.name}
+                            {r._id === meId && <Badge tone="slate" dot={false}>আপনি</Badge>}
+                          </p>
+                          <p className="text-[13px] text-slate-500">{r.email}</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className={`${tableClass.td} whitespace-nowrap tabular-nums`}>{r.adminApplication?.phone || '—'}</td>
+                    <td className={`${tableClass.td} max-w-xs whitespace-pre-line break-words`}>{r.adminApplication?.note || '—'}</td>
+                    <td className={`${tableClass.td} whitespace-nowrap`}>
+                      {fmt(tab === 'pending' ? r.adminAppliedAt : tab === 'admins' ? r.adminReviewedAt ?? r.createdAt : r.adminReviewedAt)}
+                    </td>
+                    <td className={tableClass.td}>
+                      <div className="flex justify-end gap-2">
+                        {tab === 'pending' && (
+                          <>
+                            <button type="button" disabled={busy} onClick={() => act(r, 'approve')} className={buttonClass('primary', 'sm')}>
+                              <CheckIcon className="h-4 w-4" aria-hidden="true" /> অনুমোদন
+                            </button>
+                            <button type="button" disabled={busy} onClick={() => act(r, 'reject')} className={buttonClass('dangerSoft', 'sm')}>
+                              <XMarkIcon className="h-4 w-4" aria-hidden="true" /> বাতিল
+                            </button>
+                          </>
+                        )}
+                        {tab === 'admins' && r._id !== meId && (
+                          <button type="button" disabled={busy} onClick={() => act(r, 'remove')} className={buttonClass('dangerSoft', 'sm')}>
+                            <UserMinusIcon className="h-4 w-4" aria-hidden="true" /> অপসারণ
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Card>
 
       {/* লগ */}
-      <div className="bg-white rounded-2xl border border-gray-200">
-        <div className="px-5 py-4 border-b border-gray-100">
-          <p className="font-bold text-gray-900">কার্যক্রম লগ</p>
-          <p className="text-sm text-gray-500">কে কাকে যুক্ত, বাতিল বা অপসারণ করেছেন এবং কে লিঙ্ক চালু/বন্ধ করেছেন — এই লগ মোছা যায় না।</p>
-        </div>
+      <SectionCard
+        title="কার্যক্রম লগ"
+        description="কে কাকে যুক্ত, বাতিল বা অপসারণ করেছেন এবং কে লিঙ্ক চালু/বন্ধ করেছেন — এই লগ মোছা যায় না।"
+        icon={ClockIcon}
+        padded={false}
+      >
         {logs.length === 0 ? (
-          <p className="px-5 py-8 text-center text-gray-400 text-sm">এখনো কোনো লগ নেই</p>
+          <EmptyState icon={ClockIcon} title="এখনো কোনো লগ নেই" />
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="divide-y divide-slate-100">
             {logs.map((l) => (
-              <li key={l._id} className="px-5 py-3 text-sm flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4">
-                <span className="text-gray-400 whitespace-nowrap sm:w-44 shrink-0">{fmt(l.createdAt)}</span>
-                <div className="flex-1 min-w-0">
-                  <b className="text-gray-900">{l.actor?.name}</b>{' '}
-                  <span className="text-gray-400 text-xs">({l.actor?.email})</span>{' '}
-                  <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${LOG_TEXT[l.action].style}`}>{LOG_TEXT[l.action].label}</span>
+              <li key={l._id} className="flex flex-col gap-1 px-5 py-3 text-sm sm:flex-row sm:items-start sm:gap-4">
+                <span className="shrink-0 whitespace-nowrap text-[13px] text-slate-500 sm:w-44">{fmt(l.createdAt)}</span>
+                <div className="min-w-0 flex-1 leading-relaxed">
+                  <span className="font-medium text-slate-900">{l.actor?.name}</span>{' '}
+                  <span className="text-xs text-slate-400">({l.actor?.email})</span>{' '}
+                  <Badge tone={LOG_TEXT[l.action].tone} dot={false}>{LOG_TEXT[l.action].label}</Badge>
                   {l.target && l.action !== 'registered' && (
                     <>
-                      {' '}→ <b className="text-gray-900">{l.target.name}</b>{' '}
-                      <span className="text-gray-400 text-xs">({l.target.email})</span>
+                      {' '}→ <span className="font-medium text-slate-900">{l.target.name}</span>{' '}
+                      <span className="text-xs text-slate-400">({l.target.email})</span>
                     </>
                   )}
-                  {l.note && <p className="text-gray-500 text-xs mt-1">মন্তব্য: {l.note}</p>}
+                  {l.note && <p className="mt-1 text-xs text-slate-500">মন্তব্য: {l.note}</p>}
                 </div>
               </li>
             ))}
           </ul>
         )}
-        {logPages > 1 && (
-          <div className="flex justify-center items-center gap-3 py-3 border-t border-gray-100">
-            <button disabled={logPage <= 1} onClick={() => setLogPage(logPage - 1)} className="px-3 py-1.5 rounded-lg border bg-white disabled:opacity-40">←</button>
-            <span className="text-sm text-gray-500">{logPage} / {logPages}</span>
-            <button disabled={logPage >= logPages} onClick={() => setLogPage(logPage + 1)} className="px-3 py-1.5 rounded-lg border bg-white disabled:opacity-40">→</button>
-          </div>
-        )}
-      </div>
+        <Pagination page={logPage} totalPages={logPages} onChange={setLogPage} className="border-t border-slate-100 px-5 py-3" />
+      </SectionCard>
     </div>
   );
 }

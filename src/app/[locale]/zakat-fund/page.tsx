@@ -5,23 +5,23 @@ import ZakatFundCardsWrapper from "./ZakatFundCardsWrapper";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "যাকাত ফান্ড | NewMuslim Aid Foundation",
+    title: "যাকাত ফান্ড | Newmuslim Aid Foundation",
     description:
         "নওমুসলিমদের জীবন পরিবর্তনে আপনার যাকাত গুরুত্বপূর্ণ ভূমিকা রাখবে। নিরাপদে অনলাইনে যাকাত দিন।",
     openGraph: {
-        title: "যাকাত দিন — নওমুসলিমদের পাশে দাঁড়ান | NewMuslim Aid Foundation",
+        title: "যাকাত দিন — নওমুসলিমদের পাশে দাঁড়ান | Newmuslim Aid Foundation",
         description:
             "আপনার যাকাতে বদলে যাবে একটি জীবন। নওমুসলিমদের ইসলামিক শিক্ষা, পুনর্বাসন ও জীবন গঠনে নিরাপদে অনলাইনে যাকাত দিন।",
         type: "website",
         locale: "bn_BD",
         url: "/bn/zakat-fund",
-        siteName: "NewMuslim Aid Foundation",
+        siteName: "Newmuslim Aid Foundation",
         images: [
             {
                 url: "/logo.png",
                 width: 512,
                 height: 512,
-                alt: "NewMuslim Aid Foundation Logo",
+                alt: "Newmuslim Aid Foundation Logo",
             },
         ],
     },

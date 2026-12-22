@@ -8,7 +8,7 @@ import { hashVerifyToken } from '@/lib/email-verify';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'ইমেইল যাচাই | NewMuslim Aid Foundation',
+  title: 'ইমেইল যাচাই | Newmuslim Aid Foundation',
   robots: { index: false },
 };
 

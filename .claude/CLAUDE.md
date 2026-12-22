@@ -30,5 +30,7 @@ Two lockfiles exist (npm + pnpm) — ask before changing deps.
 - Permission checks that depend on volunteer status read the DB via `getCurrentUser()` (`@/lib/current-user`) — JWT only has id/role/referralCode.
 - Testing locally against Atlas = production data. Use a throwaway local mongod + `AUTH_TRUST_HOST=true` (see docs/11).
 - Code comments are Bangla; keep that style.
+- Keep the existing visual design and colours — fix/add within it; do not restyle pages unless the owner asks for a redesign.
+- No "coming soon" pages or links (Google for Nonprofits review). Use the spelling "Newmuslim Aid Foundation" in titles/metadata.
 
 Docs index: `.claude/docs/README.md`

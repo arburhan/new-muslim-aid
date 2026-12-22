@@ -126,12 +126,12 @@ export default function DeeniShikkhaPage() {
       {/* Admission Info */}
       <section className="py-14 md:py-20">
         <div className="container-custom max-w-5xl">
-          <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 text-center mb-12">📅 ভর্তি সংক্রান্ত তথ্য (২০২৬)</h2>
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900 text-center mb-12">📅 ভর্তি সংক্রান্ত তথ্য (২০২৭)</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="space-y-4">
               {[
-                { label: 'ভর্তি শুরু', value: '৬ এপ্রিল, ২০২৬' },
-                { label: 'ক্লাস শুরু', value: '২ মে, ২০২৬' },
+                { label: 'ভর্তি শুরু', value: '১ জানুয়ারি, ২০২৭' },
+                { label: 'ক্লাস শুরু', value: '১০ ফেব্রুয়ারি, ২০২৭' },
                 { label: 'অনলাইন ফরম', value: 'tiny.cc/mdfvorti', isLink: true },
               ].map((item, i) => (
                 <div key={i} className="bg-white rounded-xl p-5 shadow-md border border-gray-100 flex justify-between items-center">

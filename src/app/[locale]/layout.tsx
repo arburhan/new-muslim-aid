@@ -30,8 +30,8 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://newmuslimaid.com'),
     title: locale === 'bn'
-      ? 'বাংলাদেশে নওমুসলিমদের সহায়তা'
-      : 'New Muslim Support - Bangladesh',
+      ? 'নিউমুসলিম এইড ফাউন্ডেশন | Newmuslim Aid Foundation — বাংলাদেশে নওমুসলিমদের সহায়তা'
+      : 'Newmuslim Aid Foundation - Bangladesh',
     description: locale === 'bn'
       ? 'ইসলামে নতুন আগতদের জন্য সম্পূর্ণ গাইড এবং সহায়তা'
       : 'Complete guide and support for new Muslims in Bangladesh',
@@ -40,11 +40,12 @@ export async function generateMetadata({
       : 'Islam, Muslim, conversion, Bangladesh, support, guide',
     openGraph: {
       title: locale === 'bn'
-        ? 'বাংলাদেশে নওমুসলিমদের সহায়তা'
-        : 'New Muslim Support - Bangladesh',
+        ? 'নিউমুসলিম এইড ফাউন্ডেশন | Newmuslim Aid Foundation — বাংলাদেশে নওমুসলিমদের সহায়তা'
+        : 'Newmuslim Aid Foundation - Bangladesh',
       description: locale === 'bn'
         ? 'ইসলামে নতুন আগতদের জন্য সম্পূর্ণ গাইড এবং সহায়তা'
         : 'Complete guide and support for new Muslims in Bangladesh',
+      siteName: 'Newmuslim Aid Foundation',
       type: 'website',
       locale: locale === 'bn' ? 'bn_BD' : 'en_US',
     },

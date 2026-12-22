@@ -6,7 +6,7 @@ import { isAdminRegTokenValid } from '@/lib/admin-registration';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'অ্যাডমিন রেজিস্ট্রেশন | NewMuslim Aid Foundation',
+  title: 'অ্যাডমিন রেজিস্ট্রেশন | Newmuslim Aid Foundation',
   robots: { index: false, follow: false },
 };
 

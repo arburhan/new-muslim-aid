@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import CallbackClient from "@/components/donation/CallbackClient";
 
 export const metadata = {
-    title: "পেমেন্ট ফলাফল | NewMuslim Aid Foundation",
+    title: "পেমেন্ট ফলাফল | Newmuslim Aid Foundation",
     description: "আপনার দান/যাকাতের পেমেন্ট ফলাফল দেখুন",
 };
 

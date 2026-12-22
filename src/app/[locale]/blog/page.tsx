@@ -2,11 +2,12 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import connectDB from '@/lib/mongodb';
 import BlogPost from '@/models/BlogPost';
+import BlogCard from '@/components/blog/BlogCard';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'ব্লগ | NewMuslim Aid Foundation',
+  title: 'ব্লগ | Newmuslim Aid Foundation',
   description: 'নিউমুসলিম এইড ফাউন্ডেশনের স্বেচ্ছাসেবকদের লেখা — দাওয়াহ, অভিজ্ঞতা ও নওমুসলিমদের জন্য দিকনির্দেশনা।',
 };
 
@@ -18,11 +19,9 @@ interface PostRow {
   slug: string;
   excerpt: string;
   authorName: string;
+  thumbnail?: string;
   publishedAt?: Date;
 }
-
-const formatDate = (d?: Date) =>
-  d ? new Date(d).toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
 
 export default async function BlogListPage({
   params,
@@ -42,7 +41,7 @@ export default async function BlogListPage({
       .sort({ publishedAt: -1 })
       .skip((page - 1) * PAGE_SIZE)
       .limit(PAGE_SIZE)
-      .select('title slug excerpt authorName publishedAt')
+      .select('title slug excerpt thumbnail authorName publishedAt')
       .lean<PostRow[]>(),
     BlogPost.countDocuments(filter),
   ]);
@@ -67,22 +66,15 @@ export default async function BlogListPage({
               এখনো কোনো লেখা প্রকাশিত হয়নি।
             </div>
           ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {posts.map((p) => (
-                <Link
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {posts.map((p, i) => (
+                <BlogCard
                   key={String(p._id)}
-                  href={`/${locale}/blog/${p.slug}`}
-                  className="group bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col"
-                >
-                  <h2 className="text-lg font-black text-gray-900 group-hover:text-green-700 mb-2 line-clamp-2">
-                    {p.title}
-                  </h2>
-                  <p className="text-sm text-gray-600 line-clamp-4 flex-1">{p.excerpt}</p>
-                  <div className="mt-4 pt-4 border-t border-gray-100 text-xs text-gray-500 flex justify-between gap-2">
-                    <span className="truncate">✍️ {p.authorName}</span>
-                    <span className="shrink-0">{formatDate(p.publishedAt)}</span>
-                  </div>
-                </Link>
+                  locale={locale}
+                  priority={i < 3}
+                  heading="h2"
+                  post={{ title: p.title, slug: p.slug, excerpt: p.excerpt, authorName: p.authorName, thumbnail: p.thumbnail, publishedAt: p.publishedAt }}
+                />
               ))}
             </div>
           )}

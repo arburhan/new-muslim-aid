@@ -10,7 +10,7 @@ If it must be sortable/listed: add top-level field to the model + set it in the 
 3. `src/app/api/form/<slug>/route.ts`: copy `nikah-aid` (JSON) or `birthCertificateReform` (files; also copy `upload/route.ts` and change the `forms/<slug>/` prefix). Add `rateLimit`.
 4. Page `src/app/[locale]/form/<slug>/page.tsx`: `<FormRenderer config={x} hasFiles={bool} />`.
 5. Admin: add entry in `lib/form-registry.ts` (model, sortable, docxBase); add card in `dashboard/admin/page.tsx`.
-6. Link from Header/NavigationCards if public.
+6. Link from Header/NavigationCards if public (only once the page has real content — no placeholder links).
 
 ## Add a page
 `src/app/[locale]/<name>/page.tsx` (server by default; export `metadata` in Bangla). Use page bg + `container-custom` (07).

@@ -5,23 +5,23 @@ import DonationCardsWrapper from "./DonationCardsWrapper";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "দান করুন | NewMuslim Aid Foundation",
+    title: "দান করুন | Newmuslim Aid Foundation",
     description:
         "নওমুসলিমদের জীবন পরিবর্তনে আপনার দান গুরুত্বপূর্ণ ভূমিকা রাখবে। নিরাপদে অনলাইনে দান করুন।",
     openGraph: {
-        title: "দান করুন — নওমুসলিমদের পাশে দাঁড়ান | NewMuslim Aid Foundation",
+        title: "দান করুন — নওমুসলিমদের পাশে দাঁড়ান | Newmuslim Aid Foundation",
         description:
             "আপনার দানে বদলে যাবে একটি জীবন। নওমুসলিমদের ইসলামিক শিক্ষা, পুনর্বাসন ও জীবন গঠনে নিরাপদে অনলাইনে দান করুন।",
         type: "website",
         locale: "bn_BD",
         url: "/bn/donation",
-        siteName: "NewMuslim Aid Foundation",
+        siteName: "Newmuslim Aid Foundation",
         images: [
             {
                 url: "/logo.png",
                 width: 512,
                 height: 512,
-                alt: "NewMuslim Aid Foundation Logo",
+                alt: "Newmuslim Aid Foundation Logo",
             },
         ],
     },

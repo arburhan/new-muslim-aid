@@ -32,3 +32,16 @@ Prefer compact typography for new pages.
 `const { toast, confirm } = useFeedback();` → `toast.success|error|info(msg)` (top-right, auto-hide 4s / errors 6s);
 `await confirm({ title, message?, confirmLabel?, cancelLabel?, tone?: 'danger', input?: { label, required?, multiline?, maxLength? } })` → `false | { value }`.
 Never use `window.alert/confirm/prompt`.
+
+## Dashboards (admin + user + volunteer) — own design system (Dec 2026)
+The public site keeps its original look. Dashboards were restyled separately and must stay consistent:
+- **Shell** `components/dashboard/DashboardShell.tsx`: full-height white sidebar (logo, nav groups with amber "pending" count badges,
+  panel switch, user card + logout) + slim sticky top bar (breadcrumb, "ওয়েবসাইট দেখুন", user chip). Mobile: drawer.
+  The public `Header` returns `null` on `/dashboard` routes (Footer/FloatingButtons already did).
+- **Kit** `components/dashboard/ui.tsx` (no hooks, usable from server + client): `Card`, `SectionCard`, `StatCard`, `Badge` (tones
+  green/amber/red/blue/slate/violet with dot), `Tabs` (segmented, counts), `tableClass`, `Avatar`, `EmptyState`, `SkeletonRows`,
+  `DetailList`, `Notice`, `buttonClass(variant, size)`, `iconButtonClass`, `inputClass`, `bn()` (Bangla digits), status maps
+  `FORM_STATUS`, `REVIEW_STATUS`, `BLOG_STATUS_TONE`. `components/dashboard/Modal.tsx` (client): header / scroll body / sticky footer.
+- Rules: neutrals = `slate`, primary = `green-700`, cards `rounded-xl border-slate-200`; no emoji icons (Heroicons only); numbers in
+  Bangla digits via `bn()`; loading = `SkeletonRows`, empty = `EmptyState`; never hand-write badge/button/card classes in a page.
+- Only Tailwind utilities are used (nothing added to `globals.css`) so Turbopack's stale-CSS issue (docs/12) cannot break them.

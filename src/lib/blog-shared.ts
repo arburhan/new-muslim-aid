@@ -9,7 +9,41 @@ export const BLOG_LIMITS = {
   contentMax: 50000,
   /** HTML সহ মোট আকার (ট্যাগ/স্টাইল সহ) */
   contentHtmlMax: 400000,
+  thumbnailUrlMax: 500,
 };
+
+/* ───────────── থাম্বনেইল (কভার ছবি) ───────────── */
+
+/** থাম্বনেইলের প্রস্তাবিত আকার — সব জায়গায় এই অনুপাতেই দেখানো হয় (সোশ্যাল শেয়ারের মানও এটি) */
+export const BLOG_THUMBNAIL = { width: 1200, height: 630 };
+
+const BLOB_HOST = '.public.blob.vercel-storage.com';
+
+/**
+ * দেখানোর আগে যাচাই: ছবিটি আমাদের Vercel Blob স্টোরের https ঠিকানা কি না।
+ * (next/image শুধু এই host থেকেই ছবি নেয় — অন্য ঠিকানা দিলে পেজ ভেঙে যেত।)
+ */
+export function isBlogImageUrl(url: unknown): url is string {
+  if (typeof url !== 'string' || !url || url.length > BLOG_LIMITS.thumbnailUrlMax) return false;
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && u.hostname.endsWith(BLOB_HOST);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * সংরক্ষণের আগে যাচাই (আরও কড়া): ব্লগের ছবি ফোল্ডারে আপলোড হওয়া ছবিই শুধু থাম্বনেইল হতে পারে।
+ * ফেরত: পরিষ্কার URL, ফাঁকা (থাম্বনেইল নেই), অথবা null (অগ্রহণযোগ্য)।
+ */
+export function cleanThumbnail(raw: unknown): string | null {
+  if (raw == null || raw === '') return '';
+  if (!isBlogImageUrl(raw)) return null;
+  const u = new URL(raw);
+  if (!u.pathname.startsWith('/blog/image/') || !/\.(jpe?g|png|webp|gif)$/i.test(u.pathname)) return null;
+  return u.origin + u.pathname;
+}
 
 export const BLOG_STATUS_LABELS: Record<string, string> = {
   draft: 'খসড়া',
