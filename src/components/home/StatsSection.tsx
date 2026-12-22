@@ -21,7 +21,9 @@ interface CounterProps {
 }
 
 function Counter({ end, duration = 2000, suffix = '', isVisible = false }: CounterProps) {
-  const [count, setCount] = useState(0);
+  // শুরুতেই আসল সংখ্যা — সার্ভারের HTML-এ (সার্চ ইঞ্জিন/যাচাইকারীর কাছে) ০ দেখাবে না;
+  // অংশটি চোখে পড়লে তখন ০ থেকে গুনে ওঠার অ্যানিমেশন চলে
+  const [count, setCount] = useState(end);
 
   useEffect(() => {
     if (!isVisible) return;
