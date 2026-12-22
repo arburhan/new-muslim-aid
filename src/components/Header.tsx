@@ -36,7 +36,7 @@ function HeaderInner() {
   const locale = useLocale();
   const t = useTranslations('navigation');
   const { data: session } = useSession();
-  // ড্যাশবোর্ডে লাল হটলাইন বার দেখানো হবে না
+  // ড্যাশবোর্ডের নিজস্ব sidebar ও টপবার আছে (DashboardShell) — সেখানে পাবলিক হেডার দেখানো হয় না
   const isDashboard = /^\/[^/]+\/dashboard(\/|$)/.test(usePathname() ?? '');
 
   // Close dropdown when clicking outside
@@ -84,6 +84,8 @@ function HeaderInner() {
     ...mainNavigation,
     ...resourcesNavigation,
   ];
+
+  if (isDashboard) return null;
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-200">
