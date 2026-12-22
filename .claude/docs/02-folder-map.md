@@ -27,10 +27,11 @@ src/
     form-docx.ts      buildSubmissionDocx(config, src), docxFilename(base,id)
     email.ts          sendDonationInvoice, sendPasswordResetEmail, sendNudgeEmail, sendBirthCerReformRequestEmail, escapeHtml (460 lines, mostly HTML templates)
     google-sheets.ts  submitDonationRecord (+ unused volunteer/newMuslim/contact writers)
+    org-identity.ts   ORG_IDENTITY_EN — English identity sentence shown in Footer + About (Google for Nonprofits)
     blob-images.ts    blobImages.{sheikhs,boardMembers,mtdawah,paystation,updates} URLs
     sanity.ts         client/queries — unused
   components/
-    Header.tsx(369) Footer.tsx(329) FloatingButtons LanguageSwitcher(unused) ComingSoon(about subpages)
+    Header.tsx(369) Footer.tsx(329) FloatingButtons LanguageSwitcher(unused)
     home/             Hero, NavigationCards, StatsSection, LatestUpdates, MadrasatudDawah, CallToAction, BankDetails, Testimonials
     donation/         DonationForm(Paystation form, ?ref=), DonationCards, CallbackClient(verify UI)
     forms/            FormRenderer(616, multi-step + blob upload + confetti; exports Field), AdminDetailModal
@@ -39,7 +40,7 @@ src/
     layout.tsx page.tsx globals.css
     [locale]/
       layout.tsx page.tsx(home)
-      about/ page(এক নজরে) mission board(client, blob photos) advisors|officers|mentors|structure(ComingSoon) data.txt(org info)
+      about/ page(এক নজরে) mission board(client, blob photos) advisors|officers|mentors|structure(redirect → board) data.txt(org info)
       auth/ login register forgot-password reset-password (client)
       dashboard/user (+ blogs/, blogs/editor?id=) · dashboard/admin (+ [form], volunteers, blogs)
       volunteer/ · blog/ · blog/[slug]

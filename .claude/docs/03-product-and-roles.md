@@ -22,5 +22,5 @@ education (দ্বীনি শিক্ষা, মাদরাসাতুদ
 
 ## Live vs placeholder
 Live: home, about (এক নজরে, mission, board), donation, zakat-fund, sadaqah, deeni-shikkha, guidelines, policies, forms, auth, dashboards.
-Placeholder: বিবাহ, আশ্রয়, entrepreneurs, projects, events → `/under-development`; advisors/officers/mentors/structure → ComingSoon.
-Contact page form has no submit handler. Volunteer links (Header, Footer, home card) → `/bn/volunteer`; header CTA → external Google Form.
+Placeholder pages removed (Dec 2026 — Google for Nonprofits review rejected "coming soon" content): nothing links to `/under-development` (URL redirects to `/bn`); advisors/officers/mentors/structure redirect to board and are off the menu until real data exists. Cards/links without a real page were removed (why-islam, how-to-convert, challenges, projects, legal, affidavit, shelter, security, guardian, entrepreneurs, events). **Never link to a placeholder page.**
+Contact page form has no submit handler. Volunteer links (Header, Footer, home card) → `/bn/volunteer`; header CTA "ইসলাম গ্রহণ কেন জরুরি?" → external Google Form whose actual title is "আপনি কি দা'য়ি হতে চান?" (da'i sign-up) and whose URL is an `/edit` link — owner must supply the correct public link.
