@@ -6,7 +6,6 @@ import {
   UserGroupIcon,
   PhoneIcon,
   CheckCircleIcon,
-  ArrowRightIcon,
   ShieldCheckIcon,
   GlobeAltIcon,
   HeartIcon
@@ -88,16 +87,6 @@ export default function Hero() {
 
             {/* Enhanced CTA Buttons - Fixed Colors */}
             <div className="flex flex-col sm:flex-row gap-8">
-              <Link
-                href={`/${locale}/under-development`}
-                className="group relative text-white px-5 py-5 rounded-2xl font-bold text-lg transition-all duration-500 flex items-center justify-center shadow-2xl hover:shadow-3xl transform hover:-translate-y-2 overflow-hidden"
-                style={{ background: `linear-gradient(135deg, var(--color-islamic-primary), var(--color-islamic-secondary))` }}
-              >
-                <div className="absolute inset-0 bg-linear-to-r from-white/0 via-white/20 to-white/0 translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-                <span className="relative z-10 text-white">{locale === 'bn' ? 'ইসলাম গ্রহণ করতে করণীয়' : 'Guidelines for accepting Islam'}</span>
-                <ArrowRightIcon className="w-6 h-6 ml-4 text-white group-hover:translate-x-2 transition-transform duration-300" />
-              </Link>
-
               <div className='hidden md:block'>
                 <a
                   href="https://tiny.cc/newmuslimform"

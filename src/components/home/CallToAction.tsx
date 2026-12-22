@@ -62,7 +62,7 @@ export default function CallToAction() {
             </p>
 
             <Link
-              href={`/${locale}/under-development`}
+              href={`/${locale}/guidelines`}
               className="inline-flex items-center bg-islamic-accent hover:bg-yellow-500 text-islamic-dark font-bold py-3 px-6 rounded-lg transition-colors duration-200 group-hover:translate-y-1"
             >
               <span className="mr-2">

@@ -32,16 +32,17 @@ export default function Footer() {
 function FooterInner() {
   const locale = useLocale();
   const t = useTranslations('footer');
+  const nav = useTranslations('navigation');
 
+  // শুধু আসল পেজের লিংক — যেসব পেজ এখনো তৈরি হয়নি সেগুলো বাদ, তার জায়গায় চালু পেজ
   const quickLinks = [
-    { name: t('whyIslam'), href: `/${locale}/under-development` },
-    { name: t('howToConvert'), href: `/${locale}/under-development` },
     { name: t('newMuslimGuide'), href: `/${locale}/guidelines` },
-    { name: t('challenges'), href: `/${locale}/under-development` },
+    { name: nav('deenShikkha'), href: `/${locale}/deeni-shikkha` },
+    { name: nav('donation'), href: `/${locale}/donation` },
+    { name: nav('zakat'), href: `/${locale}/zakat-fund` },
   ];
 
   const supportLinks = [
-    { name: t('projects'), href: `/${locale}/under-development` },
     { name: t('volunteer'), href: `/${locale}/volunteer` },
     { name: t('about'), href: `/${locale}/about` },
     { name: t('contact'), href: `/${locale}/contact` },

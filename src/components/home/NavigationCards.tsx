@@ -6,8 +6,6 @@ import {
   HeartIcon,
   BookOpenIcon,
   UserGroupIcon,
-  ShieldCheckIcon,
-  BriefcaseIcon,
   InformationCircleIcon,
   PhoneIcon,
   HandRaisedIcon,
@@ -16,38 +14,14 @@ import {
   PencilSquareIcon
 } from '@heroicons/react/24/outline';
 
-import { HomeModernIcon } from '@heroicons/react/24/solid'
 
 export default function NavigationCards() {
   const locale = useLocale();
   const t = useTranslations('home');
 
 
+  // শুধু সেই কার্ড যেগুলোর আসল পেজ আছে — নতুন কার্ড যোগ করলে "শীঘ্রই আসছে" ধরনের পেজে লিংক করবেন না
   const cards = [
-    {
-      id: 'why-islam',
-      title: t('cards.whyIslam.title'),
-      description: t('cards.whyIslam.description'),
-      href: `/${locale}/under-development`,
-      icon: HeartIcon,
-      gradient: 'from-red-500 to-pink-500',
-      bgGradient: 'from-red-50 to-pink-50',
-      borderColor: 'border-red-200/50',
-      hoverShadow: 'hover:shadow-red-500/25',
-      featured: true
-    },
-    {
-      id: 'how-to-convert',
-      title: t('cards.howToConvert.title'),
-      description: t('cards.howToConvert.description'),
-      href: `/${locale}/under-development`,
-      icon: BookOpenIcon,
-      gradient: 'from-blue-500 to-indigo-500',
-      bgGradient: 'from-blue-50 to-indigo-50',
-      borderColor: 'border-blue-200/50',
-      hoverShadow: 'hover:shadow-blue-500/25',
-      featured: true
-    },
     {
       id: 'new-muslim-guide',
       title: t('cards.newMuslimGuide.title'),
@@ -61,32 +35,10 @@ export default function NavigationCards() {
       featured: true
     },
     {
-      id: 'challenges',
-      title: t('cards.challenges.title'),
-      description: t('cards.challenges.description'),
-      href: `/${locale}/under-development`,
-      icon: ShieldCheckIcon,
-      gradient: 'from-purple-500 to-violet-500',
-      bgGradient: 'from-purple-50 to-violet-50',
-      borderColor: 'border-purple-200/50',
-      hoverShadow: 'hover:shadow-purple-500/25'
-    },
-    {
-      id: 'projects',
-      title: t('cards.projects.title'),
-      description: t('cards.projects.description'),
-      href: `/${locale}/under-development`,
-      icon: BriefcaseIcon,
-      gradient: 'from-orange-500 to-amber-500',
-      bgGradient: 'from-orange-50 to-amber-50',
-      borderColor: 'border-orange-200/50',
-      hoverShadow: 'hover:shadow-orange-500/25'
-    },
-    {
       id: 'about',
       title: t('cards.about.title'),
       description: t('cards.about.description'),
-      href: `/${locale}/under-development`,
+      href: `/${locale}/about`,
       icon: InformationCircleIcon,
       gradient: 'from-cyan-500 to-blue-500',
       bgGradient: 'from-cyan-50 to-blue-50',
@@ -117,28 +69,6 @@ export default function NavigationCards() {
       featured: true
     },
     {
-      id: 'legalAssist',
-      title: t('cards.legalAssist.title'),
-      description: t('cards.legalAssist.description'),
-      href: `/${locale}/under-development`,
-      icon: ShieldCheckIcon,
-      gradient: 'from-yellow-500 to-amber-500',
-      bgGradient: 'from-yellow-50 to-amber-50',
-      borderColor: 'border-green-500/20',
-      hoverShadow: 'hover:shadow-yellow-500/25',
-    },
-    {
-      id: 'affidavit',
-      title: t('cards.affidavit.title'),
-      description: t('cards.affidavit.description'),
-      href: `/${locale}/under-development`,
-      icon: BookOpenIcon,
-      gradient: 'from-pink-500 to-purple-500',
-      bgGradient: 'from-pink-50 to-purple-50',
-      borderColor: 'border-pink-500/20',
-      hoverShadow: 'hover:shadow-pink-500/25',
-    },
-    {
       id: 'renameCertificate',
       title: t('cards.renameCertificate.title'),
       description: t('cards.renameCertificate.description'),
@@ -148,39 +78,6 @@ export default function NavigationCards() {
       bgGradient: 'from-green-50 to-emerald-50',
       borderColor: 'border-green-500/20',
       hoverShadow: 'hover:shadow-green-500/25',
-    },
-    {
-      id: 'shelter',
-      title: t('cards.shelter.title'),
-      description: t('cards.shelter.description'),
-      href: `/${locale}/under-development`,
-      icon: HomeModernIcon,
-      gradient: 'from-blue-500 to-cyan-500',
-      bgGradient: 'from-blue-50 to-cyan-50',
-      borderColor: 'border-blue-500/20',
-      hoverShadow: 'hover:shadow-blue-500/25',
-    },
-    {
-      id: 'securityEnsure',
-      title: t('cards.securityEnsure.title'),
-      description: t('cards.securityEnsure.description'),
-      href: `/${locale}/under-development`,
-      icon: ShieldCheckIcon,
-      gradient: 'from-red-500 to-yellow-500',
-      bgGradient: 'from-red-50 to-yellow-50',
-      borderColor: 'border-red-500/20',
-      hoverShadow: 'hover:shadow-red-500/25',
-    },
-    {
-      id: 'gurdian',
-      title: t('cards.gurdian.title'),
-      description: t('cards.gurdian.description'),
-      href: `/${locale}/under-development`,
-      icon: UserGroupIcon,
-      gradient: 'from-purple-500 to-pink-500',
-      bgGradient: 'from-purple-50 to-pink-50',
-      borderColor: 'border-purple-500/20',
-      hoverShadow: 'hover:shadow-purple-500/25',
     },
     {
       id: 'bibaho',
@@ -235,15 +132,14 @@ export default function NavigationCards() {
         </div>
 
         {/* Enhanced Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="flex flex-wrap justify-center gap-8">
           {cards.map((card, index) => {
             const IconComponent = card.icon;
             return (
               <Link
                 key={card.id}
                 href={card.href}
-                className={`group relative bg-linear-to-br ${card.bgGradient} rounded-3xl p-8 border-2 ${card.borderColor} ${card.hoverShadow} hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 hover:scale-105 overflow-hidden ${card.featured ? 'lg:col-span-1 md:col-span-1' : ''
-                  }`}
+                className={`group relative bg-linear-to-br ${card.bgGradient} rounded-3xl p-8 border-2 ${card.borderColor} ${card.hoverShadow} hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 hover:scale-105 overflow-hidden w-full md:w-[calc(50%-1rem)] lg:w-[calc(25%-1.5rem)]`}
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 {/* Background pattern */}
@@ -311,12 +207,6 @@ export default function NavigationCards() {
                 style={{ background: `linear-gradient(135deg, var(--color-islamic-primary), var(--color-islamic-secondary))` }}
               >
                 <span className="text-white">{locale === 'bn' ? 'যোগাযোগ করুন' : 'Contact Us'}</span>
-              </Link>
-              <Link
-                href={`/${locale}/under-development`}
-                className="bg-white/90 backdrop-blur-sm border-2 border-green-300 hover:border-green-500 text-green-700 px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-              >
-                <span className="text-green-700">{locale === 'bn' ? 'ইসলাম গ্রহণ কেন জরুরি?' : 'Why accepting Islam is essential?'}</span>
               </Link>
             </div>
           </div>
