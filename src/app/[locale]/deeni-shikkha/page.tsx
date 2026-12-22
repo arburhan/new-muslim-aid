@@ -130,8 +130,8 @@ export default function DeeniShikkhaPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="space-y-4">
               {[
-                { label: 'ভর্তি শুরু', value: '৬ এপ্রিল, ২০২৬' },
-                { label: 'ক্লাস শুরু', value: '২ মে, ২০২৬' },
+                { label: 'ভর্তি শুরু', value: '১ জানুয়ারি, ২০২৬' },
+                { label: 'ক্লাস শুরু', value: '১০ ফেব্রুয়ারি, ২০২৬' },
                 { label: 'অনলাইন ফরম', value: 'tiny.cc/mdfvorti', isLink: true },
               ].map((item, i) => (
                 <div key={i} className="bg-white rounded-xl p-5 shadow-md border border-gray-100 flex justify-between items-center">
