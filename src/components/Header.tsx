@@ -60,30 +60,23 @@ function HeaderInner() {
   }, []);
 
   const mainNavigation = [
-    { name: t('bibaho'), href: `/${locale}/under-development` },
+    { name: t('bibaho'), href: `/${locale}/form/nikah-aid` },
     { name: t('deenShikkha'), href: `/${locale}/deeni-shikkha` },
     { name: t('donation'), href: `/${locale}/donation` },
     { name: t('zakat'), href: `/${locale}/zakat-fund` },
   ];
 
   const resourcesNavigation = [
-    { name: t('entrepreneurs'), href: `/${locale}/under-development` },
     { name: t('newMuslimGuide'), href: `/${locale}/guidelines` },
     { name: t('volunteer'), href: `/${locale}/volunteer` },
     { name: t('blog'), href: `/${locale}/blog` },
-    { name: t('projects'), href: `/${locale}/under-development` },
-    { name: t('events'), href: `/${locale}/under-development` },
     { name: t('contact'), href: `/${locale}/contact` },
   ];
 
   const aboutDropdownItems = [
+    // শুধু সেই পেজ যেগুলোতে আসল তথ্য আছে — উপদেষ্টা/কর্মকর্তা/কাঠামো/মেন্টর পেজে তথ্য যোগ হলে এখানে ফিরিয়ে দিন
     { name: locale === 'bn' ? 'এক নজরে' : 'At a Glance', href: `/${locale}/about` },
-    { name: locale === 'bn' ? 'উপদেষ্টামন্ডলী' : 'Advisors', href: `/${locale}/about/advisors` },
     { name: locale === 'bn' ? 'মিশন ও ভিশন' : 'Mission & Vision', href: `/${locale}/about/mission` },
-    { name: locale === 'bn' ? 'কর্মকর্তাবৃন্দ' : 'Officers', href: `/${locale}/about/officers` },
-    { name: locale === 'bn' ? 'সাংগঠনিক কাঠামো' : 'Organizational Structure', href: `/${locale}/about/structure` },
-
-    { name: locale === 'bn' ? 'মেন্টরস' : 'Mentors', href: `/${locale}/about/mentors` },
     { name: locale === 'bn' ? 'পরিচালনা পর্ষদ' : 'Board of Directors', href: `/${locale}/about/board` },
   ];
 
@@ -168,8 +161,8 @@ function HeaderInner() {
                 </button>
 
                 {isAboutDropdownOpen && (
-                  <div className="absolute top-full left-0 mt-2 w-105 bg-white rounded-xl shadow-xl border border-gray-100 py-3 px-2 z-50">
-                    <div className="grid grid-cols-2 gap-1">
+                  <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 py-3 px-2 z-50">
+                    <div className="grid grid-cols-1 gap-1">
                       {aboutDropdownItems.map((item) => (
                         <Link
                           key={item.name}
