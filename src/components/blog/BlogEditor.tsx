@@ -10,9 +10,7 @@ import RichTextEditor from '@/components/blog/RichTextEditor';
 import { PageHeader } from '@/components/dashboard/DashboardShell';
 import { useFeedback } from '@/components/ui/Feedback';
 import { BLOG_LIMITS, BLOG_STATUS_LABELS, htmlToText, isHtmlContent, legacyToHtml } from '@/lib/blog-shared';
-
-const inputBase =
-  'w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-800 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all';
+import { Badge, BLOG_STATUS_TONE, Notice, bn, buttonClass, cardClass, inputClass } from '@/components/dashboard/ui';
 
 /** নতুন লেখা / সম্পাদনা (?id=...) */
 export default function BlogEditor() {
@@ -92,79 +90,82 @@ export default function BlogEditor() {
   const textLength = htmlToText(content).length;
 
   if (loading) {
-    return <div className="p-10 text-center text-gray-400 animate-pulse">লোড হচ্ছে...</div>;
+    return (
+      <div className="max-w-4xl space-y-4" aria-busy="true" aria-label="লোড হচ্ছে">
+        <div className="h-7 w-40 animate-pulse rounded bg-slate-200" />
+        <div className={`${cardClass} h-96 animate-pulse`} />
+      </div>
+    );
   }
 
+  const tooShort = textLength < BLOG_LIMITS.contentMin;
+
   return (
-    <div>
-      <div className="max-w-5xl space-y-4">
-        <Link href={`/${locale}/dashboard/user/blogs`} className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-green-700">
-          <ArrowLeftIcon className="w-4 h-4" /> আমার ব্লগ
-        </Link>
+    <div className="max-w-4xl space-y-4">
+      <Link href={`/${locale}/dashboard/user/blogs`} className="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-500 hover:text-slate-900">
+        <ArrowLeftIcon className="h-4 w-4" aria-hidden="true" /> আমার ব্লগ
+      </Link>
 
-        <PageHeader
-          title={id ? 'লেখা সম্পাদনা' : 'নতুন লেখা'}
-          actions={id && <span className="text-xs px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 font-medium">{BLOG_STATUS_LABELS[status]}</span>}
-        />
+      <PageHeader
+        title={id ? 'লেখা সম্পাদনা' : 'নতুন লেখা'}
+        subtitle="খসড়া হিসেবে রাখুন, অথবা রিভিউর জন্য জমা দিন — অ্যাডমিন অনুমোদন দিলে প্রকাশিত হবে।"
+        actions={id && <Badge tone={BLOG_STATUS_TONE[status]}>{BLOG_STATUS_LABELS[status]}</Badge>}
+      />
 
-        {status === 'approved' && (
-          <div className="bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl p-4 text-sm">
-            এই লেখাটি প্রকাশিত। সম্পাদনা করে সংরক্ষণ করলে আবার অনুমোদন না হওয়া পর্যন্ত সাইট থেকে সরে যাবে।
-          </div>
-        )}
-        {status === 'rejected' && reviewNote && (
-          <div className="bg-red-50 border border-red-200 text-red-700 rounded-2xl p-4 text-sm">
-            <b>রিভিউ মন্তব্য:</b> {reviewNote}
-          </div>
-        )}
-        {error && <div className="bg-red-50 border border-red-200 text-red-700 rounded-2xl p-4 text-sm">{error}</div>}
+      {status === 'approved' && (
+        <Notice tone="amber">এই লেখাটি প্রকাশিত। সম্পাদনা করে সংরক্ষণ করলে আবার অনুমোদন না হওয়া পর্যন্ত সাইট থেকে সরে যাবে।</Notice>
+      )}
+      {status === 'rejected' && reviewNote && (
+        <Notice tone="red"><span className="font-semibold">রিভিউ মন্তব্য:</span> {reviewNote}</Notice>
+      )}
+      {error && <Notice tone="red">{error}</Notice>}
 
-        <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm space-y-4">
-          <div>
-            <label className="block text-sm font-semibold text-gray-800 mb-2">শিরোনাম *</label>
-            <input className={inputBase} value={title} maxLength={BLOG_LIMITS.titleMax}
-              onChange={(e) => setTitle(e.target.value)} placeholder="লেখার শিরোনাম" />
-          </div>
-          <div>
-            <label className="block text-sm font-semibold text-gray-800 mb-2">
-              সারসংক্ষেপ <span className="text-xs text-gray-400 font-normal">(ঐচ্ছিক — না দিলে লেখার শুরু থেকে নেওয়া হবে)</span>
-            </label>
-            <textarea className={`${inputBase} resize-y`} rows={2} value={excerpt} maxLength={BLOG_LIMITS.excerptMax}
-              onChange={(e) => setExcerpt(e.target.value)} />
-          </div>
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <label className="text-sm font-semibold text-gray-800">লেখা *</label>
-              <button type="button" onClick={() => setPreview((p) => !p)} className="text-xs font-semibold text-green-700 hover:underline">
-                {preview ? 'সম্পাদনায় ফিরুন' : 'প্রিভিউ দেখুন'}
-              </button>
-            </div>
-            {/* এডিটর লুকিয়ে রাখি (unmount নয়) যাতে undo ইতিহাস হারিয়ে না যায় */}
-            {preview && (
-              <div className="rounded-xl border border-gray-200 p-5 min-h-60">
-                <BlogContent content={content} />
-              </div>
-            )}
-            <div className={preview ? 'hidden' : ''}>
-              <RichTextEditor value={content} onChange={setContent} />
-            </div>
-            <p className="text-xs text-gray-400 mt-1">
-              কমপক্ষে {BLOG_LIMITS.contentMin} অক্ষর লিখতে হবে
-              {textLength < BLOG_LIMITS.contentMin && ` — এখন ${textLength}`}
-            </p>
-          </div>
+      <div className={`${cardClass} space-y-5 p-5`}>
+        <div>
+          <label htmlFor="blog-title" className="mb-1.5 block text-sm font-medium text-slate-800">শিরোনাম <span className="text-red-600">*</span></label>
+          <input id="blog-title" className={`${inputClass} !py-2.5 !text-base`} value={title} maxLength={BLOG_LIMITS.titleMax}
+            onChange={(e) => setTitle(e.target.value)} placeholder="লেখার শিরোনাম" />
         </div>
-
-        <div className="flex flex-col sm:flex-row gap-3">
-          <button type="button" disabled={saving} onClick={() => save(false)}
-            className="flex-1 py-3 rounded-xl border-2 border-green-600 text-green-700 font-bold hover:bg-green-50 disabled:opacity-60">
-            খসড়া সংরক্ষণ
-          </button>
-          <button type="button" disabled={saving} onClick={() => save(true)}
-            className="flex-1 py-3 rounded-xl bg-linear-to-r from-green-600 to-emerald-600 text-white font-bold hover:shadow-lg disabled:opacity-60">
-            {saving ? 'সংরক্ষণ হচ্ছে...' : 'রিভিউর জন্য জমা দিন'}
-          </button>
+        <div>
+          <label htmlFor="blog-excerpt" className="mb-1.5 block text-sm font-medium text-slate-800">
+            সারসংক্ষেপ <span className="text-[13px] font-normal text-slate-500">(ঐচ্ছিক — না দিলে লেখার শুরু থেকে নেওয়া হবে)</span>
+          </label>
+          <textarea id="blog-excerpt" className={`${inputClass} resize-y`} rows={2} value={excerpt} maxLength={BLOG_LIMITS.excerptMax}
+            onChange={(e) => setExcerpt(e.target.value)} />
         </div>
+        <div>
+          <div className="mb-1.5 flex items-center justify-between">
+            <span className="text-sm font-medium text-slate-800">লেখা <span className="text-red-600">*</span></span>
+            <button type="button" onClick={() => setPreview((p) => !p)} className={buttonClass('ghost', 'sm')}>
+              {preview ? 'সম্পাদনায় ফিরুন' : 'প্রিভিউ দেখুন'}
+            </button>
+          </div>
+          {/* এডিটর লুকিয়ে রাখি (unmount নয়) যাতে undo ইতিহাস হারিয়ে না যায় */}
+          {preview && (
+            <div className="min-h-60 rounded-lg border border-slate-200 p-5">
+              <BlogContent content={content} />
+            </div>
+          )}
+          <div className={preview ? 'hidden' : ''}>
+            <RichTextEditor value={content} onChange={setContent} />
+          </div>
+          <p className={`mt-1.5 text-[13px] ${tooShort ? 'text-amber-700' : 'text-slate-500'}`}>
+            {tooShort
+              ? `কমপক্ষে ${bn(BLOG_LIMITS.contentMin)} অক্ষর লিখতে হবে — এখন ${bn(textLength)}`
+              : `${bn(textLength)} অক্ষর`}
+          </p>
+        </div>
+      </div>
+
+      {/* নিচে স্থির action বার — লম্বা লেখাতেও সংরক্ষণ বাটন হাতের কাছে */}
+      <div className={`${cardClass} sticky bottom-3 z-10 flex flex-col-reverse gap-2 p-3 sm:flex-row sm:items-center sm:justify-end`}>
+        <Link href={`/${locale}/dashboard/user/blogs`} className={`${buttonClass('ghost', 'lg')} sm:mr-auto`}>বাতিল</Link>
+        <button type="button" disabled={saving} onClick={() => save(false)} className={buttonClass('secondary', 'lg')}>
+          খসড়া সংরক্ষণ
+        </button>
+        <button type="button" disabled={saving} onClick={() => save(true)} className={buttonClass('primary', 'lg')}>
+          {saving ? 'সংরক্ষণ হচ্ছে...' : 'রিভিউর জন্য জমা দিন'}
+        </button>
       </div>
     </div>
   );
