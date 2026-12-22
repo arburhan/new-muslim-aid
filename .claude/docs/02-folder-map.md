@@ -35,7 +35,7 @@ src/
     home/             Hero, NavigationCards, StatsSection, LatestUpdates, MadrasatudDawah, CallToAction, BankDetails, Testimonials
     donation/         DonationForm(Paystation form, ?ref=), DonationCards, CallbackClient(verify UI)
     forms/            FormRenderer(616, multi-step + blob upload + confetti; exports Field), AdminDetailModal
-    volunteer/VolunteerForm  blog/BlogContent(plain-text renderer) blog/BlogEditor  dashboard/VolunteerPanel
+    volunteer/VolunteerForm  blog/BlogContent(plain-text renderer) blog/BlogEditor  dashboard/{DashboardShell,ui(kit),Modal,Pagination,VolunteerPanel,EmailVerifyNotice}
   app/
     layout.tsx page.tsx globals.css
     [locale]/
