@@ -247,17 +247,15 @@ function HeaderInner() {
                   দাতার লগইন
                 </Link>
               )}
-              {/* Donate CTA */}
-              <a
-                href="https://docs.google.com/forms/u/0/d/1SuoAiAINk5s2KauBBPRRyye7sezcKmxh3Jm14ahiDjA/edit?fromCopy=true&ct=2"
-                target="_blank"
-                rel="noopener noreferrer"
+              {/* "ইসলাম গ্রহণ কেন জরুরি?" → About পেজের "কী ও কেন?" অংশ */}
+              <Link
+                href={`/${locale}/about#why`}
                 className="hidden md:flex items-center whitespace-nowrap text-white px-2.5 py-1.5 rounded-lg font-medium text-[13px] transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
                 style={{ background: `linear-gradient(135deg, var(--color-islamic-primary), var(--color-islamic-secondary))` }}
               >
                 <UserPlusIcon className="w-3.5 h-3.5 mr-1.5 text-white" />
                 <span className="text-white">{locale === 'bn' ? 'ইসলাম গ্রহণ কেন জরুরি?' : 'Why accepting Islam is essential?'}</span>
-              </a>
+              </Link>
 
               {/* Mobile menu button */}
               <button
@@ -344,17 +342,15 @@ function HeaderInner() {
                     দাতার লগইন
                   </Link>
                 )}
-                <a
-                  href="https://docs.google.com/forms/u/0/d/1SuoAiAINk5s2KauBBPRRyye7sezcKmxh3Jm14ahiDjA/edit?fromCopy=true&ct=2"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href={`/${locale}/about#why`}
                   className="flex items-center text-white px-3 py-2 rounded-lg font-semibold w-full justify-center"
                   style={{ background: `linear-gradient(135deg, var(--color-islamic-primary), var(--color-islamic-secondary))` }}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   <UserPlusIcon className="w-4 h-4 mr-2 text-white" />
                   <span className="text-white">{locale === 'bn' ? 'ইসলাম গ্রহণ কেন জরুরি?' : 'Why accepting Islam is essential?'}</span>
-                </a>
+                </Link>
               </div>
             </nav>
           </div>

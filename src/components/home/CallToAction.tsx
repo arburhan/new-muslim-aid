@@ -90,7 +90,7 @@ export default function CallToAction() {
             </p>
 
             <a
-              href="https://docs.google.com/forms/u/0/d/1SuoAiAINk5s2KauBBPRRyye7sezcKmxh3Jm14ahiDjA/edit?fromCopy=true&ct=2"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSfG0rfVmHXHV9Szi17LV5pI22dUDS58D_sBlG78zFWJ88zMSA/viewform"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center bg-white hover:bg-gray-100 text-islamic-primary font-bold py-3 px-6 rounded-lg transition-colors duration-200 group-hover:translate-y-1"
