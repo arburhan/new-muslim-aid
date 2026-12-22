@@ -5,10 +5,13 @@ import { PageHeader } from '@/components/dashboard/DashboardShell';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLocale } from 'next-intl';
-import { XMarkIcon } from '@heroicons/react/24/outline';
+import { ArrowTopRightOnSquareIcon, CheckIcon, ArrowUturnLeftIcon, NewspaperIcon, PauseIcon, TrashIcon, LockClosedIcon } from '@heroicons/react/24/outline';
 import { useFeedback } from '@/components/ui/Feedback';
 import BlogContent from '@/components/blog/BlogContent';
 import { BLOG_STATUS_LABELS } from '@/lib/blog-shared';
+import Modal from '@/components/dashboard/Modal';
+import Pagination from '@/components/dashboard/Pagination';
+import { Avatar, Badge, BLOG_STATUS_TONE, Card, EmptyState, Notice, SkeletonRows, Tabs, buttonClass, inputClass } from '@/components/dashboard/ui';
 
 type BStatus = 'pending' | 'approved' | 'rejected';
 
@@ -34,12 +37,6 @@ const TABS: { key: BStatus | 'all'; label: string }[] = [
   { key: 'rejected', label: 'ফেরত পাঠানো' },
   { key: 'all', label: 'সব' },
 ];
-
-const STATUS_STYLES: Record<BStatus, string> = {
-  pending: 'bg-amber-100 text-amber-700',
-  approved: 'bg-green-100 text-green-700',
-  rejected: 'bg-red-100 text-red-700',
-};
 
 const fmt = (d?: string) => (d ? new Date(d).toLocaleDateString('bn-BD', { year: 'numeric', month: 'short', day: 'numeric' }) : '—');
 
@@ -81,69 +78,66 @@ export default function AdminBlogsPage() {
     };
   }, [tab, page, reload]);
 
-  if (forbidden) return <div className="p-10 text-center text-red-600">অনুমতি নেই</div>;
+  if (forbidden) {
+    return (
+      <Card>
+        <EmptyState icon={LockClosedIcon} title="অনুমতি নেই" hint="এই পেজটি শুধুমাত্র অ্যাডমিনদের জন্য।" />
+      </Card>
+    );
+  }
 
   return (
     <div>
-      <div className="space-y-6">
+      <div className="space-y-5">
         <PageHeader
           title="ব্লগ রিভিউ"
           subtitle="স্বেচ্ছাসেবকদের জমা দেওয়া লেখা পর্যালোচনা ও প্রকাশ"
           actions={
-            <Link href={`/${locale}/blog`} target="_blank" className="text-sm text-green-700 font-semibold hover:underline">
-              সাইটে ব্লগ দেখুন →
+            <Link href={`/${locale}/blog`} target="_blank" className={buttonClass('secondary')}>
+              <ArrowTopRightOnSquareIcon className="h-4 w-4" aria-hidden="true" />
+              সাইটে ব্লগ দেখুন
             </Link>
           }
         />
 
-        <div className="inline-flex flex-wrap gap-1 p-1 bg-white border border-gray-200 rounded-xl">
-          {TABS.map((t) => (
-            <button
-              key={t.key}
-              onClick={() => { setTab(t.key); setPage(1); setLoading(true); }}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors ${tab === t.key ? 'bg-green-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'}`}
-            >
-              {t.label}
-              {t.key !== 'all' && counts[t.key] ? (
-                <span className={`text-[11px] px-1.5 rounded-full tabular-nums ${tab === t.key ? 'bg-white/20' : 'bg-gray-100 text-gray-600'}`}>
-                  {counts[t.key]}
-                </span>
-              ) : null}
-            </button>
-          ))}
-        </div>
+        <Tabs
+          tabs={TABS.map((t) => ({ ...t, count: t.key === 'all' ? undefined : counts[t.key] }))}
+          value={tab}
+          onChange={(k) => { setTab(k); setPage(1); setLoading(true); }}
+        />
 
-        <div className="space-y-3">
+        <Card className="overflow-hidden">
           {loading ? (
-            <div className="bg-white rounded-2xl p-8 text-center text-gray-400">লোড হচ্ছে...</div>
+            <SkeletonRows rows={4} />
           ) : rows.length === 0 ? (
-            <div className="bg-white rounded-2xl p-8 text-center text-gray-400 border border-gray-100">কোনো লেখা নেই</div>
+            <EmptyState icon={NewspaperIcon} title="কোনো লেখা নেই" hint="এই তালিকায় এখন কোনো লেখা নেই।" />
           ) : (
-            rows.map((r) => (
-              <button
-                key={r._id}
-                onClick={() => setSelected(r._id)}
-                className="w-full text-left bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-green-300 hover:shadow-md transition-all"
-              >
-                <div className="flex items-center gap-2 mb-1 flex-wrap text-xs">
-                  <span className={`px-2 py-0.5 rounded-full font-semibold ${STATUS_STYLES[r.status]}`}>{BLOG_STATUS_LABELS[r.status]}</span>
-                  <span className="text-gray-500">✍️ {r.authorName}</span>
-                  <span className="text-gray-400">· জমা: {fmt(r.submittedAt)}</span>
-                </div>
-                <h2 className="font-bold text-gray-900">{r.title}</h2>
-                <p className="text-sm text-gray-500 line-clamp-2">{r.excerpt}</p>
-              </button>
-            ))
+            <ul className="divide-y divide-slate-100">
+              {rows.map((r) => (
+                <li key={r._id}>
+                  <button
+                    type="button"
+                    onClick={() => setSelected(r._id)}
+                    className="flex w-full items-start gap-3.5 px-5 py-4 text-left transition-colors hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:outline-none"
+                  >
+                    <Avatar name={r.authorName} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[15px] font-semibold text-slate-900">{r.title}</span>
+                      <span className="mt-0.5 block text-sm text-slate-500 line-clamp-2">{r.excerpt}</span>
+                      <span className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-500">
+                        <span className="font-medium text-slate-700">{r.authorName}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>জমা: {fmt(r.submittedAt)}</span>
+                      </span>
+                    </span>
+                    <Badge tone={BLOG_STATUS_TONE[r.status]}>{BLOG_STATUS_LABELS[r.status]}</Badge>
+                  </button>
+                </li>
+              ))}
+            </ul>
           )}
-        </div>
-
-        {totalPages > 1 && (
-          <div className="flex justify-center items-center gap-3">
-            <button disabled={page <= 1} onClick={() => { setPage(page - 1); setLoading(true); }} className="px-3 py-1.5 rounded-lg border bg-white disabled:opacity-40">←</button>
-            <span className="text-sm text-gray-500">{page} / {totalPages}</span>
-            <button disabled={page >= totalPages} onClick={() => { setPage(page + 1); setLoading(true); }} className="px-3 py-1.5 rounded-lg border bg-white disabled:opacity-40">→</button>
-          </div>
-        )}
+          <Pagination page={page} totalPages={totalPages} onChange={(p) => { setPage(p); setLoading(true); }} className="border-t border-slate-100 px-5 py-3" />
+        </Card>
       </div>
 
       {selected && (
@@ -197,7 +191,10 @@ function ReviewModal({ id, locale, onClose, onChanged }: { id: string; locale: s
       });
       const data = await res.json();
       if (!res.ok) setError(data.error || 'পরিবর্তন করা যায়নি');
-      else onChanged();
+      else {
+        toast.success(status === 'approved' ? 'লেখাটি প্রকাশিত হয়েছে' : status === 'rejected' ? 'লেখাটি সংশোধনের জন্য ফেরত পাঠানো হয়েছে' : 'প্রকাশ স্থগিত করা হয়েছে');
+        onChanged();
+      }
     } catch {
       setError('সার্ভারে সংযোগ ত্রুটি');
     } finally {
@@ -223,61 +220,73 @@ function ReviewModal({ id, locale, onClose, onChanged }: { id: string; locale: s
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={onClose}>
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-        <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between gap-3">
-          <h2 className="font-black text-gray-900 truncate">{post?.title || 'লেখা'}</h2>
-          <button onClick={onClose} className="p-1 rounded-lg hover:bg-gray-100 shrink-0"><XMarkIcon className="w-5 h-5" /></button>
-        </div>
-        <div className="p-6 space-y-5">
-          {error && <div className="bg-red-50 text-red-700 rounded-xl p-3 text-sm">{error}</div>}
-          {!post ? (
-            !error && <p className="text-gray-400 text-center py-6">লোড হচ্ছে...</p>
-          ) : (
-            <>
-              <p className="text-sm text-gray-500">
-                ✍️ {post.authorName} · {BLOG_STATUS_LABELS[post.status]}
-                {post.status === 'approved' && (
-                  <> · <Link href={`/${locale}/blog/${post.slug}`} target="_blank" className="text-green-700 hover:underline">সাইটে দেখুন</Link></>
-                )}
-              </p>
-              {post.excerpt && <p className="text-gray-600 italic">{post.excerpt}</p>}
-              <div className="border border-gray-100 rounded-2xl p-5 bg-gray-50/50">
-                <BlogContent content={post.content} />
-              </div>
-
+    <Modal
+      size="lg"
+      title={post?.title || 'লেখা'}
+      subtitle={
+        post && (
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="font-medium text-slate-700">{post.authorName}</span>
+            <Badge tone={BLOG_STATUS_TONE[post.status]}>{BLOG_STATUS_LABELS[post.status]}</Badge>
+            {post.status === 'approved' && (
+              <Link href={`/${locale}/blog/${post.slug}`} target="_blank" className="inline-flex items-center gap-1 font-medium text-green-700 hover:text-green-900">
+                সাইটে দেখুন <ArrowTopRightOnSquareIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            )}
+          </span>
+        )
+      }
+      onClose={onClose}
+      footer={
+        post && (
+          <>
+            {post.status !== 'approved' && (
+              <button type="button" disabled={busy} onClick={() => act('approved')} className={buttonClass('primary')}>
+                <CheckIcon className="h-4 w-4" aria-hidden="true" /> অনুমোদন ও প্রকাশ
+              </button>
+            )}
+            {post.status !== 'rejected' && (
+              <button type="button" disabled={busy} onClick={() => act('rejected')} className={buttonClass('dangerSoft')}>
+                <ArrowUturnLeftIcon className="h-4 w-4" aria-hidden="true" /> সংশোধনের জন্য ফেরত
+              </button>
+            )}
+            {post.status === 'approved' && (
+              <button type="button" disabled={busy} onClick={() => act('pending')} className={buttonClass('secondary')}>
+                <PauseIcon className="h-4 w-4" aria-hidden="true" /> প্রকাশ স্থগিত
+              </button>
+            )}
+            <button type="button" disabled={busy} onClick={remove} className={`${buttonClass('ghost')} ml-auto !text-red-600 hover:!bg-red-50`}>
+              <TrashIcon className="h-4 w-4" aria-hidden="true" /> মুছে ফেলুন
+            </button>
+          </>
+        )
+      }
+    >
+      <div className="space-y-5">
+        {error && <Notice tone="red">{error}</Notice>}
+        {!post ? (
+          !error && <SkeletonRows rows={4} />
+        ) : (
+          <>
+            {post.excerpt && (
               <div>
-                <label className="block text-sm font-semibold text-gray-800 mb-2">
-                  লেখকের জন্য মন্তব্য <span className="text-xs text-gray-400 font-normal">(ফেরত পাঠালে আবশ্যক — লেখককে ইমেইলে যাবে)</span>
-                </label>
-                <textarea rows={3} value={note} maxLength={1000} onChange={(e) => setNote(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none" />
+                <p className="mb-1 text-[13px] font-medium text-slate-500">সারসংক্ষেপ</p>
+                <p className="text-sm text-slate-700">{post.excerpt}</p>
               </div>
-
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-gray-100">
-                {post.status !== 'approved' && (
-                  <button disabled={busy} onClick={() => act('approved')} className="px-5 py-2.5 rounded-xl bg-green-600 text-white font-bold hover:bg-green-700 disabled:opacity-50">
-                    ✓ অনুমোদন ও প্রকাশ
-                  </button>
-                )}
-                {post.status !== 'rejected' && (
-                  <button disabled={busy} onClick={() => act('rejected')} className="px-5 py-2.5 rounded-xl bg-red-50 text-red-700 border border-red-200 font-bold hover:bg-red-100 disabled:opacity-50">
-                    ↩ সংশোধনের জন্য ফেরত
-                  </button>
-                )}
-                {post.status === 'approved' && (
-                  <button disabled={busy} onClick={() => act('pending')} className="px-5 py-2.5 rounded-xl border border-gray-200 text-gray-700 font-semibold hover:bg-gray-50 disabled:opacity-50">
-                    প্রকাশ স্থগিত
-                  </button>
-                )}
-                <button disabled={busy} onClick={remove} className="ml-auto px-4 py-2.5 rounded-xl text-red-500 text-sm hover:bg-red-50 disabled:opacity-50">
-                  মুছে ফেলুন
-                </button>
-              </div>
-            </>
-          )}
-        </div>
+            )}
+            <div className="rounded-lg border border-slate-200 bg-white p-5">
+              <BlogContent content={post.content} />
+            </div>
+            <div>
+              <label htmlFor="review-note" className="mb-1.5 block text-sm font-medium text-slate-800">
+                লেখকের জন্য মন্তব্য{' '}
+                <span className="text-[13px] font-normal text-slate-500">(ফেরত পাঠালে আবশ্যক — লেখককে ইমেইলে যাবে)</span>
+              </label>
+              <textarea id="review-note" rows={3} value={note} maxLength={1000} onChange={(e) => setNote(e.target.value)} className={inputClass} />
+            </div>
+          </>
+        )}
       </div>
-    </div>
+    </Modal>
   );
 }

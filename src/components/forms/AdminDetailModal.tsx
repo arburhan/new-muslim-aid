@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { XMarkIcon, ArrowTopRightOnSquareIcon, ArrowDownTrayIcon } from '@heroicons/react/24/outline';
+import { ArrowTopRightOnSquareIcon, ArrowDownTrayIcon } from '@heroicons/react/24/outline';
+import Modal from '@/components/dashboard/Modal';
+import { Badge, DetailList, FORM_STATUS, SkeletonRows, buttonClass, inputClass } from '@/components/dashboard/ui';
 import type { FieldConfig } from '@/lib/form-configs';
 
 interface Props {
@@ -55,19 +57,6 @@ export default function AdminDetailModal({ form, id, onClose, onStatusChange }: 
     };
   }, [form, id]);
 
-  // Esc দিয়ে বন্ধ
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [onClose]);
-
   const updateStatus = async (newStatus: string) => {
     setStatus(newStatus);
     setSavingStatus(true);
@@ -89,7 +78,7 @@ export default function AdminDetailModal({ form, id, onClose, onStatusChange }: 
 
   const renderValue = (field: FieldConfig, value: unknown) => {
     if (value == null || value === '' || (Array.isArray(value) && value.length === 0)) {
-      return <span className="text-gray-300">—</span>;
+      return <span className="text-slate-300">—</span>;
     }
     if (field.type === 'file' && isUrl(value)) {
       return (
@@ -97,9 +86,9 @@ export default function AdminDetailModal({ form, id, onClose, onStatusChange }: 
           href={value as string}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-green-600 hover:text-green-700 font-medium"
+          className="inline-flex items-center gap-1.5 font-medium text-green-700 hover:text-green-900"
         >
-          ফাইল দেখুন <ArrowTopRightOnSquareIcon className="w-4 h-4" />
+          ফাইল দেখুন <ArrowTopRightOnSquareIcon className="h-4 w-4" />
         </a>
       );
     }
@@ -107,94 +96,73 @@ export default function AdminDetailModal({ form, id, onClose, onStatusChange }: 
       return (
         <div className="flex flex-wrap gap-1.5">
           {value.map((v, i) => (
-            <span key={i} className="text-xs bg-green-50 text-green-700 px-2.5 py-1 rounded-lg">
-              {String(v)}
-            </span>
+            <Badge key={i} tone="slate" dot={false}>{String(v)}</Badge>
           ))}
         </div>
       );
     }
-    return <span className="whitespace-pre-wrap">{String(value)}</span>;
+    return String(value);
   };
 
   const dataFields = fields.filter((f) => f.type !== 'section');
+  const created = doc?.createdAt
+    ? new Date(doc.createdAt).toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' })
+    : '';
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div
-        className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100">
-          <h2 className="text-lg font-bold text-gray-900">বিস্তারিত তথ্য</h2>
-          <button
-            onClick={onClose}
-            className="p-2 rounded-xl hover:bg-gray-100 transition-colors"
-          >
-            <XMarkIcon className="w-5 h-5 text-gray-500" />
-          </button>
-        </div>
-
-        {loading ? (
-          <div className="flex items-center justify-center py-20">
-            <div className="animate-spin w-8 h-8 border-4 border-green-200 border-t-green-600 rounded-full" />
-          </div>
-        ) : !doc ? (
-          <div className="py-20 text-center text-gray-500">তথ্য পাওয়া যায়নি</div>
-        ) : (
+    <Modal
+      title="আবেদনের বিস্তারিত"
+      subtitle={
+        doc && (
+          <span className="flex flex-wrap items-center gap-2">
+            {created && <span>জমা: {created}</span>}
+            {typeof doc.emailSent === 'boolean' && (
+              <Badge tone={doc.emailSent ? 'green' : 'red'}>{doc.emailSent ? 'মেইল পাঠানো হয়েছে' : 'মেইল যায়নি'}</Badge>
+            )}
+          </span>
+        )
+      }
+      onClose={onClose}
+      footer={
+        doc && (
           <>
-            {/* Status control */}
-            <div className="px-6 py-4 bg-gray-50 border-b border-gray-100 flex items-center gap-3">
-              <span className="text-sm font-medium text-gray-600">অবস্থা:</span>
-              <select
-                value={status}
-                onChange={(e) => updateStatus(e.target.value)}
-                disabled={savingStatus}
-                className="px-3 py-1.5 rounded-lg border border-gray-200 text-sm bg-white focus:border-green-500 outline-none"
-              >
-                {STATUS_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-              {savingStatus && <span className="text-xs text-gray-400">সংরক্ষণ হচ্ছে...</span>}
-              {typeof doc.emailSent === 'boolean' && (
-                <span
-                  className={`text-xs px-2.5 py-1 rounded-full ${
-                    doc.emailSent ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
-                  }`}
-                >
-                  {doc.emailSent ? 'মেইল পাঠানো হয়েছে' : 'মেইল যায়নি'}
-                </span>
-              )}
-              <a
-                href={`/api/admin/${encodeURIComponent(form)}/${encodeURIComponent(id)}/docx`}
-                className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-sm font-medium transition-colors"
-              >
-                <ArrowDownTrayIcon className="w-4 h-4" />
-                Word ডাউনলোড
-              </a>
-            </div>
-
-            {/* Body */}
-            <div className="overflow-y-auto px-6 py-5 space-y-4">
-              {dataFields.map((field) => (
-                <div key={field.name} className="border-b border-gray-50 pb-3 last:border-0">
-                  <p className="text-xs font-semibold text-gray-400 mb-1">{field.label}</p>
-                  <div className="text-sm text-gray-800">
-                    {renderValue(field, doc.answers?.[field.name])}
-                  </div>
-                </div>
+            <label htmlFor="app-status" className="text-[13px] font-medium text-slate-600">অবস্থা</label>
+            <select
+              id="app-status"
+              value={status}
+              onChange={(e) => updateStatus(e.target.value)}
+              disabled={savingStatus}
+              className={`${inputClass} !w-auto !py-1.5`}
+            >
+              {STATUS_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
               ))}
-            </div>
+            </select>
+            {savingStatus ? (
+              <span className="text-xs text-slate-400">সংরক্ষণ হচ্ছে...</span>
+            ) : (
+              FORM_STATUS[status] && <Badge tone={FORM_STATUS[status].tone}>{FORM_STATUS[status].label}</Badge>
+            )}
+            <a
+              href={`/api/admin/${encodeURIComponent(form)}/${encodeURIComponent(id)}/docx`}
+              className={`${buttonClass('primary')} ml-auto`}
+            >
+              <ArrowDownTrayIcon className="h-4 w-4" />
+              Word ডাউনলোড
+            </a>
           </>
-        )}
-      </div>
-    </div>
+        )
+      }
+    >
+      {loading ? (
+        <SkeletonRows rows={5} />
+      ) : !doc ? (
+        <p className="py-12 text-center text-sm text-slate-500">তথ্য পাওয়া যায়নি</p>
+      ) : (
+        <DetailList items={dataFields.map((field) => ({ label: field.label, value: renderValue(field, doc.answers?.[field.name]) }))} />
+      )}
+    </Modal>
   );
 }
