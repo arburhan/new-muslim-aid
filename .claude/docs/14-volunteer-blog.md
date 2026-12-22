@@ -26,9 +26,13 @@
   Custom `audio`/`video` nodes live in that file. Paste/drop of images auto-uploads.
 - Media upload: client-direct Vercel Blob via `POST /api/blog/upload` (needs `canWriteBlog`); rules in `lib/blog-media.ts`
   (image 5 MB jpg/png/webp/gif · audio 20 MB mp3/m4a/ogg/wav · video 50 MB mp4/webm), path `blog/<kind>/…`.
-- Content format: new posts = HTML. `validateBlogInput` sanitises with `sanitizeBlogHtml` (`lib/blog-html.ts`, isomorphic-dompurify:
-  tag/attr allowlist, style limited to colour/bg/align/font-size, iframes only YouTube embed, media src https only) and counts
+- Content format: new posts = HTML. `validateBlogInput` sanitises with `sanitizeBlogHtml` (`lib/blog-html.ts`) and counts
   min/max on plain text (`htmlToText`). `BlogContent` re-sanitises on render (`.blog-prose` styles in globals.css).
+  **`sanitizeBlogHtml` is a dependency-free "tokenise → rebuild" allowlist sanitiser** (tags/attrs allowlist, style limited to
+  colour/bg/align/font-size/width, iframes only YouTube embed, media src https only, links forced `target=_blank rel=noopener`).
+  It replaced `isomorphic-dompurify` (Dec 2026): jsdom crashed at module load on Vercel, so `/api/blog`, `/bn/blog/<slug>` and the
+  editor page returned 500 on live. Do not reintroduce a jsdom-based sanitiser. New editor feature → add its tag/attr to the allowlists.
+  `isomorphic-dompurify` is still in package.json but unused (remove when deps are next touched).
   Legacy plain-text posts (`## ` heading, `> ` quote) still render; the editor converts them with `legacyToHtml`.
 
 ## First post seed script
