@@ -35,6 +35,19 @@
   `isomorphic-dompurify` is still in package.json but unused (remove when deps are next touched).
   Legacy plain-text posts (`## ` heading, `> ` quote) still render; the editor converts them with `legacyToHtml`.
 
+## Thumbnail (cover image) — separate from in-content images (Dec 2026)
+- Field `BlogPost.thumbnail` (string URL, default `''`). Old posts without it simply show the placeholder.
+- Editor: `components/blog/ThumbnailField.tsx` (client) — click or drag-drop → `uploadBlogMedia('image', file, 'thumb-')`
+  (`lib/blog-upload.ts`, shared with RichTextEditor) → Blob path `blog/image/thumb-…`; preview, "ছবি বদলান", "সরিয়ে ফেলুন".
+  Sent as `thumbnail` in POST/PUT `/api/blog`.
+- Save-time check `cleanThumbnail` (`lib/blog-shared.ts`): https + `*.public.blob.vercel-storage.com` + path `/blog/image/` + jpg/png/webp/gif,
+  query/hash stripped; anything else → 400. Display-time check `isBlogImageUrl` (host only) because `next/image` throws on unknown hosts.
+- Display: `components/blog/BlogThumbnail.tsx` — fixed 1200×630 ratio (`BLOG_THUMBNAIL`), `object-cover`, optional green placeholder,
+  optional hover zoom. Used by `components/blog/BlogCard.tsx` (public list + home `LatestUpdates`), the post page (top of the article card,
+  `priority`), my-blogs list, admin review list + modal.
+- Post page metadata: `og:image` (1200×630) + `twitter:card=summary_large_image` when a thumbnail exists.
+- Replaced/removed thumbnails are not deleted from Blob (same as other blog media).
+
 ## First post seed script
 `scripts/seed-first-blog.mjs` inserts one approved post ("নিউমুসলিম এইড ফাউন্ডেশন কী ও কেন?", text taken from the About + Mission pages)
 so `/bn/blog` is not empty. Run: `MONGODB_URI="<target db>" node scripts/seed-first-blog.mjs` — idempotent (skips if the slug exists),

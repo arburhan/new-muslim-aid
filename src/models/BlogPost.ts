@@ -12,6 +12,8 @@ export interface IBlogPost extends Document {
   title: string;
   slug: string;
   excerpt: string;
+  /** কভার ছবি (থাম্বনেইল) — Vercel Blob URL; না থাকলে ফাঁকা */
+  thumbnail: string;
   content: string;
   author: Types.ObjectId;
   authorName: string;
@@ -29,6 +31,7 @@ const BlogPostSchema = new Schema<IBlogPost>(
     title: { type: String, required: true, trim: true, maxlength: 150 },
     slug: { type: String, required: true, unique: true, trim: true },
     excerpt: { type: String, default: '', trim: true, maxlength: 300 },
+    thumbnail: { type: String, default: '', trim: true, maxlength: 500 },
     content: { type: String, required: true },
     author: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     authorName: { type: String, default: '', trim: true },

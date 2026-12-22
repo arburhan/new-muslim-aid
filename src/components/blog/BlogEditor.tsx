@@ -7,6 +7,7 @@ import { useLocale } from 'next-intl';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import BlogContent from '@/components/blog/BlogContent';
 import RichTextEditor from '@/components/blog/RichTextEditor';
+import ThumbnailField from '@/components/blog/ThumbnailField';
 import { PageHeader } from '@/components/dashboard/DashboardShell';
 import { useFeedback } from '@/components/ui/Feedback';
 import { BLOG_LIMITS, BLOG_STATUS_LABELS, htmlToText, isHtmlContent, legacyToHtml } from '@/lib/blog-shared';
@@ -21,6 +22,7 @@ export default function BlogEditor() {
   const [title, setTitle] = useState('');
   const [excerpt, setExcerpt] = useState('');
   const [content, setContent] = useState('');
+  const [thumbnail, setThumbnail] = useState('');
   const [status, setStatus] = useState<string>('draft');
   const [reviewNote, setReviewNote] = useState('');
   const [loading, setLoading] = useState(Boolean(id));
@@ -42,6 +44,7 @@ export default function BlogEditor() {
         } else {
           setTitle(data.post.title || '');
           setExcerpt(data.post.excerpt || '');
+          setThumbnail(data.post.thumbnail || '');
           // পুরনো টেক্সট ফরম্যাটের লেখা এডিটরের জন্য HTML এ রূপান্তর
           const c: string = data.post.content || '';
           setContent(c && !isHtmlContent(c) ? legacyToHtml(c) : c);
@@ -70,7 +73,7 @@ export default function BlogEditor() {
       const res = await fetch(id ? `/api/blog/${id}` : '/api/blog', {
         method: id ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, excerpt, content, submit }),
+        body: JSON.stringify({ title, excerpt, content, thumbnail, submit }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -133,6 +136,7 @@ export default function BlogEditor() {
           <textarea id="blog-excerpt" className={`${inputClass} resize-y`} rows={2} value={excerpt} maxLength={BLOG_LIMITS.excerptMax}
             onChange={(e) => setExcerpt(e.target.value)} />
         </div>
+        <ThumbnailField value={thumbnail} onChange={setThumbnail} />
         <div>
           <div className="mb-1.5 flex items-center justify-between">
             <span className="text-sm font-medium text-slate-800">লেখা <span className="text-red-600">*</span></span>
@@ -158,7 +162,7 @@ export default function BlogEditor() {
       </div>
 
       {/* নিচে স্থির action বার — লম্বা লেখাতেও সংরক্ষণ বাটন হাতের কাছে */}
-      <div className={`${cardClass} sticky bottom-3 z-10 flex flex-col-reverse gap-2 p-3 sm:flex-row sm:items-center sm:justify-end`}>
+      <div className={`${cardClass} sticky bottom-3 z-30 flex flex-col-reverse gap-2 p-3 sm:flex-row sm:items-center sm:justify-end`}>
         <Link href={`/${locale}/dashboard/user/blogs`} className={`${buttonClass('ghost', 'lg')} sm:mr-auto`}>বাতিল</Link>
         <button type="button" disabled={saving} onClick={() => save(false)} className={buttonClass('secondary', 'lg')}>
           খসড়া সংরক্ষণ

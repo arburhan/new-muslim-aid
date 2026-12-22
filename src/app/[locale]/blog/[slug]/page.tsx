@@ -4,6 +4,8 @@ import type { Metadata } from 'next';
 import connectDB from '@/lib/mongodb';
 import BlogPost from '@/models/BlogPost';
 import BlogContent from '@/components/blog/BlogContent';
+import BlogThumbnail from '@/components/blog/BlogThumbnail';
+import { BLOG_THUMBNAIL, isBlogImageUrl } from '@/lib/blog-shared';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,6 +17,7 @@ interface PostDoc {
   title: string;
   excerpt: string;
   content: string;
+  thumbnail?: string;
   authorName: string;
   publishedAt?: Date;
 }
@@ -24,7 +27,7 @@ async function getPost(slug: string): Promise<PostDoc | null> {
   if (!/^[a-z0-9-]{1,120}$/.test(slug)) return null;
   await connectDB();
   return BlogPost.findOne({ slug, status: 'approved' })
-    .select('title excerpt content authorName publishedAt')
+    .select('title excerpt content thumbnail authorName publishedAt')
     .lean<PostDoc>();
 }
 
@@ -32,10 +35,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return { title: 'ব্লগ | Newmuslim Aid Foundation' };
+  const cover = isBlogImageUrl(post.thumbnail) ? post.thumbnail : null;
   return {
     title: `${post.title} | Newmuslim Aid Foundation`,
     description: post.excerpt,
-    openGraph: { title: post.title, description: post.excerpt, type: 'article', locale: 'bn_BD' },
+    // থাম্বনেইল থাকলে ফেসবুক/হোয়াটসঅ্যাপে শেয়ার করলে সেটিই বড় ছবি হিসেবে দেখায়
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: 'article',
+      locale: 'bn_BD',
+      ...(cover ? { images: [{ url: cover, width: BLOG_THUMBNAIL.width, height: BLOG_THUMBNAIL.height, alt: post.title }] } : {}),
+    },
+    twitter: cover
+      ? { card: 'summary_large_image', title: post.title, description: post.excerpt, images: [cover] }
+      : { card: 'summary', title: post.title, description: post.excerpt },
   };
 }
 
@@ -59,8 +73,12 @@ export default async function BlogPostPage({ params }: Props) {
           ✍️ {post.authorName}
           {date && <> · {date}</>}
         </p>
-        <div className="bg-white rounded-3xl border border-gray-100 shadow-sm p-6 md:p-10">
-          <BlogContent content={post.content} />
+        {/* কভার ছবি (থাকলে) কার্ডের উপরের অংশ জুড়ে, তার নিচে লেখা */}
+        <div className="overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm">
+          <BlogThumbnail src={post.thumbnail} alt={post.title} sizes="(max-width: 768px) 100vw, 768px" priority />
+          <div className="p-6 md:p-10">
+            <BlogContent content={post.content} />
+          </div>
         </div>
       </article>
     </div>

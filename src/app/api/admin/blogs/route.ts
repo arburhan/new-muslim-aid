@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
         .sort({ submittedAt: -1, updatedAt: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
-        .select('title slug excerpt authorName status submittedAt publishedAt updatedAt')
+        .select('title slug excerpt thumbnail authorName status submittedAt publishedAt updatedAt')
         .lean(),
       BlogPost.countDocuments(filter),
       BlogPost.aggregate([{ $group: { _id: '$status', n: { $sum: 1 } } }]),

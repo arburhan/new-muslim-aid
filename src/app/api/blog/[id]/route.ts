@@ -27,7 +27,7 @@ export async function GET(_request: NextRequest, { params }: Ctx) {
 }
 
 /**
- * লেখক নিজের পোস্ট আপডেট — body: { title, excerpt, content, submit:boolean }
+ * লেখক নিজের পোস্ট আপডেট — body: { title, excerpt, content, thumbnail, submit:boolean }
  * প্রকাশিত পোস্ট edit করলে আবার রিভিউতে যায় (অনুমোদন না হওয়া পর্যন্ত সাইটে দেখাবে না)।
  */
 export async function PUT(request: NextRequest, { params }: Ctx) {
@@ -52,6 +52,7 @@ export async function PUT(request: NextRequest, { params }: Ctx) {
     post.title = v.data.title;
     post.excerpt = v.data.excerpt || autoExcerpt(v.data.content);
     post.content = v.data.content;
+    post.thumbnail = v.data.thumbnail;
     post.authorName = user.name;
     post.status = submit ? 'pending' : 'draft';
     if (submit) post.submittedAt = new Date();

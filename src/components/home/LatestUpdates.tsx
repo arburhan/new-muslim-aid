@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import connectDB from '@/lib/mongodb';
 import BlogPost from '@/models/BlogPost';
+import BlogCard from '@/components/blog/BlogCard';
 
 // হোম পেজে সর্বশেষ প্রকাশিত (approved) ৩টি ব্লগ দেখায়
 interface PostRow {
@@ -10,11 +11,9 @@ interface PostRow {
   slug: string;
   excerpt: string;
   authorName: string;
+  thumbnail?: string;
   publishedAt?: Date;
 }
-
-const formatDate = (d?: Date) =>
-  d ? new Date(d).toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
 
 async function getLatestPosts(): Promise<PostRow[]> {
   try {
@@ -22,7 +21,7 @@ async function getLatestPosts(): Promise<PostRow[]> {
     return await BlogPost.find({ status: 'approved' })
       .sort({ publishedAt: -1 })
       .limit(3)
-      .select('title slug excerpt authorName publishedAt')
+      .select('title slug excerpt thumbnail authorName publishedAt')
       .lean<PostRow[]>();
   } catch (err) {
     // DB সমস্যায় পুরো হোম পেজ যেন না ভাঙে
@@ -58,26 +57,13 @@ export default async function LatestUpdates({ locale }: { locale: string }) {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((p) => (
-          <Link
+          <BlogCard
             key={String(p._id)}
-            href={`/${locale}/blog/${p.slug}`}
-            className="group bg-white rounded-2xl p-6 border border-green-100 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
-          >
-            <h3 className="text-lg font-bold text-gray-900 group-hover:text-green-700 transition-colors mb-2 line-clamp-2">
-              {p.title}
-            </h3>
-            <p className="text-sm text-gray-600 leading-relaxed line-clamp-3 flex-1">{p.excerpt}</p>
-            <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between gap-2 text-xs text-gray-500">
-              <span className="truncate">✍️ {p.authorName}</span>
-              <span className="shrink-0">{formatDate(p.publishedAt)}</span>
-            </div>
-            <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-green-700">
-              বিস্তারিত পড়ুন
-              <ArrowRightIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </span>
-          </Link>
+            locale={locale}
+            post={{ title: p.title, slug: p.slug, excerpt: p.excerpt, authorName: p.authorName, thumbnail: p.thumbnail, publishedAt: p.publishedAt }}
+          />
         ))}
       </div>
 

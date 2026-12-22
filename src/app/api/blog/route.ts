@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
         .sort({ updatedAt: -1, _id: -1 })
         .skip((page - 1) * MY_BLOGS_LIMIT)
         .limit(MY_BLOGS_LIMIT)
-        .select('title slug excerpt status reviewNote submittedAt publishedAt updatedAt createdAt')
+        .select('title slug excerpt thumbnail status reviewNote submittedAt publishedAt updatedAt createdAt')
         .lean(),
       BlogPost.countDocuments(filter),
     ]);
@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
   }
 }
 
-/** নতুন ব্লগ — body: { title, excerpt, content, submit:boolean } */
+/** নতুন ব্লগ — body: { title, excerpt, content, thumbnail, submit:boolean } */
 export async function POST(request: NextRequest) {
   try {
     const user = await getCurrentUser();

@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 
-import { BLOG_LIMITS, htmlToText, isHtmlContent } from './blog-shared';
+import { BLOG_LIMITS, cleanThumbnail, htmlToText, isHtmlContent } from './blog-shared';
 import { sanitizeBlogHtml } from './blog-html';
 
 export { BLOG_LIMITS, BLOG_STATUS_LABELS } from './blog-shared';
@@ -25,6 +25,8 @@ export interface BlogInput {
   title: string;
   excerpt: string;
   content: string;
+  /** কভার ছবির URL — না থাকলে ফাঁকা */
+  thumbnail: string;
 }
 
 /** লেখকের পাঠানো ব্লগ ইনপুট যাচাই — ঠিক থাকলে clean মান, নাহলে Bangla error */
@@ -52,7 +54,11 @@ export function validateBlogInput(raw: unknown): { ok: true; data: BlogInput } |
   if (textLength > BLOG_LIMITS.contentMax) {
     return { ok: false, error: 'লেখাটি অনেক বড় হয়ে গেছে' };
   }
-  return { ok: true, data: { title, excerpt, content } };
+  const thumbnail = cleanThumbnail(r.thumbnail);
+  if (thumbnail === null) {
+    return { ok: false, error: 'থাম্বনেইলের ছবিটি গ্রহণযোগ্য নয় — আবার আপলোড করুন' };
+  }
+  return { ok: true, data: { title, excerpt, content, thumbnail } };
 }
 
 /** excerpt না দিলে content এর শুরু থেকে বানানো */

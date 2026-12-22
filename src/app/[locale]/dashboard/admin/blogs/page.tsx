@@ -8,6 +8,7 @@ import { useLocale } from 'next-intl';
 import { ArrowTopRightOnSquareIcon, CheckIcon, ArrowUturnLeftIcon, NewspaperIcon, PauseIcon, TrashIcon, LockClosedIcon } from '@heroicons/react/24/outline';
 import { useFeedback } from '@/components/ui/Feedback';
 import BlogContent from '@/components/blog/BlogContent';
+import BlogThumbnail from '@/components/blog/BlogThumbnail';
 import { BLOG_STATUS_LABELS } from '@/lib/blog-shared';
 import Modal from '@/components/dashboard/Modal';
 import Pagination from '@/components/dashboard/Pagination';
@@ -20,6 +21,7 @@ interface Row {
   title: string;
   slug: string;
   excerpt: string;
+  thumbnail?: string;
   authorName: string;
   status: BStatus;
   submittedAt?: string;
@@ -120,14 +122,16 @@ export default function AdminBlogsPage() {
                     onClick={() => setSelected(r._id)}
                     className="flex w-full items-start gap-3.5 px-5 py-4 text-left transition-colors hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:outline-none"
                   >
-                    <Avatar name={r.authorName} />
+                    <BlogThumbnail src={r.thumbnail} alt="" sizes="160px" placeholder className="hidden w-32 shrink-0 rounded-lg sm:block" />
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15px] font-semibold text-slate-900">{r.title}</span>
                       <span className="mt-0.5 block text-sm text-slate-500 line-clamp-2">{r.excerpt}</span>
                       <span className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-slate-500">
+                        <Avatar name={r.authorName} size="sm" />
                         <span className="font-medium text-slate-700">{r.authorName}</span>
                         <span aria-hidden="true">·</span>
                         <span>জমা: {fmt(r.submittedAt)}</span>
+                        {!r.thumbnail && <span className="text-slate-400">· থাম্বনেইল নেই</span>}
                       </span>
                     </span>
                     <Badge tone={BLOG_STATUS_TONE[r.status]}>{BLOG_STATUS_LABELS[r.status]}</Badge>
@@ -274,8 +278,12 @@ function ReviewModal({ id, locale, onClose, onChanged }: { id: string; locale: s
                 <p className="text-sm text-slate-700">{post.excerpt}</p>
               </div>
             )}
-            <div className="rounded-lg border border-slate-200 bg-white p-5">
-              <BlogContent content={post.content} />
+            {/* সাইটে যেমন দেখাবে: উপরে কভার ছবি (থাকলে), নিচে লেখা */}
+            <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+              <BlogThumbnail src={post.thumbnail} alt={post.title} sizes="(max-width: 768px) 100vw, 720px" />
+              <div className="p-5">
+                <BlogContent content={post.content} />
+              </div>
             </div>
             <div>
               <label htmlFor="review-note" className="mb-1.5 block text-sm font-medium text-slate-800">

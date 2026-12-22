@@ -8,6 +8,7 @@ import { PlusIcon, PencilSquareIcon, TrashIcon, EyeIcon, NewspaperIcon, HandRais
 import { BLOG_STATUS_LABELS } from '@/lib/blog-shared';
 import Pagination from '@/components/dashboard/Pagination';
 import { useFeedback } from '@/components/ui/Feedback';
+import BlogThumbnail from '@/components/blog/BlogThumbnail';
 import { Badge, BLOG_STATUS_TONE, Card, EmptyState, Notice, SkeletonRows, bn, buttonClass, iconButtonClass } from '@/components/dashboard/ui';
 
 interface MyPost {
@@ -15,6 +16,7 @@ interface MyPost {
   title: string;
   slug: string;
   excerpt: string;
+  thumbnail?: string;
   status: 'draft' | 'pending' | 'approved' | 'rejected';
   reviewNote: string;
   updatedAt: string;
@@ -117,6 +119,8 @@ export default function MyBlogsPage() {
           <ul className="divide-y divide-slate-100">
             {posts.map((p) => (
               <li key={p._id} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-start">
+                {/* কভার ছবি — না থাকলে একই মাপের placeholder, যাতে সারিগুলো সমান থাকে */}
+                <BlogThumbnail src={p.thumbnail} alt="" sizes="160px" placeholder className="hidden w-36 shrink-0 rounded-lg sm:block" />
                 <div className="min-w-0 flex-1">
                   <div className="mb-1.5 flex flex-wrap items-center gap-2">
                     <Badge tone={BLOG_STATUS_TONE[p.status]}>{BLOG_STATUS_LABELS[p.status]}</Badge>
