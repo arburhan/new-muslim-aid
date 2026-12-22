@@ -13,6 +13,7 @@ import Image from 'next/image';
 
 import logo from '../../public/logo.png';
 import { blobImages } from '@/lib/blob-images';
+import { ORG_IDENTITY_EN } from '@/lib/org-identity';
 
 // Facebook Icon Component
 const FacebookIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
@@ -61,7 +62,7 @@ function FooterInner() {
               <Image src={logo} alt="new muslim aid logo" width={60} height={60} className='rounded-xl' />
               <div>
                 <h3 className="text-2xl font-bold text-white">
-                  {locale === 'bn' ? 'নিউমুসলিম এইড ফাউন্ডেশন' : 'New Muslim Foundation'}
+                  {locale === 'bn' ? 'নিউমুসলিম এইড ফাউন্ডেশন' : 'Newmuslim Aid Foundation'}
                 </h3>
                 <p className="text-islamic-accent font-semibold text-gray-300">সত্যের পথে সহযোগী হই, জান্নাতের পথে এগিয়ে যাই</p>
               </div>
@@ -271,6 +272,11 @@ function FooterInner() {
                 ? 'উপরোক্ত তথ্য গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের ট্রেড লাইসেন্স অনুযায়ী প্রদত্ত।'
                 : 'The above information is provided as per the Trade License of the Government of the People\'s Republic of Bangladesh.'}
             </p>
+
+            {/* ইংরেজি পরিচিতি — সব পেজের ফুটারে দৃশ্যমান (lib/org-identity.ts) */}
+            <p lang="en" className="text-gray-300 text-sm mt-5 leading-relaxed">
+              {ORG_IDENTITY_EN}
+            </p>
           </div>
         </div>
 
@@ -297,7 +303,7 @@ function FooterInner() {
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div>
               <div className="text-gray-300">
-                © 2024 {locale === 'bn' ? 'নিউমুসলিম এইড ফাউন্ডেশন' : 'New Muslim Support'}.
+                © 2024 {locale === 'bn' ? 'নিউমুসলিম এইড ফাউন্ডেশন' : 'Newmuslim Aid Foundation'}.
                 {locale === 'bn' ? ' সকল অধিকার সংরক্ষিত।' : ' All rights reserved.'}
               </div>
               <div className="mt-1 text-sm md:text-base text-gray-400">

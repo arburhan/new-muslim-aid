@@ -4,6 +4,7 @@ import {
     MapPinIcon,
 } from "@heroicons/react/24/outline";
 import type { Metadata } from "next";
+import { ORG_IDENTITY_EN } from "@/lib/org-identity";
 
 export const metadata: Metadata = {
     title: "এক নজরে | নিউমুসলিম এইড ফাউন্ডেশন",
@@ -122,6 +123,10 @@ export default function AboutPage() {
                                 টিম।
                             </p>
                         </div>
+                        {/* ইংরেজি পরিচিতি — Footer-এর সাথে হুবহু একই বাক্য (lib/org-identity.ts) */}
+                        <p lang="en" className="mt-6 text-gray-700 text-base md:text-lg leading-relaxed">
+                            {ORG_IDENTITY_EN}
+                        </p>
                     </div>
                 </div>
             </section>

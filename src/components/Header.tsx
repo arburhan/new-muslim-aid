@@ -129,7 +129,7 @@ function HeaderInner() {
               <Image src={logo} alt="new muslim aid logo" width={36} height={36} className="rounded-lg shrink-0" />
               <div className="leading-none">
                 <h1 className="text-[15px] xl:text-base font-bold leading-tight text-gray-900 whitespace-nowrap transition-colors duration-300 group-hover:text-green-700">
-                  {locale === 'bn' ? 'নিউমুসলিম এইড ফাউন্ডেশন' : 'New Muslim Aid Foundation'}
+                  {locale === 'bn' ? 'নিউমুসলিম এইড ফাউন্ডেশন' : 'Newmuslim Aid Foundation'}
                 </h1>
                 <p className="mt-0.5 text-[11px] xl:text-[12px] leading-tight text-gray-800 whitespace-nowrap">
                   {locale === 'bn' ? 'সত্যের পথে সহযোগী হই, জান্নাতের পথে এগিয়ে যাই' : 'Let us unite on the path of truth and move forward towards Jannah'}
