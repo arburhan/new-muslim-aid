@@ -31,9 +31,9 @@ async function getPost(slug: string): Promise<PostDoc | null> {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
-  if (!post) return { title: 'ব্লগ | NewMuslim Aid Foundation' };
+  if (!post) return { title: 'ব্লগ | Newmuslim Aid Foundation' };
   return {
-    title: `${post.title} | NewMuslim Aid Foundation`,
+    title: `${post.title} | Newmuslim Aid Foundation`,
     description: post.excerpt,
     openGraph: { title: post.title, description: post.excerpt, type: 'article', locale: 'bn_BD' },
   };

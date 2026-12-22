@@ -6,7 +6,7 @@ import { isVolunteerRegistrationOpen } from '@/lib/settings';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'স্বেচ্ছাসেবক রেজিস্ট্রেশন | NewMuslim Aid Foundation',
+  title: 'স্বেচ্ছাসেবক রেজিস্ট্রেশন | Newmuslim Aid Foundation',
   description: 'নওমুসলিমদের পাশে দাঁড়াতে নিউমুসলিম এইড ফাউন্ডেশনের স্বেচ্ছাসেবক দলে যোগ দিন।',
 };
 

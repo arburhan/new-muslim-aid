@@ -6,7 +6,7 @@ import BlogPost from '@/models/BlogPost';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'ব্লগ | NewMuslim Aid Foundation',
+  title: 'ব্লগ | Newmuslim Aid Foundation',
   description: 'নিউমুসলিম এইড ফাউন্ডেশনের স্বেচ্ছাসেবকদের লেখা — দাওয়াহ, অভিজ্ঞতা ও নওমুসলিমদের জন্য দিকনির্দেশনা।',
 };
 
